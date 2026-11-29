@@ -1,7 +1,7 @@
 import sys, subprocess, numpy as np
 sys.path.insert(0, "/home/user/Saltow/video_editor")
 from vedit import audio as A
-SR = A.SR; TOTAL = 29.4; CUTS = [(3.46, 4.00), (11.10, 12.00)]
+SR = A.SR; TOTAL = 29.4; CUTS = [(11.10, 12.00), (15.40, 15.78)]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "voice_raw.wav", "-af",
     "highpass=f=90,lowshelf=f=250:g=-3,equalizer=f=3000:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,"
     "acompressor=threshold=-24dB:ratio=2.5:attack=5:release=150:makeup=2", "-ar", str(SR), "-ac", "1", "voice.wav"], check=True)
