@@ -11,6 +11,8 @@ B.G = os.path.join(P, "g")
 B.CLIPFPS.update({"v1": 60, "v2": 60, "v3": 60, "v4": 60, "v5": 60, "v6": 30})
 W, H, FPS = 1080, 1920, 30
 TOTAL = 26.94
+CUTS = [(0.30, 0.95), (5.66, 6.46), (14.26, 14.54), (17.16, 17.44), (18.20, 18.48), (20.94, 21.24), (21.86, 22.62)]
+def in_cut(t): return any(a <= t < b for a, b in CUTS)
 clamp, eo, eio, eexpo, back = B.clamp, B.eo, B.eio, B.eexpo, M.back
 blit, spr, fadeio, ln, T = M.blit, M.spr, M.fadeio, M.ln, M.T
 WHITE, CREAM, LIME = M.WHITE, M.CREAM, N.LIME
@@ -166,6 +168,7 @@ def main(out):
         motion(fr, te)
         M.captions(fr, te)
         if te > TOTAL - .25: fr *= clamp((TOTAL - te) / .25)
+        if in_cut(te): continue            # removed hesitation / breath: drop these frames (audio cut identically)
         enc.stdin.write(np.clip(fr, 0, 255).astype(np.uint8).tobytes())
     enc.stdin.close(); enc.wait()
 
