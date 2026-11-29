@@ -1,6 +1,6 @@
 """Original emotional piano + pad score, chords locked to the 10 shot changes."""
 import sys, numpy as np, wave
-SR = 48000; TOTAL = 28.6; N = int(TOTAL * SR)
+SR = 48000; TOTAL = 29.4; N = int(TOTAL * SR)
 rng = np.random.default_rng(4)
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
 def piano(m, dur, vel):
@@ -26,7 +26,7 @@ STARTS = [0.0, 2.2, 4.6, 9.42, 11.92, 13.58, 17.12, 20.36, 23.5, 26.3]
 L = 2.6
 for i, ch in enumerate(CH):
     t0 = STARTS[i]; vel = .45 + .055 * i
-    dur = 2.3 if i == 9 else L
+    dur = 3.1 if i == 9 else L
     put(piano(ch[0] - 12, 3.5, vel * 1.1), t0)                       # bass
     arp = sorted(ch)[1:] + [ch[1] + 12] if i < 9 else [60, 64, 67, 72, 76]
     steps = [.45, .9, 1.35, 1.8, 2.25] if i < 9 else [.5, 1.0, 1.5, 2.1, 2.8]

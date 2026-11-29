@@ -1,7 +1,7 @@
 import sys, subprocess, numpy as np
 sys.path.insert(0, "/home/user/Saltow/video_editor")
 from vedit import audio as A
-SR = A.SR; TOTAL = 28.6; CUTS = [(11.10, 12.00)]
+SR = A.SR; TOTAL = 29.4; CUTS = [(3.46, 4.00), (11.10, 12.00)]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "voice_raw.wav", "-af",
     "highpass=f=90,lowshelf=f=250:g=-3,equalizer=f=3000:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,"
     "acompressor=threshold=-24dB:ratio=2.5:attack=5:release=150:makeup=2", "-ar", str(SR), "-ac", "1", "voice.wav"], check=True)
@@ -14,7 +14,7 @@ sfx = np.zeros(N, np.float32)
 def put(x, t, g):
     i = int(t * SR); n = min(len(x), N - i); sfx[i:i + n] += x[:n] * g
 for t in (2.2, 9.42, 11.92, 13.58, 17.12, 20.36, 23.5): put(A.whoosh(.45), t - .22, .14)
-for t in (5.84, 6.18, 7.00, 8.40, 3.28, 12.2, 15.1, 17.84, 20.3, 21.78): put(A.pop(), t, .13)
+for t in (2.30, 5.84, 6.18, 7.00, 8.40, 9.5, 12.2, 13.65, 15.1, 17.84, 20.3, 21.78, 23.6, 25.1, 27.0): put(A.pop(), t, .13)
 for t in np.arange(18.86, 19.4, .06): put(A.pop()[:int(.03 * SR)], t, .06)
 for t in np.arange(20.66, 21.2, .06): put(A.pop()[:int(.03 * SR)], t, .06)
 put(A.ding(), 26.4, .28)
