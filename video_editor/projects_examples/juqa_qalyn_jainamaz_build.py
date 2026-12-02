@@ -158,14 +158,14 @@ def motion(fr, te):
     a = fadeio(te, 34.64, 37.04)
     if a:
         blit(fr, spr("lbo", lambda: N.label("бұрынғы баға", 44)), W / 2, 330, 1, a)
-        blit(fr, spr("old1", lambda: N.stat_card("Жұқа", "· бұрын", "1 500 ₸", "play")), W / 2, 520 + 50 * (1 - eo((te - 34.64) / .4)), 1, a)
+        blit(fr, spr("old1", lambda: N.stat_card("Жұқа", "· бұрын", "3 500 ₸", "play")), W / 2, 520 + 50 * (1 - eo((te - 34.64) / .4)), 1, a)
         if te >= 36.50:
             ln(fr, (W / 2 - 140, 545), (W / 2 + 260, 528), eo((te - 36.50) / .35), 8, a, (232, 52, 66))
             blit(fr, spr("disc", lambda: N.tag("ЖЕҢІЛДІК", size=50)), W / 2, 720, back((te - 36.50) / .35), a)
     a = fadeio(te, 37.08, 38.40)
     if a:
         blit(fr, spr("lbn", lambda: N.label("қазір", 46)), W / 2, 330, 1, a)
-        txt = counter(1500, 1000, te, 37.08)
+        txt = counter(3500, 1000, te, 37.08)
         blit(fr, spr(("n1", txt), lambda: N.wallet_card("жұқа", "KZT", txt, cross=False)), W / 2, 560, 1, a)
         if te >= 37.78: blit(fr, spr("one", lambda: N.tag("1 ДАНА", size=52)), W / 2, 810, back((te - 37.78) / .35), a)
     a = fadeio(te, 38.42, 40.62)
