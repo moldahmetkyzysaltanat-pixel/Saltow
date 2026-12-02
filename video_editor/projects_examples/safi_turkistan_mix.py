@@ -1,7 +1,7 @@
 import sys, subprocess, numpy as np
 sys.path.insert(0, "/home/user/Saltow/video_editor")
 from vedit import audio as A
-SR = A.SR; TOTAL = 16.3; CUTS = [(0.00, 0.90), (7.60, 8.06), (10.42, 11.06)]
+SR = A.SR; TOTAL = 16.3; CUTS = [(0.00, 0.90), (3.80, 4.80), (7.60, 8.06), (10.42, 11.06)]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "voice_raw.wav", "-af",
     "afftdn=nr=14:nf=-42,highpass=f=110,lowshelf=f=250:g=-3,equalizer=f=3000:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,"
     "acompressor=threshold=-24dB:ratio=2.5:attack=5:release=150:makeup=2", "-ar", str(SR), "-ac", "1", "voice.wav"], check=True)
@@ -20,7 +20,7 @@ sfx = np.zeros(N, np.float32)
 def put(x, t, g):
     i = int(t * SR); n = min(len(x), N - i); sfx[i:i + n] += x[:n] * g
 for t in (6.12, 8.06): put(A.whoosh(.45), t - .22, .14)
-for t in (1.0, 3.82, 4.70, 12.20): put(A.pop(), t, .13)
+for t in (1.0, 4.80, 12.20): put(A.pop(), t, .13)
 put(A.ding(), 14.8, .28)
 def cut(x, xf):
     keep, cur = [], 0.0

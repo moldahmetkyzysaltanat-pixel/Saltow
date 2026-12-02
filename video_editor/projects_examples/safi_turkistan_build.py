@@ -16,7 +16,7 @@ LIME = N.LIME
 neon_block, pop_in = R.neon_block, R.pop_in
 
 TOTAL = 16.3                                   # speech ends 14.70, +1.6 s CTA
-CUTS = [(0.00, 0.90), (7.60, 8.06), (10.42, 11.06)]
+CUTS = [(0.00, 0.90), (3.80, 4.80), (7.60, 8.06), (10.42, 11.06)]   # silence · "міне, 37 қорап" (removed on request) · pauses
 def in_cut(t): return any(a <= t < b for a, b in CUTS)
 
 # one synced clip -> jump cuts by framing: (a, b, z0, z1, dx, dy)   source time == timeline time (speech in sync)
@@ -30,7 +30,7 @@ SHOTS = [
     (12.20, 14.44, 1.36, 1.40, 0, 80),     # DETAIL: hands on the labels  "жаңбырға қарамай еңбектеніп"
     (14.44, TOTAL, 1.00, 1.06, 0, 0),      # WIDE + CTA
 ]
-PUNCH = [(3.82, 4.10), (13.48, 14.44)]
+PUNCH = [(4.80, 5.30), (13.48, 14.44)]
 
 class VR:
     def __init__(self, sh, t0):
@@ -42,8 +42,8 @@ class VR:
         return B.xform(f, z0 + (z1 - z0) * p, dx, dy)
     def close(self): self.r.close()
 
-WORDS = [("Сафи", 1.00), ("өнімдері", 1.70), ("енді", 2.30), ("Түркістан", 2.46), ("қаласына,", 3.00), ("міне,", 3.50),
-         ("37", 3.82), ("қорап", 4.10), ("жиналды.", 4.70), ("Ал,", 6.12), ("қараңыз,", 6.54), ("қазір", 7.14),
+WORDS = [("Сафи", 1.00), ("өнімдері", 1.70), ("енді", 2.30), ("Түркістан", 2.46), ("қаласына", 3.00), ("жиналды.", 4.80),
+         ("Ал,", 6.12), ("қараңыз,", 6.54), ("қазір", 7.14),
          ("отправкаға", 8.06), ("жібереміз.", 8.94), ("Жігіттер", 9.52), ("жаңбыр", 10.08), ("болса да,", 11.06),
          ("жаңбырға", 12.20), ("қарамай", 13.06), ("еңбектеніп", 13.48), ("жатыр.", 14.16)]
 SUB_END = 14.75
@@ -74,11 +74,10 @@ def motion(fr, te):
         blit(fr, spr("h0", lambda: N.label("Сафи өнімдері", 48)), W / 2, 420, 1, a)
         blit(fr, spr("h1", lambda: N.big_text("ТҮРКІСТАНҒА", 128, LIME, edge=False, max_w=860)), W / 2, 560, .9 + .1 * back(d / .3), a)
         blit(fr, spr("h2", lambda: N.big_text("жолға дайын", 76, (255, 255, 255), edge=True, max_w=820)), W / 2, 690, 1, a * clamp((d - .12) / .15))
-    a = fadeio(te, 3.82, 6.08)
+    a = fadeio(te, 3.00, 6.08)
     if a:
         blit(fr, spr("q0", lambda: N.label("Түркістан қаласына", 46)), W / 2, 420, 1, a)
-        blit(fr, spr("q1", lambda: N.big_text("37 ҚОРАП", 150, LIME, edge=False)), W / 2, 570, .9 + .1 * back((te - 3.82) / .35), a)
-        if te >= 4.70: blit(fr, spr("q2", lambda: N.tag("ЖИНАЛДЫ ✓".replace(" ✓", ""), size=54)), W / 2, 720, back((te - 4.70) / .35), a)
+        if te >= 4.80: blit(fr, spr("q2", lambda: N.tag("ЖИНАЛДЫ", size=60)), W / 2, 560, back((te - 4.80) / .35), a)
     a = fadeio(te, 8.06, 9.50)
     if a: blit(fr, spr("o1", lambda: N.headline("отправка", label="қазір", accent="!", size=112)), W / 2, 600, .85 + .15 * back((te - 8.06) / .38), a)
     pop_in(fr, "rain", lambda: neon_block("жаңбырға қарамай", "еңбектеніп жатыр", LIME), W / 2, 640, te, 12.20, 14.40)
