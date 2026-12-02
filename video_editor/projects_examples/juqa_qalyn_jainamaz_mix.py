@@ -1,12 +1,12 @@
 import sys, subprocess, numpy as np
 sys.path.insert(0, "/home/user/Saltow/video_editor")
 from vedit import audio as A
-SR = A.SR; TOTAL = 56.9; CUTS = [(0.00, 0.76), (6.41, 6.73), (12.41, 12.97), (32.80, 33.36), (36.92, 37.36), (37.64, 38.94), (42.12, 42.82), (43.66, 44.96), (48.08, 48.64), (49.56, 50.24), (51.52, 52.44), (53.72, 54.02)]
+SR = A.SR; TOTAL = 58.1; CUTS = [(0.00, 0.56), (9.86, 10.28), (17.46, 18.74), (21.60, 22.00), (24.56, 25.28), (27.04, 27.60), (29.32, 30.36), (35.80, 36.48), (40.66, 41.40), (44.60, 45.50), (47.50, 48.86), (52.46, 53.62)]
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", "voice_raw.wav", "-af",
     "afftdn=nr=8:nf=-50,highpass=f=90,lowshelf=f=250:g=-3,equalizer=f=3000:t=q:w=0.9:g=3,highshelf=f=6000:g=2.5,"
     "acompressor=threshold=-24dB:ratio=2.5:attack=5:release=150:makeup=2", "-ar", str(SR), "-ac", "1", "voice.wav"], check=True)
 N = int(TOTAL * SR)
-GATE = [(0.0, 0.80), (7.72, 7.92), (12.64, 12.80), (27.56, 27.72), (55.28, TOTAL)]
+GATE = [(0.0, 0.60), (2.92, 3.04), (6.20, 6.44), (11.08, 11.26), (12.28, 12.46), (56.62, TOTAL)]
 v = A.read_wav("voice.wav")[:N]; v = np.pad(v, (0, N - len(v)))
 for a_, b_ in GATE:
     i0, i1 = int(a_ * SR), min(N, int(b_ * SR)); f = int(.015 * SR)
@@ -19,11 +19,11 @@ m = A.duck(v, m, -12)
 sfx = np.zeros(N, np.float32)
 def put(x, t, g):
     i = int(t * SR); n = min(len(x), N - i); sfx[i:i + n] += x[:n] * g
-for t in (2.66, 13.10, 16.38, 29.56, 36.80): put(A.whoosh(.45), t - .22, .14)
-for t in (1.10, 4.62, 5.80, 8.48, 9.12, 10.28, 11.26, 14.98, 18.56, 19.10, 20.28, 21.76, 23.44, 28.32, 29.58, 32.30, 34.46, 34.92, 38.96, 40.70, 42.86, 45.58, 46.44, 48.66, 52.46): put(A.pop(), t, .13)
-for t in np.arange(33.96, 34.5, .06): put(A.pop()[:int(.03 * SR)], t, .06)
-for t in np.arange(44.96, 45.5, .06): put(A.pop()[:int(.03 * SR)], t, .06)
-put(A.ding(), 55.4, .28)
+for t in (2.38, 12.40, 18.74, 32.14, 34.64, 38.42): put(A.whoosh(.45), t - .22, .14)
+for t in (0.90, 4.26, 5.34, 7.82, 8.62, 9.24, 10.46, 15.24, 20.76, 22.00, 22.92, 26.28, 26.88, 28.38, 33.46, 34.64, 36.50, 37.78, 38.42, 41.60, 42.98, 45.52, 49.70, 50.18, 53.66, 54.82): put(A.pop(), t, .13)
+for t in np.arange(37.08, 37.6, .06): put(A.pop()[:int(.03 * SR)], t, .06)
+for t in np.arange(49.32, 49.8, .06): put(A.pop()[:int(.03 * SR)], t, .06)
+put(A.ding(), 56.6, .28)
 def cut(x, xf):
     keep, cur = [], 0.0
     for a, b in CUTS: keep.append((cur, a)); cur = b

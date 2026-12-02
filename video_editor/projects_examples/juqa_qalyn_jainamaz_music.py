@@ -1,6 +1,6 @@
-"""Original soft piano + pad + felt pulse, chords locked to the shot changes (p15)."""
+"""Original soft piano + pad + felt pulse, chords locked to the shot changes (p16)."""
 import sys, numpy as np, wave
-SR = 48000; TOTAL = 56.9; N = int(TOTAL * SR)
+SR = 48000; TOTAL = 58.1; N = int(TOTAL * SR)
 rng = np.random.default_rng(4)
 def hz(m): return 440 * 2 ** ((m - 69) / 12)
 def piano(m, dur, vel):
@@ -22,7 +22,7 @@ def put(x, at):
     i = int(at * SR); out[i:i + len(x)] += x[:len(out) - i]
 CH = [[57, 60, 64], [53, 57, 60], [48, 55, 60, 64], [52, 55, 59], [53, 57, 60],
       [52, 55, 60], [50, 53, 57], [53, 57, 60, 65], [55, 60, 62], [48, 55, 60, 64, 67]]  # Am F C Em F C/E Dm F Gsus C
-STARTS = [0.76, 6.62, 13.10, 16.38, 24.60, 29.56, 36.88, 42.66, 48.64, 53.72]
+STARTS = [0.56, 5.92, 12.40, 18.74, 25.28, 30.36, 36.48, 41.40, 48.86, 53.62]
 L = 2.6
 for i, ch in enumerate(CH):
     t0 = STARTS[i]; vel = .45 + .055 * i
@@ -44,7 +44,7 @@ def kick():
 def shk():
     n = int(.06 * SR); return (rng.standard_normal(n) * np.exp(-np.arange(n) / SR * 60) * .05).astype(np.float32)
 bt = 60 / 100
-for k, tb in enumerate(np.arange(2.66, 55.4, bt)):
+for k, tb in enumerate(np.arange(2.38, 56.6, bt)):
     put(kick() * (.8 if k % 2 == 0 else .45), tb)
     put(shk(), tb + bt / 2)
 # simple reverb (FFT convolution with decaying noise)
