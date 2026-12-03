@@ -16,10 +16,9 @@ TOTAL = 10.5
 DROP = 5.26
 
 SHOTS = [
-    dict(t0=0.00, t1=2.70, src="v3/air150.mp4", ss=0.0, dfps=150, speed=(0.38, 0.38), z=(1.0, 1.08), c=((.5, .5), (.5, .5)), size=(1080, 1920)),
-    dict(t0=2.70, t1=DROP, src="v3/air150.mp4", ss=1.03, dfps=150, speed=(0.36, 0.36), z=(1.32, 1.5), c=((.56, .42), (.58, .4)), size=(1080, 1920), ramp_dark=0.4),
-    dict(t0=DROP, t1=7.60, src="v3/dl/drive.bin", ss=0.0, dfps=30, speed=(1.4, 0.7), z=(1.0, 1.06), c=((.5, .5), (.5, .48)), size=(1215, 2160), tin="zoom"),
-    dict(t0=7.60, t1=8.60, src="v3/dl/drive.bin", ss=4.4, dfps=30, speed=(0.6, 0.6), z=(1.9, 2.05), c=((.56, .3), (.56, .31)), size=(1215, 2160), tin="zoom"),
+    # one continuous airport shot, whole 1.97s source stretched to the drop (no repeated footage)
+    dict(t0=0.00, t1=DROP, src="v3/air150.mp4", ss=0.0, dfps=150, speed=(0.37, 0.37), z=(1.0, 1.22), c=((.5, .5), (.55, .44)), size=(1080, 1920), ramp_dark=0.35),
+    dict(t0=DROP, t1=8.60, src="v3/dl/drive.bin", ss=0.0, dfps=30, speed=(1.3, 0.7), z=(1.0, 1.1), c=((.5, .5), (.5, .46)), size=(1215, 2160), tin="zoom"),
     dict(t0=8.60, t1=TOTAL, src="v3/dl/drive.bin", ss=5.6, dfps=30, speed=(0.8, 0.8), z=(1.15, 1.02), c=((.5, .5), (.5, .5)), size=(1215, 2160), dark=0.45, e="out", tin="zoom"),
 ]
 
@@ -63,21 +62,14 @@ def graphics(ov, t):
         confetti(d, t, min(1, (t + 0.3) * 3) * (1 - ease_io((t - 4.9) / 0.3)))
 
     # DROP: answer
-    if DROP <= t < 7.6:
-        to = 7.55
+    if DROP <= t < 8.6:
+        to = 8.55
         s, a = pop_state(t, DROP + 0.05, to)
         place(ov, text_img("ал Аллаға", F_SMALL, LIME), W / 2, 400, s, a)
         boxed(ov, d, "ХАБАРЛАСТЫҢ", W / 2, 520, DROP + 0.12, to, 86)
         s2, a2 = pop_state(t, DROP + 0.45, to)
         place(ov, glow(pill("БА?", font("black", 90)), 22, 0.5, key="ba"), W / 2, 670, s2 * (1 + 0.03 * math.sin(t * 9)), a2)
         confetti(d, t, a)
-
-    # product detail
-    if 7.6 <= t < 8.6:
-        to = 8.56
-        s, a = pop_state(t, 7.62, to, dur=0.22)
-        place(ov, text_img("алтын өрнекті", F_SMALL, LIME), W / 2, 400, s, a)
-        boxed(ov, d, "ЖАЙНАМАЗ", W / 2, 520, 7.68, to, 120)
 
     # CTA: sale + share + follow
     if t >= 8.6:
