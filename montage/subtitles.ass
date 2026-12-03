@@ -7,76 +7,139 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Sub,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H7030224A,&H9030224A,-1,0,0,0,100,100,1,0,1,3,2,2,60,60,0,1
-Style: Caps,Oswald,180,&H00F5F8FF,&H00F5F8FF,&H8030224A,&HA030224A,-1,0,0,0,100,100,2,0,1,2,3,8,40,40,0,1
-Style: Script,Bad Script,110,&H00EFE9FF,&H00EFE9FF,&H6030224A,&H9030224A,0,0,0,0,100,100,0,0,1,2,2,8,40,40,0,1
+Style: Sub,Oswald,84,&H00FFFFFF,&H00FFFFFF,&H7030224A,&H9030224A,-1,0,0,0,100,100,1,0,1,0,2,2,60,60,0,1
+Style: Caps,Oswald,180,&H00F5F8FF,&H00F5F8FF,&H8030224A,&HA030224A,-1,0,0,0,100,100,2,0,1,0,2,8,40,40,0,1
+Style: Script,Bad Script,110,&H00EFE9FF,&H00EFE9FF,&H6030224A,&H9030224A,0,0,0,0,100,100,0,0,1,0,2,8,40,40,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:00.56,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}СОҢҒЫ {\c&HF6F4FF&}КЕЗДЕРІ
-Dialogue: 0,0:00:00.56,0:00:01.12,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}СОҢҒЫ {\c&HC0B4E8&}КЕЗДЕРІ
-Dialogue: 0,0:00:01.12,0:00:01.58,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ОСЫЛАЙ {\c&HF6F4FF&}ОЗВУЧКАМЕН
-Dialogue: 0,0:00:01.58,0:00:02.22,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ОСЫЛАЙ {\c&HC0B4E8&}ОЗВУЧКАМЕН
-Dialogue: 0,0:00:02.22,0:00:02.62,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВИДЕО {\c&HF6F4FF&}ЖАСАУҒА
-Dialogue: 0,0:00:02.62,0:00:03.04,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ВИДЕО {\c&HC0B4E8&}ЖАСАУҒА
-Dialogue: 0,0:00:03.04,0:00:03.62,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ШАБЫТЫМ {\c&HF6F4FF&}АШЫЛЫП {\c&HF6F4FF&}ЖҮР,
-Dialogue: 0,0:00:03.62,0:00:03.94,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ШАБЫТЫМ {\c&HC0B4E8&}АШЫЛЫП {\c&HF6F4FF&}ЖҮР,
-Dialogue: 0,0:00:03.94,0:00:04.18,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ШАБЫТЫМ {\c&HF6F4FF&}АШЫЛЫП {\c&HC0B4E8&}ЖҮР,
-Dialogue: 0,0:00:04.18,0:00:04.64,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}БІРАҚ {\c&HF6F4FF&}МЕН {\c&HF6F4FF&}ӨЗІМДІ
-Dialogue: 0,0:00:04.64,0:00:04.82,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}БІРАҚ {\c&HC0B4E8&}МЕН {\c&HF6F4FF&}ӨЗІМДІ
-Dialogue: 0,0:00:04.82,0:00:05.32,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}БІРАҚ {\c&HF6F4FF&}МЕН {\c&HC0B4E8&}ӨЗІМДІ
-Dialogue: 0,0:00:05.32,0:00:05.72,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}МҮЛДЕМ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
-Dialogue: 0,0:00:05.72,0:00:06.20,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}МҮЛДЕМ {\c&HC0B4E8&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
-Dialogue: 0,0:00:06.20,0:00:06.45,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}МҮЛДЕМ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HC0B4E8&}ЕКЕНМІН
-Dialogue: 0,0:00:06.50,0:00:07.00,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}Я {\c&HF6F4FF&}ВСЕГДА
-Dialogue: 0,0:00:07.00,0:00:07.18,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}Я {\c&HC0B4E8&}ВСЕГДА
-Dialogue: 0,0:00:07.18,0:00:07.50,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЗА {\c&HF6F4FF&}КАДРОМ {\c&HF6F4FF&}ЕКЕНМІН,
-Dialogue: 0,0:00:07.50,0:00:08.06,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЗА {\c&HC0B4E8&}КАДРОМ {\c&HF6F4FF&}ЕКЕНМІН,
-Dialogue: 0,0:00:08.06,0:00:08.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЗА {\c&HF6F4FF&}КАДРОМ {\c&HC0B4E8&}ЕКЕНМІН,
-Dialogue: 0,0:00:08.46,0:00:09.02,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВСЕГДА {\c&HF6F4FF&}SMM
-Dialogue: 0,0:00:09.02,0:00:09.74,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ВСЕГДА {\c&HC0B4E8&}SMM
-Dialogue: 0,0:00:09.74,0:00:10.24,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЖҰМЫСЫНДА {\c&HF6F4FF&}ЖҮРГЕНДІКТЕН,
-Dialogue: 0,0:00:10.24,0:00:11.00,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЖҰМЫСЫНДА {\c&HC0B4E8&}ЖҮРГЕНДІКТЕН,
-Dialogue: 0,0:00:11.00,0:00:12.28,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВСЕГДА {\c&HF6F4FF&}СЫРТТЫ
-Dialogue: 0,0:00:12.28,0:00:12.28,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ВСЕГДА {\c&HC0B4E8&}СЫРТТЫ
-Dialogue: 0,0:00:12.90,0:00:13.58,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ТҮСІРЕТІНМІН,
-Dialogue: 0,0:00:13.58,0:00:14.02,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ӨЗІМДІ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
-Dialogue: 0,0:00:14.02,0:00:14.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ӨЗІМДІ {\c&HC0B4E8&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
-Dialogue: 0,0:00:14.40,0:00:14.70,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ӨЗІМДІ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HC0B4E8&}ЕКЕНМІН
-Dialogue: 0,0:00:14.76,0:00:15.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ОНЫҢ {\c&HF6F4FF&}НЕГІЗІ
-Dialogue: 0,0:00:15.40,0:00:16.30,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ОНЫҢ {\c&HC0B4E8&}НЕГІЗІ
-Dialogue: 0,0:00:16.30,0:00:16.76,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}АЛДЫНДА {\c&HF6F4FF&}ІСТЕГЕМ
-Dialogue: 0,0:00:16.76,0:00:17.45,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}АЛДЫНДА {\c&HC0B4E8&}ІСТЕГЕМ
-Dialogue: 0,0:00:17.60,0:00:18.52,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЕНДІ
-Dialogue: 0,0:00:18.52,0:00:19.22,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ӨЗІМДІ {\c&HF6F4FF&}ТҮСІРІП,
-Dialogue: 0,0:00:19.22,0:00:20.00,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ӨЗІМДІ {\c&HC0B4E8&}ТҮСІРІП,
-Dialogue: 0,0:00:20.00,0:00:21.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}РАЗГОВОРНЫЙ {\c&HF6F4FF&}БА,
-Dialogue: 0,0:00:21.40,0:00:21.98,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}РАЗГОВОРНЫЙ {\c&HC0B4E8&}БА,
-Dialogue: 0,0:00:21.98,0:00:22.56,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}Я {\c&HF6F4FF&}НЕ {\c&HF6F4FF&}ЗНАЮ,
-Dialogue: 0,0:00:22.56,0:00:22.70,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}Я {\c&HC0B4E8&}НЕ {\c&HF6F4FF&}ЗНАЮ,
-Dialogue: 0,0:00:22.70,0:00:23.14,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}Я {\c&HF6F4FF&}НЕ {\c&HC0B4E8&}ЗНАЮ,
-Dialogue: 0,0:00:23.14,0:00:23.66,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЛЮБОЙ {\c&HF6F4FF&}ФОРМАТТА,
-Dialogue: 0,0:00:23.66,0:00:24.44,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЛЮБОЙ {\c&HC0B4E8&}ФОРМАТТА,
-Dialogue: 0,0:00:24.44,0:00:24.94,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЛИШЬ {\c&HF6F4FF&}БЫ {\c&HF6F4FF&}ОЗВУЧКАМЕН
-Dialogue: 0,0:00:24.94,0:00:25.10,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЛИШЬ {\c&HC0B4E8&}БЫ {\c&HF6F4FF&}ОЗВУЧКАМЕН
-Dialogue: 0,0:00:25.10,0:00:27.06,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЛИШЬ {\c&HF6F4FF&}БЫ {\c&HC0B4E8&}ОЗВУЧКАМЕН
-Dialogue: 0,0:00:27.06,0:00:28.76,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВИДЕОЛАРДЫ
-Dialogue: 0,0:00:28.76,0:00:29.10,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЖАСАҒЫМ {\c&HF6F4FF&}КЕЛЕДІ
-Dialogue: 0,0:00:29.10,0:00:29.55,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}ЖАСАҒЫМ {\c&HC0B4E8&}КЕЛЕДІ
-Dialogue: 0,0:00:29.60,0:00:30.42,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ИНШАЛЛАХ,
-Dialogue: 0,0:00:30.42,0:00:30.62,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}АЛЛА {\c&HF6F4FF&}ТАҒАЛА {\c&HF6F4FF&}НӘСІП {\c&HF6F4FF&}ЕТСІН
-Dialogue: 0,0:00:30.62,0:00:30.90,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}АЛЛА {\c&HC0B4E8&}ТАҒАЛА {\c&HF6F4FF&}НӘСІП {\c&HF6F4FF&}ЕТСІН
-Dialogue: 0,0:00:30.90,0:00:31.16,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}АЛЛА {\c&HF6F4FF&}ТАҒАЛА {\c&HC0B4E8&}НӘСІП {\c&HF6F4FF&}ЕТСІН
-Dialogue: 0,0:00:31.16,0:00:31.46,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}АЛЛА {\c&HF6F4FF&}ТАҒАЛА {\c&HF6F4FF&}НӘСІП {\c&HC0B4E8&}ЕТСІН
-Dialogue: 0,0:00:31.46,0:00:31.84,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}А {\c&HF6F4FF&}ПОКА...
-Dialogue: 0,0:00:31.84,0:00:32.28,Sub,,0,0,0,,{\an2\pos(540,1440)\bord4\3a&H80&\blur4}{\c&HF6F4FF&}А {\c&HC0B4E8&}ПОКА...
-Dialogue: 1,0:00:00.25,0:00:03.15,Caps,,0,0,0,,{\an8\pos(540,230)\fs150\fsp30\bord4\3c&H4A2230&\3a&H70&\blur14\alpha&HFF&\t(0,700,0.6,\fsp2\blur5\alpha&H00&)\fad(0,250)}ЖАҢА ФОРМАТ
-Dialogue: 2,0:00:00.25,0:00:03.15,Script,,0,0,0,,{\an8\pos(540,395)\fs112\bord5\3c&H4A2230&\3a&H60&\blur6\clip(90,0,90,1920)\t(450,1550,0.7,\clip(90,0,990,1920))\fad(0,250)}озвучкамен видео
-Dialogue: 2,0:00:06.55,0:00:10.50,Script,,0,0,0,,{\an5\pos(540,620)\fs130\bord5\3c&H4A2230&\3a&H60&\blur6\clip(250,0,250,1920)\t(350,1400,0.7,\clip(250,0,830,1920))\fad(0,300)}за кадром
-Dialogue: 2,0:00:06.55,0:00:10.50,Script,,0,0,0,,{\an5\pos(215,620)\p1\bord0\shad0\c&HEFE9FF&\fscy0\t(0,450,0.6,\fscy100)\fad(0,300)}m 30 0 l 0 0 l 0 260 l 30 260 l 30 254 l 6 254 l 6 6 l 30 6{\p0}
-Dialogue: 2,0:00:06.55,0:00:10.50,Script,,0,0,0,,{\an5\pos(865,620)\p1\bord0\shad0\c&HEFE9FF&\fscy0\t(0,450,0.6,\fscy100)\fad(0,300)}m 0 0 l 30 0 l 30 260 l 0 260 l 0 254 l 24 254 l 24 6 l 0 6{\p0}
-Dialogue: 1,0:00:17.55,0:00:21.70,Caps,,0,0,0,,{\an8\pos(540,170)\fs96\fsp30\bord4\3c&H4A2230&\3a&H70&\blur14\alpha&HFF&\t(0,700,0.6,\fsp2\blur5\alpha&H00&)\fad(0,250)}ЕНДІ
-Dialogue: 2,0:00:17.55,0:00:21.70,Script,,0,0,0,,{\an8\pos(540,300)\fs104\bord5\3c&H4A2230&\3a&H60&\blur6\clip(90,0,90,1920)\t(350,1450,0.7,\clip(90,0,990,1920))\fad(0,250)}өзімді түсіремін
-Dialogue: 1,0:00:17.55,0:00:21.70,Caps,,0,0,0,,{\an8\pos(540,430)\fs230\fsp30\bord4\3c&H4A2230&\3a&H70&\blur14\alpha&HFF&\t(900,1600,0.6,\fsp2\blur5\alpha&H00&)\fad(0,250)}КАДРДА
-Dialogue: 2,0:00:32.20,0:00:34.40,Script,,0,0,0,,{\an5\pos(540,1400)\fs200\bord5\3c&H4A2230&\3a&H60&\blur6\clip(300,0,300,1920)\t(0,900,0.7,\clip(300,0,800,1920))\fad(0,500)}пока!
-Dialogue: 2,0:00:32.50,0:00:34.40,Script,,0,0,0,,{\an5\pos(540,1545)\fs66\bord4\3c&H4A2230&\3a&H60&\blur5\alpha&HFF&\t(300,800,\alpha&H00&)\fad(0,500)}көріскенше
+Dialogue: 0,0:00:00.00,0:00:00.56,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}СОҢҒЫ КЕЗДЕРІ
+Dialogue: 1,0:00:00.00,0:00:00.56,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}СОҢҒЫ {\c&HF6F4FF&}КЕЗДЕРІ
+Dialogue: 0,0:00:00.56,0:00:01.12,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}СОҢҒЫ КЕЗДЕРІ
+Dialogue: 1,0:00:00.56,0:00:01.12,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}СОҢҒЫ {\c&HC0B4E8&}КЕЗДЕРІ
+Dialogue: 0,0:00:01.12,0:00:01.58,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ОСЫЛАЙ ОЗВУЧКАМЕН
+Dialogue: 1,0:00:01.12,0:00:01.58,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ОСЫЛАЙ {\c&HF6F4FF&}ОЗВУЧКАМЕН
+Dialogue: 0,0:00:01.58,0:00:02.22,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ОСЫЛАЙ ОЗВУЧКАМЕН
+Dialogue: 1,0:00:01.58,0:00:02.22,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ОСЫЛАЙ {\c&HC0B4E8&}ОЗВУЧКАМЕН
+Dialogue: 0,0:00:02.22,0:00:02.62,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ВИДЕО ЖАСАУҒА
+Dialogue: 1,0:00:02.22,0:00:02.62,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВИДЕО {\c&HF6F4FF&}ЖАСАУҒА
+Dialogue: 0,0:00:02.62,0:00:03.04,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ВИДЕО ЖАСАУҒА
+Dialogue: 1,0:00:02.62,0:00:03.04,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ВИДЕО {\c&HC0B4E8&}ЖАСАУҒА
+Dialogue: 0,0:00:03.04,0:00:03.62,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ШАБЫТЫМ АШЫЛЫП ЖҮР,
+Dialogue: 1,0:00:03.04,0:00:03.62,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ШАБЫТЫМ {\c&HF6F4FF&}АШЫЛЫП {\c&HF6F4FF&}ЖҮР,
+Dialogue: 0,0:00:03.62,0:00:03.94,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ШАБЫТЫМ АШЫЛЫП ЖҮР,
+Dialogue: 1,0:00:03.62,0:00:03.94,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ШАБЫТЫМ {\c&HC0B4E8&}АШЫЛЫП {\c&HF6F4FF&}ЖҮР,
+Dialogue: 0,0:00:03.94,0:00:04.18,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ШАБЫТЫМ АШЫЛЫП ЖҮР,
+Dialogue: 1,0:00:03.94,0:00:04.18,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ШАБЫТЫМ {\c&HF6F4FF&}АШЫЛЫП {\c&HC0B4E8&}ЖҮР,
+Dialogue: 0,0:00:04.18,0:00:04.64,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}БІРАҚ МЕН ӨЗІМДІ
+Dialogue: 1,0:00:04.18,0:00:04.64,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}БІРАҚ {\c&HF6F4FF&}МЕН {\c&HF6F4FF&}ӨЗІМДІ
+Dialogue: 0,0:00:04.64,0:00:04.82,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}БІРАҚ МЕН ӨЗІМДІ
+Dialogue: 1,0:00:04.64,0:00:04.82,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}БІРАҚ {\c&HC0B4E8&}МЕН {\c&HF6F4FF&}ӨЗІМДІ
+Dialogue: 0,0:00:04.82,0:00:05.32,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}БІРАҚ МЕН ӨЗІМДІ
+Dialogue: 1,0:00:04.82,0:00:05.32,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}БІРАҚ {\c&HF6F4FF&}МЕН {\c&HC0B4E8&}ӨЗІМДІ
+Dialogue: 0,0:00:05.32,0:00:05.72,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}МҮЛДЕМ ТҮСІРМЕЙДІ ЕКЕНМІН
+Dialogue: 1,0:00:05.32,0:00:05.72,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}МҮЛДЕМ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
+Dialogue: 0,0:00:05.72,0:00:06.20,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}МҮЛДЕМ ТҮСІРМЕЙДІ ЕКЕНМІН
+Dialogue: 1,0:00:05.72,0:00:06.20,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}МҮЛДЕМ {\c&HC0B4E8&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
+Dialogue: 0,0:00:06.20,0:00:06.45,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}МҮЛДЕМ ТҮСІРМЕЙДІ ЕКЕНМІН
+Dialogue: 1,0:00:06.20,0:00:06.45,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}МҮЛДЕМ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HC0B4E8&}ЕКЕНМІН
+Dialogue: 0,0:00:06.50,0:00:07.00,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}Я ВСЕГДА
+Dialogue: 1,0:00:06.50,0:00:07.00,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}Я {\c&HF6F4FF&}ВСЕГДА
+Dialogue: 0,0:00:07.00,0:00:07.18,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}Я ВСЕГДА
+Dialogue: 1,0:00:07.00,0:00:07.18,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}Я {\c&HC0B4E8&}ВСЕГДА
+Dialogue: 0,0:00:07.18,0:00:07.50,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ЗА КАДРОМ ЕКЕНМІН,
+Dialogue: 1,0:00:07.18,0:00:07.50,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЗА {\c&HF6F4FF&}КАДРОМ {\c&HF6F4FF&}ЕКЕНМІН,
+Dialogue: 0,0:00:07.50,0:00:08.06,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЗА КАДРОМ ЕКЕНМІН,
+Dialogue: 1,0:00:07.50,0:00:08.06,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЗА {\c&HC0B4E8&}КАДРОМ {\c&HF6F4FF&}ЕКЕНМІН,
+Dialogue: 0,0:00:08.06,0:00:08.40,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЗА КАДРОМ ЕКЕНМІН,
+Dialogue: 1,0:00:08.06,0:00:08.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЗА {\c&HF6F4FF&}КАДРОМ {\c&HC0B4E8&}ЕКЕНМІН,
+Dialogue: 0,0:00:08.46,0:00:09.02,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ВСЕГДА SMM
+Dialogue: 1,0:00:08.46,0:00:09.02,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВСЕГДА {\c&HF6F4FF&}SMM
+Dialogue: 0,0:00:09.02,0:00:09.74,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ВСЕГДА SMM
+Dialogue: 1,0:00:09.02,0:00:09.74,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ВСЕГДА {\c&HC0B4E8&}SMM
+Dialogue: 0,0:00:09.74,0:00:10.24,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ЖҰМЫСЫНДА ЖҮРГЕНДІКТЕН,
+Dialogue: 1,0:00:09.74,0:00:10.24,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЖҰМЫСЫНДА {\c&HF6F4FF&}ЖҮРГЕНДІКТЕН,
+Dialogue: 0,0:00:10.24,0:00:11.00,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЖҰМЫСЫНДА ЖҮРГЕНДІКТЕН,
+Dialogue: 1,0:00:10.24,0:00:11.00,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЖҰМЫСЫНДА {\c&HC0B4E8&}ЖҮРГЕНДІКТЕН,
+Dialogue: 0,0:00:11.00,0:00:12.28,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ВСЕГДА СЫРТТЫ
+Dialogue: 1,0:00:11.00,0:00:12.28,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВСЕГДА {\c&HF6F4FF&}СЫРТТЫ
+Dialogue: 0,0:00:12.28,0:00:12.28,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ВСЕГДА СЫРТТЫ
+Dialogue: 1,0:00:12.28,0:00:12.28,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ВСЕГДА {\c&HC0B4E8&}СЫРТТЫ
+Dialogue: 0,0:00:12.90,0:00:13.58,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ТҮСІРЕТІНМІН,
+Dialogue: 1,0:00:12.90,0:00:13.58,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ТҮСІРЕТІНМІН,
+Dialogue: 0,0:00:13.58,0:00:14.02,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ӨЗІМДІ ТҮСІРМЕЙДІ ЕКЕНМІН
+Dialogue: 1,0:00:13.58,0:00:14.02,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ӨЗІМДІ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
+Dialogue: 0,0:00:14.02,0:00:14.40,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ӨЗІМДІ ТҮСІРМЕЙДІ ЕКЕНМІН
+Dialogue: 1,0:00:14.02,0:00:14.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ӨЗІМДІ {\c&HC0B4E8&}ТҮСІРМЕЙДІ {\c&HF6F4FF&}ЕКЕНМІН
+Dialogue: 0,0:00:14.40,0:00:14.70,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ӨЗІМДІ ТҮСІРМЕЙДІ ЕКЕНМІН
+Dialogue: 1,0:00:14.40,0:00:14.70,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ӨЗІМДІ {\c&HF6F4FF&}ТҮСІРМЕЙДІ {\c&HC0B4E8&}ЕКЕНМІН
+Dialogue: 0,0:00:14.76,0:00:15.40,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ОНЫҢ НЕГІЗІ
+Dialogue: 1,0:00:14.76,0:00:15.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ОНЫҢ {\c&HF6F4FF&}НЕГІЗІ
+Dialogue: 0,0:00:15.40,0:00:16.30,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ОНЫҢ НЕГІЗІ
+Dialogue: 1,0:00:15.40,0:00:16.30,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ОНЫҢ {\c&HC0B4E8&}НЕГІЗІ
+Dialogue: 0,0:00:16.30,0:00:16.76,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}АЛДЫНДА ІСТЕГЕМ
+Dialogue: 1,0:00:16.30,0:00:16.76,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}АЛДЫНДА {\c&HF6F4FF&}ІСТЕГЕМ
+Dialogue: 0,0:00:16.76,0:00:17.45,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}АЛДЫНДА ІСТЕГЕМ
+Dialogue: 1,0:00:16.76,0:00:17.45,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}АЛДЫНДА {\c&HC0B4E8&}ІСТЕГЕМ
+Dialogue: 0,0:00:17.60,0:00:18.52,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ЕНДІ
+Dialogue: 1,0:00:17.60,0:00:18.52,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЕНДІ
+Dialogue: 0,0:00:18.52,0:00:19.22,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ӨЗІМДІ ТҮСІРІП,
+Dialogue: 1,0:00:18.52,0:00:19.22,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ӨЗІМДІ {\c&HF6F4FF&}ТҮСІРІП,
+Dialogue: 0,0:00:19.22,0:00:20.00,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ӨЗІМДІ ТҮСІРІП,
+Dialogue: 1,0:00:19.22,0:00:20.00,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ӨЗІМДІ {\c&HC0B4E8&}ТҮСІРІП,
+Dialogue: 0,0:00:20.00,0:00:21.40,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}РАЗГОВОРНЫЙ БА,
+Dialogue: 1,0:00:20.00,0:00:21.40,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}РАЗГОВОРНЫЙ {\c&HF6F4FF&}БА,
+Dialogue: 0,0:00:21.40,0:00:21.98,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}РАЗГОВОРНЫЙ БА,
+Dialogue: 1,0:00:21.40,0:00:21.98,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}РАЗГОВОРНЫЙ {\c&HC0B4E8&}БА,
+Dialogue: 0,0:00:21.98,0:00:22.56,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}Я НЕ ЗНАЮ,
+Dialogue: 1,0:00:21.98,0:00:22.56,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}Я {\c&HF6F4FF&}НЕ {\c&HF6F4FF&}ЗНАЮ,
+Dialogue: 0,0:00:22.56,0:00:22.70,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}Я НЕ ЗНАЮ,
+Dialogue: 1,0:00:22.56,0:00:22.70,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}Я {\c&HC0B4E8&}НЕ {\c&HF6F4FF&}ЗНАЮ,
+Dialogue: 0,0:00:22.70,0:00:23.14,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}Я НЕ ЗНАЮ,
+Dialogue: 1,0:00:22.70,0:00:23.14,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}Я {\c&HF6F4FF&}НЕ {\c&HC0B4E8&}ЗНАЮ,
+Dialogue: 0,0:00:23.14,0:00:23.66,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ЛЮБОЙ ФОРМАТТА,
+Dialogue: 1,0:00:23.14,0:00:23.66,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЛЮБОЙ {\c&HF6F4FF&}ФОРМАТТА,
+Dialogue: 0,0:00:23.66,0:00:24.44,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЛЮБОЙ ФОРМАТТА,
+Dialogue: 1,0:00:23.66,0:00:24.44,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЛЮБОЙ {\c&HC0B4E8&}ФОРМАТТА,
+Dialogue: 0,0:00:24.44,0:00:24.94,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ЛИШЬ БЫ ОЗВУЧКАМЕН
+Dialogue: 1,0:00:24.44,0:00:24.94,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЛИШЬ {\c&HF6F4FF&}БЫ {\c&HF6F4FF&}ОЗВУЧКАМЕН
+Dialogue: 0,0:00:24.94,0:00:25.10,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЛИШЬ БЫ ОЗВУЧКАМЕН
+Dialogue: 1,0:00:24.94,0:00:25.10,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЛИШЬ {\c&HC0B4E8&}БЫ {\c&HF6F4FF&}ОЗВУЧКАМЕН
+Dialogue: 0,0:00:25.10,0:00:27.06,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЛИШЬ БЫ ОЗВУЧКАМЕН
+Dialogue: 1,0:00:25.10,0:00:27.06,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЛИШЬ {\c&HF6F4FF&}БЫ {\c&HC0B4E8&}ОЗВУЧКАМЕН
+Dialogue: 0,0:00:27.06,0:00:28.76,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ВИДЕОЛАРДЫ
+Dialogue: 1,0:00:27.06,0:00:28.76,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ВИДЕОЛАРДЫ
+Dialogue: 0,0:00:28.76,0:00:29.10,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ЖАСАҒЫМ КЕЛЕДІ
+Dialogue: 1,0:00:28.76,0:00:29.10,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ЖАСАҒЫМ {\c&HF6F4FF&}КЕЛЕДІ
+Dialogue: 0,0:00:29.10,0:00:29.55,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}ЖАСАҒЫМ КЕЛЕДІ
+Dialogue: 1,0:00:29.10,0:00:29.55,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}ЖАСАҒЫМ {\c&HC0B4E8&}КЕЛЕДІ
+Dialogue: 0,0:00:29.60,0:00:30.42,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}ИНШАЛЛАХ,
+Dialogue: 1,0:00:29.60,0:00:30.42,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}ИНШАЛЛАХ,
+Dialogue: 0,0:00:30.42,0:00:30.62,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}АЛЛА ТАҒАЛА НӘСІП ЕТСІН
+Dialogue: 1,0:00:30.42,0:00:30.62,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}АЛЛА {\c&HF6F4FF&}ТАҒАЛА {\c&HF6F4FF&}НӘСІП {\c&HF6F4FF&}ЕТСІН
+Dialogue: 0,0:00:30.62,0:00:30.90,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}АЛЛА ТАҒАЛА НӘСІП ЕТСІН
+Dialogue: 1,0:00:30.62,0:00:30.90,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}АЛЛА {\c&HC0B4E8&}ТАҒАЛА {\c&HF6F4FF&}НӘСІП {\c&HF6F4FF&}ЕТСІН
+Dialogue: 0,0:00:30.90,0:00:31.16,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}АЛЛА ТАҒАЛА НӘСІП ЕТСІН
+Dialogue: 1,0:00:30.90,0:00:31.16,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}АЛЛА {\c&HF6F4FF&}ТАҒАЛА {\c&HC0B4E8&}НӘСІП {\c&HF6F4FF&}ЕТСІН
+Dialogue: 0,0:00:31.16,0:00:31.46,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}АЛЛА ТАҒАЛА НӘСІП ЕТСІН
+Dialogue: 1,0:00:31.16,0:00:31.46,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}АЛЛА {\c&HF6F4FF&}ТАҒАЛА {\c&HF6F4FF&}НӘСІП {\c&HC0B4E8&}ЕТСІН
+Dialogue: 0,0:00:31.46,0:00:31.84,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}А ПОКА...
+Dialogue: 1,0:00:31.46,0:00:31.84,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8\fad(60,0)\fscx70\fscy70\t(0,160,\fscx106\fscy106)\t(160,260,\fscx100\fscy100)}{\c&HC0B4E8&}А {\c&HF6F4FF&}ПОКА...
+Dialogue: 0,0:00:31.84,0:00:32.28,Sub,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an2\pos(540,1440)\bord0\shad0}А ПОКА...
+Dialogue: 1,0:00:31.84,0:00:32.28,Sub,,0,0,0,,{\an2\pos(540,1440)\bord0\shad0\blur0.8}{\c&HF6F4FF&}А {\c&HC0B4E8&}ПОКА...
+Dialogue: 2,0:00:00.25,0:00:03.15,Caps,,0,0,0,,{\1c&H1A1018&\blur10\an8\pos(540,230)\fs150\fsp30\bord0\shad0\alpha&HFF&\t(0,700,0.6,\fsp2\alpha&H60&)\fad(0,250)}ЖАҢА ФОРМАТ
+Dialogue: 3,0:00:00.25,0:00:03.15,Caps,,0,0,0,,{\an8\pos(540,230)\fs150\fsp30\bord0\shad0\blur14\alpha&HFF&\t(0,700,0.6,\fsp2\blur0.6\alpha&H00&)\fad(0,250)}ЖАҢА ФОРМАТ
+Dialogue: 4,0:00:00.25,0:00:03.15,Script,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an8\pos(540,395)\fs120\bord0\shad0\clip(90,0,90,1920)\t(450,1550,0.7,\clip(90,0,990,1920))\fad(0,250)}озвучкамен видео
+Dialogue: 5,0:00:00.25,0:00:03.15,Script,,0,0,0,,{\an8\pos(540,395)\fs120\c&H50358E&\bord0\shad0\blur0.8\clip(90,0,90,1920)\t(450,1550,0.7,\clip(90,0,990,1920))\fad(0,250)}озвучкамен видео
+Dialogue: 4,0:00:06.55,0:00:10.50,Script,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an5\pos(540,620)\fs130\bord0\shad0\clip(250,0,250,1920)\t(350,1400,0.7,\clip(250,0,830,1920))\fad(0,300)}за кадром
+Dialogue: 5,0:00:06.55,0:00:10.50,Script,,0,0,0,,{\an5\pos(540,620)\fs130\bord0\shad0\blur0.8\clip(250,0,250,1920)\t(350,1400,0.7,\clip(250,0,830,1920))\fad(0,300)}за кадром
+Dialogue: 2,0:00:17.55,0:00:21.70,Caps,,0,0,0,,{\1c&H1A1018&\blur10\an8\pos(540,170)\fs96\fsp30\bord0\shad0\alpha&HFF&\t(0,700,0.6,\fsp2\alpha&H60&)\fad(0,250)}ЕНДІ
+Dialogue: 3,0:00:17.55,0:00:21.70,Caps,,0,0,0,,{\an8\pos(540,170)\fs96\fsp30\bord0\shad0\blur14\alpha&HFF&\t(0,700,0.6,\fsp2\blur0.6\alpha&H00&)\fad(0,250)}ЕНДІ
+Dialogue: 4,0:00:17.55,0:00:21.70,Script,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an8\pos(540,300)\fs112\bord0\shad0\clip(90,0,90,1920)\t(350,1450,0.7,\clip(90,0,990,1920))\fad(0,250)}өзімді түсіремін
+Dialogue: 5,0:00:17.55,0:00:21.70,Script,,0,0,0,,{\an8\pos(540,300)\fs112\c&H50358E&\bord0\shad0\blur0.8\clip(90,0,90,1920)\t(350,1450,0.7,\clip(90,0,990,1920))\fad(0,250)}өзімді түсіремін
+Dialogue: 2,0:00:17.55,0:00:21.70,Caps,,0,0,0,,{\1c&H1A1018&\blur10\an8\pos(540,430)\fs230\fsp30\bord0\shad0\alpha&HFF&\t(900,1600,0.6,\fsp2\alpha&H60&)\fad(0,250)}КАДРДА
+Dialogue: 3,0:00:17.55,0:00:21.70,Caps,,0,0,0,,{\an8\pos(540,430)\fs230\fsp30\bord0\shad0\blur14\alpha&HFF&\t(900,1600,0.6,\fsp2\blur0.6\alpha&H00&)\fad(0,250)}КАДРДА
+Dialogue: 4,0:00:32.20,0:00:34.40,Script,,0,0,0,,{\alpha&H60&\1c&H1A1018&\blur10\an5\pos(540,1400)\fs200\bord0\shad0\clip(300,0,300,1920)\t(0,900,0.7,\clip(300,0,800,1920))\fad(0,500)}пока!
+Dialogue: 5,0:00:32.20,0:00:34.40,Script,,0,0,0,,{\an5\pos(540,1400)\fs200\bord0\shad0\blur0.8\clip(300,0,300,1920)\t(0,900,0.7,\clip(300,0,800,1920))\fad(0,500)}пока!
+Dialogue: 4,0:00:32.50,0:00:34.40,Script,,0,0,0,,{\1c&H1A1018&\blur10\an5\pos(540,1545)\fs66\bord0\shad0\alpha&HFF&\t(300,800,\alpha&H60&)\fad(0,500)}көріскенше
+Dialogue: 5,0:00:32.50,0:00:34.40,Script,,0,0,0,,{\an5\pos(540,1545)\fs66\bord0\shad0\blur0.8\alpha&HFF&\t(300,800,\alpha&H00&)\fad(0,500)}көріскенше
