@@ -6,12 +6,12 @@
 <title>Нәзік қызғылт стиль</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Great+Vibes&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Bad+Script&family=Great+Vibes&family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: нәзік, жұмсақ, сенімді — блогерге арналған стиль-кит
    IDEA: Reels-тің бір кадры: телефон экранында субтитрлер тірі қозғалады
    PICTURE: 9:16 телефон, ішінде анимацияланған субтитр пресеттері
-   COLOUR and TYPE: пудра-қызғылт фон, раушан акцент, шие мәтін; Oswald + Great Vibes + Montserrat
+   COLOUR and TYPE: пудра-қызғылт фон, раушан акцент, шие мәтін; Oswald + Bad Script + Montserrat
    LAYOUT: жоғарыда телефон мен пресеттер, төменде палитра, шрифттер, CapCut нұсқауы */
 :root{color-scheme:light dark;
   --bg:light-dark(#fff4f6,#2a1a20);--bg2:light-dark(#fde3ea,#3a2129);
@@ -24,7 +24,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,sy
 .wrap{max-width:1180px;margin:0 auto}
 h1,h2{font-family:Oswald,Impact,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .3em;text-transform:uppercase}
 h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(28px,4vw,38px)}
-.script{font-family:"Great Vibes",cursive;font-weight:400;text-transform:none;color:var(--berry)}
+.script{font-family:"Bad Script","Great Vibes",cursive;font-weight:400;text-transform:none;color:var(--berry)}
 h1 .script{font-size:1.15em;display:block;margin-top:-.15em}
 p{margin:0 0 1em;max-width:62ch}.lead{color:var(--soft);font-size:17px}
 .hero{background:linear-gradient(180deg,var(--bg2),var(--bg))}
@@ -38,7 +38,7 @@ p{margin:0 0 1em;max-width:62ch}.lead{color:var(--soft);font-size:17px}
 .big{position:absolute;top:22%;left:0;right:0;text-align:center;font:700 clamp(48px,19vw,84px)/1 Oswald,sans-serif;text-transform:uppercase;color:var(--cream);letter-spacing:.01em;z-index:1;text-shadow:0 4px 18px #7a3a4c55}
 .sub{position:absolute;left:6%;right:6%;top:70%;text-align:center;z-index:3}
 .sub .w{display:inline-block;font:700 26px/1.1 Oswald,sans-serif;text-transform:uppercase;color:#fff;text-shadow:0 2px 10px #4a223066}
-.sub .s{display:block;font:400 30px/1 "Great Vibes",cursive;color:var(--petal);margin-top:-2px;text-shadow:0 2px 8px #4a223088}
+.sub .s{display:block;font:400 30px/1 "Bad Script","Great Vibes",cursive;color:var(--petal);margin-top:-2px;text-shadow:0 2px 8px #4a223088}
 .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;z-index:4;width:84%;opacity:0}
 .card .ic{width:62px;height:62px;border-radius:16px;margin:0 auto 8px;background:linear-gradient(135deg,var(--petal),var(--rose));box-shadow:0 10px 24px #7a3a4c55;display:grid;place-items:center;color:var(--berry);font:700 26px Oswald}
 .card b{display:block;color:#fff;font:700 15px Montserrat}.card span{color:#fff;font:500 13px Montserrat;opacity:.92}
@@ -80,6 +80,54 @@ button:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
 .note{font-size:14px;color:var(--soft);margin-top:24px}
 footer{background:var(--berry);color:#fff;text-align:center}
 footer .script{color:#fff;font-size:38px}
+/* cinematic layouts */
+.cine{background:var(--bg2)}
+.ctrl{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.ctrl button{font:600 14px Montserrat;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--rose);background:transparent;color:var(--ink);cursor:pointer}
+.ctrl button[aria-pressed=true]{background:var(--berry);border-color:var(--berry);color:#fff}
+.ctrl .sep{width:1px;background:var(--rose);margin:0 6px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.stage.v{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.frame{position:relative;container-type:size;aspect-ratio:16/9;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 24px 50px -24px #7a3a4c88;
+ background:radial-gradient(90% 80% at 30% 40%,#e9bcc6,#b97d8b 60%,#6e3d4a)}
+.stage.v .frame{aspect-ratio:9/16;max-width:360px;margin:0 auto}
+.frame .prop{position:absolute;left:12%;top:18%;width:34%;height:64%;border-radius:6%;background:linear-gradient(160deg,#fff3f5,#f1c4cf);box-shadow:0 2cqmin 6cqmin #4a223055;transform:rotate(-6deg)}
+.stage.v .frame .prop{left:22%;top:10%;width:56%;height:42%}
+.frame.paper{background:repeating-linear-gradient(180deg,transparent 0 calc(8.4cqmin - 1px),#c9a3ad 0 8.4cqmin),radial-gradient(70% 70% at 50% 50%,#fffafb,#f3dde2 70%,#cfa9b2)}
+.frame.paper .prop{display:none}
+.el{position:absolute;text-align:center;line-height:.95;white-space:nowrap}
+.caps{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;color:#ffe3ea;text-shadow:0 .4cqmin 2cqmin #4a223066}
+.scr{font-family:"Bad Script","Great Vibes",cursive;color:#fff4f6;text-shadow:0 .3cqmin 1.5cqmin #4a223077}
+.paper .scr{color:#8e3550;text-shadow:none}
+.stack{position:absolute;left:58%;right:4%;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center}
+.stage.v .stack{left:6%;right:6%;top:60%;transform:none}
+.stack .el{position:relative}
+.n{font-size:28cqmin;line-height:.9}
+.c1{font-size:12cqmin}
+.s1{font-size:17cqmin;margin-top:-6cqmin;line-height:1}
+.s2{font-size:7.5cqmin;line-height:1.15}
+.c1.sm{font-size:9.5cqmin}
+.c2{font-size:22cqmin;line-height:.9}
+.whisper{left:0;right:0;bottom:4%;font-size:5cqmin;opacity:.95}
+.brk{left:50%;top:50%;transform:translate(-50%,-50%);font-size:15cqmin;display:flex;align-items:center;gap:3cqmin}
+.brk i{display:block;width:3cqmin;height:24cqmin;border:.35cqmin solid #fff4f6;border-right:0}
+.brk i:last-child{border:.35cqmin solid #fff4f6;border-left:0}
+.ink{left:0;right:0;top:50%;transform:translateY(-50%);font-size:11cqmin}
+.ink.big{font-size:17cqmin}
+.cine .anim .el,.cine .anim .stack .el{animation:rise .8s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--d,0)*1s)}
+.cine .anim .scr{animation:write 1.2s ease-out both;animation-delay:calc(var(--d,0)*1s)}
+.cine .anim .brk i{animation:grow .6s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(3cqmin);filter:blur(1cqmin)}}
+.cine .anim .brk.el{animation:none}
+@keyframes write{from{clip-path:inset(-20% 100% -20% 0);opacity:.2}to{clip-path:inset(-20% -5% -20% -5%)}}
+@keyframes grow{from{transform:scaleY(0);opacity:0}}
+.spec{font-size:15px}
+.spec h3{font:700 22px/1.1 Oswald,sans-serif;text-transform:uppercase;margin:0 0 6px}
+.spec p{color:var(--soft);font-size:15px}
+.spec table{width:100%;border-collapse:collapse;font-size:14px}
+.spec td{padding:8px 6px;border-bottom:1px solid #c9566f33;vertical-align:top}
+.spec td:last-child{text-align:right;white-space:nowrap;font-weight:700}
+@media(max-width:820px){.stage,.stage.v{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.fonts{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -115,6 +163,22 @@ footer .script{color:#fff;font-size:38px}
  </div>
 </section>
 
+<section class="band cine">
+ <div class="wrap">
+  <h2>Кинолық орналасу <span class="script" style="font-size:1.1em">2-видео</span></h2>
+  <p>Екінші видеодағы бес макет: мәтін қайда тұрады, қандай өлшемде, қалай пайда болады. Өлшемдер кадрдың қысқа жағынан пайызбен берілген, сондықтан 16:9 және 9:16 форматтарында бірдей көрінеді.</p>
+  <div class="ctrl" role="group" aria-label="Макет">
+   <button data-l="0" aria-pressed="true">Бүйір бағана</button><button data-l="1">Сыбыр субтитр</button><button data-l="2">[ жақша ]</button><button data-l="3">Дәптер</button><button data-l="4">Финал</button>
+   <span class="sep"></span>
+   <button data-o="h" aria-pressed="true">16:9</button><button data-o="v">9:16 Reels</button>
+  </div>
+  <div class="stage" id="stage">
+   <div class="frame" id="frm"></div>
+   <div class="spec" id="spec"></div>
+  </div>
+ </div>
+</section>
+
 <section class="band">
  <div class="wrap">
   <h2>Түстер палитрасы</h2>
@@ -129,7 +193,7 @@ footer .script{color:#fff;font-size:38px}
   <p>Видеодағыдай үйлесім: тар жуан бас әріптер + қолжазба script. Үшеуі де қазақ әріптерін (ә, ғ, қ, ң, ө, ұ, ү, һ, і) қолдайды.</p>
   <div class="fonts">
    <div class="f" style="background:var(--bg)"><small>Басты сөз, хук</small><div class="demo" style="font-family:Oswald;font-weight:700;text-transform:uppercase">Топ қолданба</div><small>Oswald Bold · CapCut-та ұқсасы: Bebas Neue, «Oswald». <a href="https://fonts.google.com/specimen/Oswald">Жүктеу</a></small></div>
-   <div class="f" style="background:var(--bg)"><small>Әдемі қосымша сөз</small><div class="demo script" style="font-size:52px">маған көмектеседі</div><small>Great Vibes · ұқсасы: Marck Script, Alex Brush. <a href="https://fonts.google.com/specimen/Great+Vibes">Жүктеу</a></small></div>
+   <div class="f" style="background:var(--bg)"><small>Әдемі қосымша сөз</small><div class="demo script" style="font-size:52px">маған көмектеседі</div><small>Bad Script · қазақ әріптерінің бәрі бар. Great Vibes әдемірек, бірақ тек орысша мәтінге жарайды (ә, ғ, қ, ң, ө, ұ, ү, һ жоқ). <a href="https://fonts.google.com/specimen/Bad+Script">Жүктеу</a></small></div>
    <div class="f" style="background:var(--bg)"><small>Түсіндірме мәтін</small><div class="demo" style="font-family:Montserrat;font-weight:700;font-size:26px">монтаж, эффект және субтитрлер</div><small>Montserrat Bold · ұсақ жазуларға. <a href="https://fonts.google.com/specimen/Montserrat">Жүктеу</a></small></div>
   </div>
  </div>
@@ -143,7 +207,7 @@ footer .script{color:#fff;font-size:38px}
    <li><b>Мәтін артта</b>Видеоны көшіріп (Overlay), үстіңгі қабатқа «Remove background» қойыңыз. Үлкен сөз екі қабаттың арасында тұрады — кейіпкердің артында.</li>
    <li><b>Хук анимациясы</b>Үлкен сөзге: In → «Blur in» немесе «Typewriter», 0.8–1 с. Түсі #FFF8F5, көлеңке #7A3A4C, мөлдірлігі 35%.</li>
    <li><b>Сөзбе-сөз субтитр</b>Авто-субтитрден кейін әр сөзге In → «Pop up» / «Bounce», 0.3–0.5 с. Түсі ақ, көлеңке шие түсті.</li>
-   <li><b>Script сөз</b>Нәзік қолжазба шрифт: Great Vibes, түсі #FFE9EF. Анимация «Wipe right» — сөз қолмен жазылып жатқандай.</li>
+   <li><b>Script сөз</b>Нәзік қолжазба шрифт: Bad Script (қазақша), орысша мәтінге Great Vibes, түсі #FFE9EF. Анимация «Wipe right» — сөз қолмен жазылып жатқандай.</li>
    <li><b>Қолданба карточкасы</b>Фонға Effects → «Blur» + қызғылт сүзгі (#F4A7B9, 20%). Иконка In → «Slide up» + «Fade», астында Montserrat Bold мәтін.</li>
   </ol>
   <p class="note">Ақыл: бір кадрда тек бір үлкен сөз және бір script сөз — сонда стиль таза әрі нәзік көрінеді.</p>
@@ -157,7 +221,7 @@ footer .script{color:#fff;font-size:38px}
 {
 const P=[
  {big:"Уақыт",w:["үнемдеймін"],s:"сізге айтып беремін",d:"Хук-кадр: үлкен сөз блюрдан шығып, артында тұрады; астында сөз «секіреді», script сөз қолмен жазылғандай пайда болады."},
- {big:"Топ",w:["қолданбалар"],s:"блог жүргізуге көмектеседі",d:"Субтитр: Oswald сөз pop-анимациямен, астында Great Vibes «сия» эффектімен."},
+ {big:"Топ",w:["қолданбалар"],s:"блог жүргізуге көмектеседі",d:"Субтитр: Oswald сөз pop-анимациямен, астында Bad Script «сия» эффектімен."},
  {big:"",w:[],s:"",app:1,d:"Қолданба карточкасы: фон қызғылт блюрға айналады, иконка мен сипаттама жұмсақ жоғары қалқиды."}
 ];
 const C=[["Пудра","#FFF4F6"],["Гүл жапырағы","#FFE9EF"],["Нәзік қызғылт","#FBD3DC"],["Раушан","#F4A7B9"],["Жидек акцент","#C9566F"],["Шие мәтін","#4A2230"],["Крем","#FFF8F5"]];
@@ -181,6 +245,36 @@ sw.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)r
  let ok=true;try{await navigator.clipboard.writeText(b.dataset.h)}catch(_){ok=false}
  toast.textContent=ok?b.dataset.h+' көшірілді':b.dataset.h;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600)});
 show(0);
+}
+{
+const L=[
+ {t:"Бүйір бағана",p:"Объект сол жақта, мәтін оң жақ үштен бірде, ортасынан тураланған. Script сөз бас әріптердің үстіне жартылай кіріп тұрады.",
+  h:`<div class="prop"></div><div class="stack"><span class="el caps n">1</span><span class="el caps c1" style="--d:.3">не істеу</span><span class="el scr s1" style="--d:.7">керек</span></div>`,
+  r:[["Цифр · Oswald Bold","28%"],["Бас әріптер · Oswald Bold","12%"],["Script · Bad Script, бас әріптерге −6% кіреді","17%"],["Орны: 16:9 — оң жақ, X 70%, Y 50%","9:16 — Y 60%"]]},
+ {t:"Сыбыр субтитр",p:"Дауыс немесе ой — өте кішкентай script, төменгі ортада. Кадрды жаппайды, нәзік көрінеді.",
+  h:`<div class="prop"></div><span class="el scr whisper">сен оянып кеттің…</span>`,
+  r:[["Script · Bad Script","5%"],["Орны: ортада, төменнен","4%"],["Мөлдірлігі","95%"],["Анимация · Wipe right","1.2 с"]]},
+ {t:"[ жақша ]",p:"Бір кілт сөз жіңішке жақшаның ішінде, дәл ортада. Жақшалар алдымен өседі, сосын сөз жазылады.",
+  h:`<div class="prop"></div><div class="el brk"><i></i><span class="scr" style="--d:.4">бизнес</span><i></i></div>`,
+  r:[["Script · Bad Script","15%"],["Жақша биіктігі","24%"],["Жақша сызығы","0.35%"],["Орны: дәл ортада","X 50%, Y 50%"]]},
+ {t:"Дәптер",p:"Сызықты дәптер фоны, ортада каллиграфия сұрақ немесе бір сөз. Түсі — шие-жидек сия (видеодағы көктің орнына).",
+  h:`<span class="el scr ink">Блогта кім болғым келеді?</span>`,paper:1,
+  r:[["Сұрақ · Bad Script","11%"],["Бір сөз (мыс. «Сарапшы»)","17%"],["Сызық аралығы","8.4%"],["Сия түсі","#8E3550"]]},
+ {t:"Финал",p:"Үш деңгейлі бағана: кіші бас әріп → екі жол кішкентай script → өте үлкен бас әріп. Өлшем контрасты — басты әдіс.",
+  h:`<div class="prop"></div><div class="stack"><span class="el caps c1 sm">құттықтаймын!</span><span class="el scr s2" style="--d:.4">алғашқы қадамды жасадың</span><span class="el scr s2" style="--d:.7">жолың басталды</span><span class="el caps c2" style="--d:1.1">блогқа</span></div>`,
+  r:[["Жоғарғы · Oswald Bold","9.5%"],["Script екі жол · Bad Script","7.5%"],["Төменгі · Oswald Bold","22%"],["Орны: 16:9 — оң жақ, X 70%","9:16 — Y 60%"]]}
+];
+const frm=document.getElementById('frm'),spec=document.getElementById('spec'),stage=document.getElementById('stage');
+const lb=[...document.querySelectorAll('[data-l]')],ob=[...document.querySelectorAll('[data-o]')];
+let li=0;
+function draw(){const l=L[li];
+ lb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==li));
+ frm.className='frame'+(l.paper?' paper':'');frm.innerHTML=l.h;void frm.offsetWidth;frm.classList.add('anim');
+ const v=stage.classList.contains('v');
+ spec.innerHTML=`<h3>${l.t}</h3><p>${l.p}</p><table>${l.r.map(([a,b])=>`<tr><td>${a}</td><td>${b}</td></tr>`).join('')}</table><p style="margin-top:12px;font-size:13px">% — кадрдың қысқа жағынан (${v?'1080×1920':'1920×1080'} кадрда 1% ≈ 10.8 px).</p>`;}
+lb.forEach(b=>b.addEventListener('click',()=>{li=+b.dataset.l;draw()}));
+ob.forEach(b=>b.addEventListener('click',()=>{ob.forEach(x=>x.setAttribute('aria-pressed',x===b));stage.classList.toggle('v',b.dataset.o=='v');draw()}));
+draw();
 }
 </script>
 </body>
