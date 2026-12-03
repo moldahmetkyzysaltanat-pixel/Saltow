@@ -49,28 +49,28 @@ def motion(fr, te):
     # HOOK - text from the first frame (as in the reference reel)
     a = fadeio(te, 0.0, 3.55, fin=.01)
     if a:
-        blit(fr, spr("h0", lambda: N.label("А вы знаете,", 60)), W / 2, 430, 1, a)
-        blit(fr, spr("h1", lambda: N.big_text("как правильно", 92, (255, 255, 255), edge=True, max_w=840)), W / 2, 545, .9 + .1 * back(te / .3), a)
-        blit(fr, spr("h2", lambda: N.big_text("складывать", 92, (255, 255, 255), edge=True, max_w=840)), W / 2, 650, .9 + .1 * back((te - .1) / .3), a * clamp((te - .1) / .12))
-        blit(fr, spr("h3", lambda: N.big_text("ЖАЙНАМАЗ?", 128, LIME, edge=False, max_w=860)), W / 2, 785, .85 + .15 * back((te - .2) / .32), a * clamp((te - .2) / .12))
+        blit(fr, spr("h0", lambda: N.label("Білесіз бе,", 60)), W / 2, 430, 1, a)
+        blit(fr, spr("h1", lambda: N.big_text("жайнамазды", 92, (255, 255, 255), edge=True, max_w=840)), W / 2, 545, .9 + .1 * back(te / .3), a)
+        blit(fr, spr("h2", lambda: N.big_text("қалай дұрыс", 92, (255, 255, 255), edge=True, max_w=840)), W / 2, 650, .9 + .1 * back((te - .1) / .3), a * clamp((te - .1) / .12))
+        blit(fr, spr("h3", lambda: N.big_text("БҮКТЕУ КЕРЕК?", 118, LIME, edge=False, max_w=860)), W / 2, 785, .85 + .15 * back((te - .2) / .32), a * clamp((te - .2) / .12))
     # WRONG
     for t0, key in ((X1, "x1"), (X2, "x2")):
         if t0 <= te < t0 + 1.05:
             d = te - t0
             blit(fr, spr("bigx", lambda: glow_icon("bigx", 380, RED)), W / 2, 760, .6 + .4 * back(d / .28), clamp(d / .06) * (1 - clamp((d - .9) / .15)))
     a = fadeio(te, X1, 6.70)
-    if a: blit(fr, spr("wr", lambda: N.tag("НЕПРАВИЛЬНО", color="red", size=62)), W / 2, 450, back((te - X1) / .3), a)
+    if a: blit(fr, spr("wr", lambda: N.tag("ДҰРЫС ЕМЕС", color="red", size=62)), W / 2, 450, back((te - X1) / .3), a)
     # RIGHT
     a = fadeio(te, 6.80, OK - .1)
     if a:
-        blit(fr, spr("ok", lambda: N.tag("ПРАВИЛЬНО", size=62)), W / 2, 450, back((te - 6.80) / .3), a)
+        blit(fr, spr("ok", lambda: N.tag("ДҰРЫС", size=62)), W / 2, 450, back((te - 6.80) / .3), a)
         st = 1 if te < 8.8 else 2 if te < 10.9 else 3
         s0 = (6.80, 8.80, 10.90)[st - 1]
-        blit(fr, spr(("st", st), lambda: N.label(f"шаг {st} / 3", 54)), W / 2, 560, .9 + .1 * back((te - s0) / .3), a * clamp((te - s0) / .12))
+        blit(fr, spr(("st", st), lambda: N.label(f"қадам {st} / 3", 54)), W / 2, 560, .9 + .1 * back((te - s0) / .3), a * clamp((te - s0) / .12))
     if te >= OK:
         d = te - OK
         blit(fr, spr("chk", lambda: glow_icon("check", 230)), W / 2, 520, .5 + .5 * back(d / .3), clamp(d / .06))
-        blit(fr, spr("okb", lambda: N.big_text("ВОТ ТАК!", 110, LIME, edge=False, max_w=840)), W / 2, 720, .85 + .15 * back((d - .12) / .3), clamp((d - .12) / .12))
+        blit(fr, spr("okb", lambda: N.big_text("МІНЕ, ОСЫЛАЙ!", 104, LIME, edge=False, max_w=840)), W / 2, 720, .85 + .15 * back((d - .12) / .3), clamp((d - .12) / .12))
     if te >= 13.75:
         d = te - 13.75
         blit(fr, spr("cta", lambda: N.follow_cta(line="Жазылыңыз", sub="сақтап қойыңыз · досыңызға жіберіңіз")), W / 2, 1180,
