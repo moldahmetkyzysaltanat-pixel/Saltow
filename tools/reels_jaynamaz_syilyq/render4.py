@@ -91,7 +91,7 @@ def graphics(ov, t):
     if t < CTA:
         to = CTA - 0.05
         s, a = pop_state(t, -0.2, to, dur=0.25)
-        place(ov, text_img("өлгеннен кейін де", F_SMALL, LIME), W / 2, 370, s, a)
+        place(ov, text_img("о дүниеге аттанғаннан кейін де", F_SMALL, LIME), W / 2, 370, s, a)
         im = text_img("САУАБЫ", font("black", 132))
         s1, a1 = pop_state(t, -0.25, to, dur=0.25)
         place(ov, im, W / 2, 490, s1, a1)
