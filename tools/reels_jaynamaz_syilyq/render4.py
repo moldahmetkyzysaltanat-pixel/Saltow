@@ -63,13 +63,19 @@ _thumbs = None
 def thumbs():
     global _thumbs
     if _thumbs is None:
+        from PIL import ImageFilter
         _thumbs = []
-        for m in MATS:
-            p = Image.fromarray(m).crop((0, 60, 1080, 1860)).resize((240, 400), Image.LANCZOS)
-            mk = Image.new("L", p.size, 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, p.width - 1, p.height - 1], 18, fill=255)
-            t = Image.new("RGBA", (p.width + 12, p.height + 12), (0, 0, 0, 0))
-            pr = p.convert("RGBA"); pr.putalpha(mk); t.alpha_composite(pr, (6, 6))
-            ImageDraw.Draw(t).rounded_rectangle([3, 3, t.width - 4, t.height - 4], 20, outline=LIME + (255,), width=4)
+        for i in range(1, 6):  # mats cut out of the product photos, perspective-corrected
+            p = Image.open(f"v4/cut/r{i}.png").convert("RGB").resize((240, 387), Image.LANCZOS)
+            mk = Image.new("L", p.size, 0); ImageDraw.Draw(mk).rounded_rectangle([0, 0, p.width - 1, p.height - 1], 16, fill=255)
+            pad = 26
+            t = Image.new("RGBA", (p.width + pad * 2, p.height + pad * 2), (0, 0, 0, 0))
+            sh = Image.new("L", t.size, 0); sh.paste(mk, (pad, pad + 10))
+            sh = sh.filter(ImageFilter.GaussianBlur(12)).point(lambda v: int(v * 0.7))
+            shadow = Image.new("RGBA", t.size, (0, 0, 0, 255)); shadow.putalpha(sh)
+            t.alpha_composite(shadow)
+            pr = p.convert("RGBA"); pr.putalpha(mk); t.alpha_composite(pr, (pad, pad))
+            ImageDraw.Draw(t).rounded_rectangle([pad - 3, pad - 3, pad + p.width + 2, pad + p.height + 2], 19, outline=LIME + (255,), width=4)
             _thumbs.append(t)
     return _thumbs
 
@@ -111,10 +117,10 @@ def graphics(ov, t):
     place(ov, text_img("5 түрлі үлгі бар", F_SMALL, LIME), W / 2, 300, s0, a0)
     th = thumbs()
     pos = [(W / 2 - 270, 560), (W / 2, 560), (W / 2 + 270, 560), (W / 2 - 135, 900), (W / 2 + 135, 900)]
-    pos = [(W / 2 - 330, 540), (W / 2, 540), (W / 2 + 330, 540), (W / 2 - 165, 860), (W / 2 + 165, 860)]
+    pos = [(W / 2 - 330, 525), (W / 2, 525), (W / 2 + 330, 525), (W / 2 - 165, 880), (W / 2 + 165, 880)]
     for i, (x, y) in enumerate(pos):
         s, a = pop_state(t, CTA + 0.06 + i * 0.17, dur=0.24)
-        place(ov, th[i], x, y, s * 0.78, a, rot=(-4, 3, -2, 4, -3)[i])
+        place(ov, th[i], x, y, s * 0.9, a, rot=(-4, 3, -2, 4, -3)[i])
     t1 = CTA + 1.0
     s1, a1 = pop_state(t, t1, dur=0.22)
     place(ov, text_img("тапсырыс үшін", F_SMALL, LIME), W / 2, 1090, s1, a1)
