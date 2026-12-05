@@ -14,15 +14,16 @@ P2, P3, CTA = 5.36, 11.06, 18.5   # nasheed phrase starts / CTA
 
 # src seconds in the Drive video; only hand-free windows are used
 SHOTS = [
-    dict(t0=0.00, t1=2.40, src=DRV, ss=23.9, speed=0.9, z=(1.0, 1.1), c=((.5, .5), (.47, .46))),            # teal (hook)
-    dict(t0=2.40, t1=P2, src=DRV, ss=4.25, speed=0.85, z=(1.12, 1.0), c=((.52, .5), (.5, .5))),             # ivory
-    dict(t0=P2, t1=7.60, src=DRV, ss=7.6, speed=0.7, z=(1.0, 1.12), c=((.5, .5), (.55, .55)), tin=True),    # rose
-    dict(t0=7.60, t1=9.30, src=DRV, ss=1.3, speed=1.0, z=(1.3, 1.4), c=((.6, .6), (.58, .58))),             # beige close-up
-    dict(t0=9.30, t1=P3, src=DRV, ss=10.1, speed=1.0, z=(1.05, 1.15), c=((.5, .5), (.5, .45))),             # terracotta
-    dict(t0=P3, t1=12.90, src=DRV, ss=13.2, speed=0.95, z=(1.0, 1.1), c=((.5, .5), (.52, .5)), tin=True),   # lilac
-    dict(t0=12.90, t1=14.70, src=DRV, ss=15.4, speed=1.0, z=(1.35, 1.45), c=((.62, .6), (.6, .62))),        # mustard detail
-    dict(t0=14.70, t1=16.50, src="v5/flip72.mp4", ss=0.1, speed=0.55, dfps=72, z=(1.0, 1.06), c=((.5, .5), (.5, .5))),  # flip slow-mo
-    dict(t0=16.50, t1=CTA, src=DRV, ss=19.2, speed=1.0, z=(1.05, 1.15), c=((.5, .5), (.5, .45))),           # peach
+    # every shot starts on the reveal: the hand flips the previous mat away and the next one opens
+    dict(t0=0.00, t1=2.40, src=DRV, ss=22.75, speed=1.0, z=(1.0, 1.08), c=((.5, .5), (.48, .47))),          # teal
+    dict(t0=2.40, t1=P2, src=DRV, ss=3.55, speed=1.0, z=(1.0, 1.08), c=((.5, .5), (.5, .5))),               # ivory
+    dict(t0=P2, t1=7.60, src=DRV, ss=6.65, speed=1.0, z=(1.0, 1.08), c=((.5, .5), (.53, .53))),             # rose
+    dict(t0=7.60, t1=9.30, src=DRV, ss=0.05, speed=1.15, z=(1.0, 1.08), c=((.5, .5), (.52, .52))),          # beige
+    dict(t0=9.30, t1=P3, src=DRV, ss=9.25, speed=1.0, z=(1.0, 1.08), c=((.5, .5), (.5, .47))),              # terracotta
+    dict(t0=P3, t1=12.90, src=DRV, ss=12.15, speed=1.0, z=(1.0, 1.08), c=((.5, .5), (.52, .5))),            # lilac
+    dict(t0=12.90, t1=14.70, src=DRV, ss=14.75, speed=1.0, z=(1.0, 1.08), c=((.5, .5), (.52, .52))),        # mustard
+    dict(t0=14.70, t1=16.50, src="v5/flip72.mp4", ss=0.1, speed=0.55, dfps=72, z=(1.0, 1.04), c=((.5, .5), (.5, .5))),  # peach reveal, slow-mo
+    dict(t0=16.50, t1=CTA, src=DRV, ss=19.05, speed=1.0, z=(1.04, 1.12), c=((.5, .5), (.5, .46))),          # peach (continues)
     dict(t0=CTA, t1=TOTAL, src=DRV, ss=4.4, speed=0.4, z=(1.2, 1.25), c=((.5, .5), (.5, .5)), bg=True, tin=True),
 ]
 
