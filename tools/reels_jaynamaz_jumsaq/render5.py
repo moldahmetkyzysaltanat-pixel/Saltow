@@ -186,7 +186,7 @@ def main():
         frames, dfps = decode(sh)
         for fi in range(max(a, f0), min(b, f1)):
             t = fi / FPS
-            f = grade(shot_frame(sh, frames, dfps, t - sh["t0"]))
+            f = shot_frame(sh, frames, dfps, t - sh["t0"])  # no colour filters: natural footage
             ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             graphics(ov, t)
             o = np.asarray(ov, dtype=np.float32); al = o[..., 3:4] / 255.0
