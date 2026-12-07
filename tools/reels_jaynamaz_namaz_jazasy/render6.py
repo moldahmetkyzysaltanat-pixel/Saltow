@@ -11,22 +11,50 @@ U = "/root/.claude/uploads/fab92d7f-bb86-5aff-9f79-f7a3de782fe4/"
 FPS = 30
 VO_END = 62.80
 TOTAL = 66.30
-CLIPS = [  # (file, usable duration)  — in the order they were sent, each mat opens from its first frame
-    ("c04307d7-IMG_5444.mov", 3.25),
-    ("0e03e1ad-IMG_5445.mov", 4.62),
-    ("7485be54-IMG_5453.mov", 3.78),
-    ("97652235-IMG_5454.mov", 4.10),
-    ("58baba6c-IMG_5456.mov", 4.12),
-    ("4ce9c70e-IMG_5457.mov", 3.95),
+D = "v6/dl/"
+CLIPS = [  # (file, usable duration) — grouped per mat, each mat starts on its opening shot
+    (U + "c04307d7-IMG_5444.mov", 3.25), (U + "0e03e1ad-IMG_5445.mov", 4.62),   # cream / gold floral arch
+    (D + "d1.bin", 2.12), (D + "d6.bin", 5.40),                                  # multicolour damask
+    (U + "7485be54-IMG_5453.mov", 3.78), (U + "97652235-IMG_5454.mov", 4.10),   # white / navy lattice
+    (D + "d2.bin", 3.92), (D + "d4.bin", 5.02),                                  # pink-gold lattice
+    (D + "d3.bin", 4.74), (D + "d5.bin", 5.17),                                  # green weave
+    (U + "58baba6c-IMG_5456.mov", 4.12), (U + "4ce9c70e-IMG_5457.mov", 3.95),   # mauve moroccan
 ]
-# cuts on phrase boundaries; groups = which clip runs through which cuts
-CUTS = [0, 2.94, 6.50, 8.80,
-        11.60, 14.96, 17.68, 19.94,
-        22.48, 25.84, 28.04, 30.08,
-        32.20, 34.44, 35.92, 37.92, 40.02, 42.60,
-        45.28, 48.96, 52.28,
-        53.90, 56.58, 58.82, 60.70, VO_END]
-GROUP_END = [8.80, 19.94, 30.08, 42.60, 52.28, VO_END]
+# cuts on phrase boundaries
+CUTS = [0, 2.94, 4.72, 6.50, 8.80, 10.44,
+        11.60, 12.64, 14.96, 16.26, 17.68, 18.88, 19.94, 21.06,
+        22.48, 24.28, 25.84, 26.76, 28.04, 30.08, 31.22,
+        32.20, 33.36, 34.44, 35.92, 37.92, 39.22, 40.02, 41.30, 42.60, 44.04,
+        45.28, 46.90, 48.96, 50.54, 52.28,
+        53.90, 55.20, 56.58, 57.58, 58.82, 59.88, 60.70, 61.60, VO_END]
+
+
+def _groups():
+    """pick clip boundaries among CUTS so every clip plays at as even a speed as possible (DP)"""
+    import math as _m
+    n, m = len(CLIPS), len(CUTS) - 1
+    mean = sum(d for _, d in CLIPS) / VO_END
+    INF = float("inf")
+    best = [[INF] * (m + 1) for _ in range(n + 1)]; arg = [[0] * (m + 1) for _ in range(n + 1)]
+    best[0][0] = 0
+    for i in range(1, n + 1):
+        for j in range(i, m + 1):
+            for k in range(i - 1, j):
+                if best[i - 1][k] == INF:
+                    continue
+                dur = CUTS[j] - CUTS[k]
+                if j - k > 4 or dur < 1.4:
+                    continue
+                c = best[i - 1][k] + (_m.log(CLIPS[i - 1][1] / dur / mean)) ** 2 * 10 + (j - k - 2.2) ** 2 * 0.05
+                if c < best[i][j]:
+                    best[i][j], arg[i][j] = c, k
+    ends, j = [], m
+    for i in range(n, 0, -1):
+        ends.append(CUTS[j]); j = arg[i][j]
+    return ends[::-1]
+
+
+GROUP_END = _groups()
 # per-shot framing: (zoom from, zoom to, centre from, centre to) — wide / detail / medium alternate
 LOOKS = [
     (1.00, 1.10, (.5, .55), (.5, .45)),
@@ -46,11 +74,11 @@ def build_shots():
         f, dur = CLIPS[gi]
         speed = dur / (GROUP_END[gi] - g0)
         z0, z1, c0, c1 = LOOKS[k % len(LOOKS)] if a > 0 else (1.0, 1.12, (.5, .5), (.5, .44))
-        shots.append(dict(t0=a, t1=b, src=U + f, ss=(a - g0) * speed, speed=speed, z=(z0, z1), c=(c0, c1),
+        shots.append(dict(t0=a, t1=b, src=f, ss=(a - g0) * speed, speed=speed, z=(z0, z1), c=(c0, c1),
                           tin=a > 0 and a == g0))
         k += 1
     # end card: blurred last mat behind the CTA
-    shots.append(dict(t0=VO_END, t1=TOTAL, src=U + CLIPS[0][0], ss=0.3, speed=0.3, z=(1.1, 1.15),
+    shots.append(dict(t0=VO_END, t1=TOTAL, src=CLIPS[0][0], ss=0.3, speed=0.3, z=(1.1, 1.15),
                       c=((.5, .5), (.5, .5)), bg=True))
     return shots
 
@@ -131,23 +159,41 @@ MAXW = 900
 
 
 SUBL = []
+_SP = FSUB.getlength(" ")
+_ASC, _DESC = FSUB.getmetrics()
+
+
+def line_img(words):
+    """words: [(text, lime)] drawn on ONE common baseline so the line is perfectly straight"""
+    from PIL import ImageFilter
+    lw = sum(FSUB.getlength(w) for w, _ in words) + _SP * (len(words) - 1)
+    pad = 24
+    im = Image.new("RGBA", (int(lw) + pad * 2, _ASC + _DESC + pad * 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im); x = pad
+    for w, hl in words:
+        d.text((x, pad + _ASC), w, font=FSUB, fill=LIME if hl else WHITE, anchor="ls")
+        x += FSUB.getlength(w) + _SP
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.putalpha(im.split()[3].filter(ImageFilter.GaussianBlur(6)).point(lambda v: int(v * 0.6)))
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0)); out.alpha_composite(sh, (0, 3)); out.alpha_composite(im)
+    return out, lw
+
+
 for row in SUBS:
-    s, e, txt = row[:3]; ar = len(row) > 3
+    s_, e_, txt = row[:3]; ar = len(row) > 3
     ws = [(w.rstrip("*"), ar or w.endswith("*")) for w in txt.split()]
-    st = [w[0] for w in WORDS if s - 0.06 <= w[0] < e - 0.06]
-    if len(st) != len(ws):
-        st = [s + (e - s) * i / len(ws) * 0.85 for i in range(len(ws))]
-    st[0] = min(st[0], s)
-    imgs = [text_img(w, FSUB, LIME if hl else WHITE) for w, hl in ws]
-    space = 16 - 60
     lines, cur, cw = [], [], 0
-    for j, im in enumerate(imgs):
-        wj = im.width - 60
-        if cur and cw + 16 + wj > MAXW:
-            lines.append((cur, cw)); cur, cw = [], 0
-        cw = cw + (16 if cur else 0) + wj; cur.append(j)
-    lines.append((cur, cw))
-    SUBL.append((s, e, imgs, st, lines))
+    for w in ws:
+        wl = FSUB.getlength(w[0])
+        if cur and cw + _SP + wl > MAXW:
+            lines.append(cur); cur, cw = [], 0
+        cw = cw + (_SP if cur else 0) + wl; cur.append(w)
+    lines.append(cur)
+    if len(lines) == 2:  # balance the two lines (no lonely last word)
+        L = lambda ws_: sum(FSUB.getlength(w) for w, _ in ws_) + _SP * (len(ws_) - 1)
+        k = min(range(1, len(ws)), key=lambda k: max(L(ws[:k]), L(ws[k:])))
+        lines = [ws[:k], ws[k:]]
+    SUBL.append((s_, e_, [line_img(l) for l in lines]))
 
 
 def sub_card(w, h):
@@ -161,23 +207,15 @@ def draw_subs(ov, t):
     act = [i for i, r in enumerate(SUBL) if r[0] - 0.04 <= t < r[1] + 0.12]
     if not act:
         return
-    s, e, imgs, st, lines = SUBL[act[-1]]
-    lh = 84
-    cw = max(w for _, w in lines) + 70; chh = lh * len(lines) + 36
+    s, e, lines = SUBL[act[-1]]
+    lh = 82
+    nxt = any(r[0] - 0.04 <= t + 0.25 and r[0] > s for r in SUBL)
+    a = min(1, (t - s + 0.04) / 0.1) * (1 if (t < e or nxt) else 1 - min(1, (t - e) / 0.12))
+    cw = max(w for _, w in lines) + 72; chh = lh * len(lines) + 40
+    place(ov, sub_card(cw, chh), W / 2, SUB_Y, 1.0, a)
     y0 = SUB_Y - (len(lines) - 1) * lh / 2
-    a_card = min(1, (t - s + 0.04) / 0.12) * (1 - max(0, (t - e) / 0.12))
-    nxt = [r for r in SUBL if r[0] - 0.04 <= t + 0.2 and r[0] > s]
-    place(ov, sub_card(cw, chh), W / 2, SUB_Y, 1.0, a_card if (t < e or not nxt) else 1.0)
-    for li, (idx, lw) in enumerate(lines):
-        x = W / 2 - lw / 2
-        y = y0 + li * lh
-        for j in idx:
-            im = imgs[j]
-            if t >= st[j] - 0.04:
-                k = (t - (st[j] - 0.04)) / 0.16
-                sc = lerp(0.82, 1.0, back_out(k)) if k < 1 else 1
-                place(ov, im, x + (im.width - 60) / 2, y + 12 * (1 - ease_out(k)), sc, ease_out(min(1, k * 1.5)))
-            x += im.width - 60 + 16
+    for li, (im, _) in enumerate(lines):
+        place(ov, im, W / 2, y0 + li * lh + 4, 1.0, a)
 
 
 # ------------------------------------------------------------------ headline graphics
@@ -221,59 +259,15 @@ def headline(ov, t):
     """returns how much top darkening is needed"""
     d = ImageDraw.Draw(ov)
     k = 0.0
-    if t < 6.4:  # HOOK from frame 0
-        to = 6.35
+    if t < 3.3:  # HOOK title from frame 0, removed once the first sentence ends
+        to = 3.2
         s, a = pop_state(t, -0.2, to, dur=0.25)
         place(ov, chip("намаз оқымаған адамның"), W / 2, 330, s, a)
         boxed(ov, d, "ЖАЗАСЫ", W / 2, 455, -0.25, to, 150)
         s2, a2 = pop_state(t, 0.45, to)
         place(ov, glow(pill("ӨТЕ АУЫР", font("black", 80)), 22, 0.5, key="auyr"), W / 2, 625, s2, a2)
-        confetti(d, t, min(1, (t + .3) * 3) * (1 - ease_io((t - 6.1) / .25)))
-        k = 1 - ease_io((t - 6.1) / .3)
-    elif 6.5 <= t < 11.55:
-        k = ayah(ov, t, "Мүддәссир сүресі · 42-аят", 6.55, 11.5)
-        s, a = pop_state(t, 8.85, 11.5)
-        place(ov, chip("сендерді тозаққа"), W / 2, 560, s, a)
-        boxed(ov, d, "НЕ ТҮСІРДІ?", W / 2, 705, 8.92, 11.5, 112)
-    elif 11.6 <= t < 19.9:
-        k = ayah(ov, t, "Мүддәссир сүресі · 43-аят", 11.65, 19.85)
-        s, a = pop_state(t, 14.98, 19.85)
-        place(ov, chip("шіркін, біз"), W / 2, 560, s, a)
-        boxed(ov, d, "НАМАЗ", W / 2, 710, 15.05, 19.85, 130)
-        s2, a2 = pop_state(t, 16.3, 19.85)
-        place(ov, glow(pill("ОҚЫМАЙТЫН ЕДІК", font("black", 62)), 20, 0.5, key="oqy"), W / 2, 870, s2, a2)
-        confetti(d, t, a * 0.6)
-    elif 19.94 <= t < 25.8:
-        k, _ = pop_state(t, 19.96, 25.75)
-        s, a = pop_state(t, 19.96, 25.75)
-        place(ov, chip("бұл өте бір"), W / 2, 360, s, a)
-        boxed(ov, d, "ҚОРҚЫНЫШТЫ", W / 2, 480, 20.6, 25.75, 104)
-        s2, a2 = pop_state(t, 21.5, 25.75)
-        place(ov, glow(pill("АЯТ", font("black", 80)), 22, 0.5, key="ayat"), W / 2, 640, s2, a2)
-    elif 30.08 <= t < 37.92:
-        k, _ = pop_state(t, 30.1, 37.85)
-        s, a = pop_state(t, 30.1, 37.85)
-        place(ov, chip("намазды тастап қою"), W / 2, 360, s, a)
-        boxed(ov, d, "ТОЗАҚПЕН", W / 2, 480, 32.9, 37.85, 120)
-        s2, a2 = pop_state(t, 33.7, 37.85)
-        place(ov, glow(pill("БІРГЕ КЕЗІГУ", font("black", 70)), 22, 0.5, key="kez"), W / 2, 645, s2, a2)
-    elif 40.0 <= t < 45.2:
-        k, _ = pop_state(t, 40.02, 45.1)
-        s, a = pop_state(t, 40.02, 45.1)
-        place(ov, chip("намазды қаза қылудың жазасы"), W / 2, 360, s, a)
-        boxed(ov, d, "ЖЕҢІЛ ЕМЕС", W / 2, 485, 43.3, 45.1, 112)
-    elif 46.4 <= t < 53.85:
-        k = ayah(ov, t, "Мәун сүресі · 4-аят", 46.45, 53.8)
-        s, a = pop_state(t, 50.55, 53.8)
-        place(ov, chip("намазхандарға"), W / 2, 560, s, a)
-        boxed(ov, d, "УАЙЛ", W / 2, 710, 50.62, 53.8, 130)
-    elif 53.9 <= t < VO_END:
-        k = ayah(ov, t, "Мәун сүресі · 5-аят", 53.95, VO_END - 0.05)
-        s, a = pop_state(t, 56.6, VO_END - 0.05)
-        place(ov, chip("намаздарына"), W / 2, 560, s, a)
-        boxed(ov, d, "НЕМҚҰРАЙЛЫ", W / 2, 705, 57.3, VO_END - 0.05, 104)
-        s2, a2 = pop_state(t, 58.85, VO_END - 0.05)
-        place(ov, glow(pill("ҚАРАМАҢЫЗ", font("black", 66)), 22, 0.5, key="qar"), W / 2, 870, s2, a2)
+        confetti(d, t, min(1, (t + .3) * 3) * (1 - ease_io((t - 2.95) / .25)))
+        k = 1 - ease_io((t - 3.0) / .3)
     return k
 
 
