@@ -14,32 +14,40 @@ VO_END = 62.80
 TOTAL = 66.30
 XF = 0.40  # soft cross-dissolve between shots (calm, easy on the eyes)
 # best stable windows of the SECDEM footage; one story: bag -> unzip -> roll -> unroll -> details -> whole mat
-S = lambda t0, t1, src, ss, sp, z=(1.0, 1.05): dict(t0=t0, t1=t1, src=src, ss=ss, speed=sp, z=z)
+S = lambda t0, t1, src, ss, sp, z=(1.0, 1.05), c=((.5, .5), (.5, .5)): dict(t0=t0, t1=t1, src=src, ss=ss, speed=sp, z=z, c=c)
+PH = "v8/e3.jpg"  # still photo of the whole mat (bright, clean) — used for wide / medium framings
+# shot sizes alternate W(ide) -> M(edium) -> C(lose) so details never run back-to-back
 SHOTS = [
-    S(0.00, 2.94, E + "e4.bin", 0.0, 1.0, (1.0, 1.04)),        # whole mat, top-down (hook)
-    S(2.94, 6.50, E + "e1.bin", 46.0, 0.75),                   # embossed mihrab arch
-    S(6.50, 8.80, E + "e1.bin", 8.6, 0.8),                     # gold SECDEM bag
-    S(8.80, 11.60, E + "e1.bin", 13.0, 0.8),                   # unzipping
-    S(11.60, 14.96, E + "e1.bin", 16.0, 0.8),
-    S(14.96, 17.68, E + "e1.bin", 21.0, 0.8),                  # mat comes out
-    S(17.68, 19.94, E + "e1.bin", 27.0, 0.8),                  # rolled mat
-    S(19.94, 22.48, E + "e1.bin", 29.5, 0.8),
-    S(22.48, 25.84, E + "e1.bin", 36.5, 0.75),                 # unrolling
-    S(25.84, 30.08, E + "e1.bin", 39.5, 0.75),
-    S(30.08, 34.44, E + "e2.bin", 0.0, 0.8),                   # silver trim edge
-    S(34.44, 37.92, E + "e2.bin", 4.0, 0.8),
-    S(37.92, 42.60, E + "e1.bin", 49.0, 0.75, (1.05, 1.0)),    # arch, steady
-    S(42.60, 45.28, E + "e1.bin", 68.0, 0.75),                 # thickness
-    S(45.28, 48.96, E + "e1.bin", 70.0, 0.75),
-    S(48.96, 52.28, E + "e1.bin", 77.0, 0.75),                 # soft pile
-    S(52.28, 56.58, E + "e1.bin", 62.0, 0.6),                  # non-slip backing
-    S(56.58, 60.70, E + "e1.bin", 88.5, 0.8),                  # whole mat laid out
-    S(60.70, VO_END, E + "e1.bin", 96.0, 0.8),
-    dict(S(VO_END, TOTAL, E + "e1.bin", 98.0, 0.6, (1.04, 1.08)), dark=0.5),   # CTA
+    S(0.00, 2.94, E + "e4.bin", 0.0, 1.0, (1.0, 1.04)),                     # W whole mat (hook)
+    S(2.94, 6.50, E + "e1.bin", 46.0, 0.75),                                # M embossed arch
+    S(6.50, 8.80, E + "e1.bin", 8.6, 0.8),                                  # W gold SECDEM bag
+    S(8.80, 11.60, E + "e2.bin", 0.0, 0.8),                                 # C silver trim
+    S(11.60, 14.96, E + "e4.bin", 3.0, 0.75, (1.05, 1.0)),                  # W whole mat
+    S(14.96, 17.68, E + "e1.bin", 39.5, 0.75),                              # M unrolling
+    S(17.68, 19.94, E + "e1.bin", 68.0, 0.75),                              # C soft pile
+    S(19.94, 22.48, PH, 0, 0, (1.0, 1.05)),                                 # W photo
+    S(22.48, 25.84, E + "e1.bin", 49.0, 0.75),                              # M arch
+    S(25.84, 30.08, E + "e1.bin", 77.0, 0.7),                               # C thickness in hand
+    S(30.08, 34.44, E + "e1.bin", 21.0, 0.7),                               # W mat out of the bag
+    S(34.44, 37.92, PH, 0, 0, (1.7, 1.75), ((.5, .40), (.5, .37))),        # M arch from photo
+    S(37.92, 42.60, E + "e2.bin", 4.0, 0.6),                                # C trim
+    S(42.60, 45.28, PH, 0, 0, (1.15, 1.15), ((.5, .38), (.5, .62))),       # W photo, slow tilt down
+    S(45.28, 48.96, E + "e1.bin", 70.2, 0.7),                               # C pile
+    S(48.96, 52.28, E + "e1.bin", 42.0, 0.75),                              # M unrolled emboss
+    S(52.28, 56.58, E + "e1.bin", 62.0, 0.6),                               # C non-slip backing
+    S(56.58, 60.70, E + "e1.bin", 51.6, 0.45),                              # M arch
+    S(60.70, VO_END, PH, 0, 0, (1.6, 1.0), ((.5, .45), (.5, .5))),         # W reveal of the whole mat
+    dict(S(VO_END, TOTAL, PH, 0, 0, (1.0, 1.04)), dark=0.5),               # CTA
 ]
+_photo = None
 
 
 def decode(sh, extra=0.0):
+    global _photo
+    if sh["src"] == PH:
+        if _photo is None:
+            _photo = np.array(Image.open(PH).convert("RGB").resize((1620, 2880), Image.LANCZOS))
+        return [_photo]
     need = (sh["t1"] - sh["t0"] + extra) * sh["speed"] + 0.1
     cmd = ["ffmpeg", "-v", "error", "-ss", f"{sh['ss']:.3f}", "-t", f"{need:.3f}", "-i", sh["src"],
            "-vf", "scale=1216:2160:flags=lanczos", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
@@ -52,7 +60,8 @@ def shot_frame(sh, frames, lt):
     dur = sh["t1"] - sh["t0"]
     z = lerp(*sh["z"], ease_io(min(1.0, lt / dur)))
     idx = min(len(frames) - 1, int(round(lt * sh["speed"] * 60)))
-    f, _ = warp(frames[idx], z, 0.5, 0.5)
+    x = ease_io(min(1.0, lt / dur)); (c0x, c0y), (c1x, c1y) = sh["c"]
+    f, _ = warp(frames[idx], z, lerp(c0x, c1x, x), lerp(c0y, c1y, x))
     if sh.get("dark"):
         k = sh["dark"] * ease_out(min(1, lt / 0.5))
         f = (f.astype(np.float32) * (1 - k)).astype(np.uint8)
