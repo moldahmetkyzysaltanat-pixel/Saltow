@@ -303,7 +303,7 @@ class Logo:
 class Snow:
     """Жеңіл қар — екі тереңдік қабаты, көзге жұмсақ."""
 
-    def __init__(self, n=70, seed=3):
+    def __init__(self, n=55, seed=3):
         r = np.random.default_rng(seed)
         self.f = [(r.uniform(0, W), r.uniform(0, H), r.uniform(50, 170), r.uniform(1.5, 6.5),
                    r.uniform(15, 45), r.uniform(0, 6.28), r.uniform(0.6, 1.4)) for _ in range(n)]
@@ -343,6 +343,266 @@ class Chips:
                 i = ease_back((t - ts) / 0.35, 2.0)
                 a = min(ease((t - ts) / 0.2), o)
                 place(cv, lay, cx, cy, opacity=a, scale=0.6 + 0.4 * i, blur=(1 - a) * 8)
+
+
+
+# ================================================================ моушн-графика v3
+def rounded_mask(w, h, r):
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, w - 1, h - 1), radius=r, fill=255)
+    return m
+
+
+def frosted(cv, box, r, opacity, tint=0.13):
+    """Артындағыны бұлыңғырлап, ақ реңк береді — glass эффект."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    x0, y0 = max(x0, 0), max(y0, 0)
+    x1, y1 = min(x1, W), min(y1, H)
+    w, h = x1 - x0, y1 - y0
+    if w < 4 or h < 4 or opacity <= 0.01:
+        return
+    reg = cv.crop((x0, y0, x1, y1)).convert("RGB")
+    small = reg.resize((max(1, w // 4), max(1, h // 4)), Image.BILINEAR).filter(ImageFilter.GaussianBlur(5))
+    a = np.asarray(small.resize((w, h), Image.BICUBIC)).astype(np.float32)
+    a = a * (1 - tint) + 255 * tint
+    a = a * 0.92
+    gl = Image.fromarray(a.clip(0, 255).astype(np.uint8)).convert("RGBA")
+    m = rounded_mask(w, h, r).point(lambda v: int(v * opacity))
+    gl.putalpha(m)
+    cv.alpha_composite(gl, (x0, y0))
+    d = ImageDraw.Draw(cv, "RGBA")
+    d.rounded_rectangle((x0, y0, x1 - 1, y1 - 1), radius=r, outline=(255, 255, 255, int(110 * opacity)), width=2)
+
+
+class GlassCard:
+    """Reference-тегі iOS glass-карточка: Dynamic Island + екі жақта glass иконкалар."""
+
+    def __init__(self, t0, t1, box, icons=True):
+        self.t0, self.t1, self.box, self.icons = t0, t1, box, icons
+
+    def draw(self, cv, t):
+        if not (self.t0 <= t <= self.t1):
+            return
+        i = ease_back((t - self.t0) / 0.55, 1.2)
+        o = ease((self.t1 - t) / 0.3)
+        k = min(ease((t - self.t0) / 0.35), o)
+        x0, y0, x1, y1 = self.box
+        dy = (1 - i) * -140
+        sc = 0.92 + 0.08 * i
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2 + dy
+        hw, hh = (x1 - x0) / 2 * sc, (y1 - y0) / 2 * sc
+        frosted(cv, (cx - hw, cy - hh, cx + hw, cy + hh), 56, k)
+        d = ImageDraw.Draw(cv, "RGBA")
+        # Dynamic Island
+        d.rounded_rectangle((cx - 80, cy - hh + 22, cx + 80, cy - hh + 58), radius=18, fill=(255, 255, 255, int(235 * k)))
+        if not self.icons:
+            return
+        # сол жақ: ↗ таблетка, оң жақ: ✓ шаршы — сәл кешігіп, ұшып келеді
+        j = ease_back((t - self.t0 - 0.35) / 0.5, 1.6)
+        kk = min(ease((t - self.t0 - 0.35) / 0.3), o)
+        if kk <= 0.01:
+            return
+        bob = math.sin(t * 2.2) * 6
+        lx, ly = cx - hw - 10 - (1 - j) * 120, cy + hh * 0.35 + bob
+        frosted(cv, (lx - 60, ly - 32, lx + 60, ly + 32), 32, kk)
+        d = ImageDraw.Draw(cv, "RGBA")
+        wcol = (255, 255, 255, int(255 * kk))
+        d.line([(lx - 14, ly + 14), (lx + 14, ly - 14)], fill=wcol, width=5)
+        d.line([(lx - 2, ly - 14), (lx + 14, ly - 14), (lx + 14, ly + 2)], fill=wcol, width=5)
+        rx, ry = cx + hw + 10 + (1 - j) * 120, cy - hh * 0.05 - bob
+        frosted(cv, (rx - 46, ry - 46, rx + 46, ry + 46), 24, kk)
+        d = ImageDraw.Draw(cv, "RGBA")
+        d.ellipse((rx - 22, ry - 22, rx + 22, ry + 22), fill=wcol)
+        d.line([(rx - 10, ry), (rx - 3, ry + 8), (rx + 11, ry - 8)], fill=(0, 0, 0, int(255 * kk)), width=5)
+
+
+def icon_draw(d, kind, cx, cy, s, col):
+    if kind == "star":
+        pts = []
+        for n in range(10):
+            r = s if n % 2 == 0 else s * 0.45
+            a = -math.pi / 2 + n * math.pi / 5
+            pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
+        d.polygon(pts, outline=col, width=5)
+    elif kind == "target":
+        for r in (s, s * 0.6, s * 0.22):
+            d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=col, width=5)
+    elif kind == "spark":
+        L, w = s, s * 0.22
+        d.polygon([(cx, cy - L), (cx + w, cy - w), (cx + L, cy), (cx + w, cy + w), (cx, cy + L),
+                   (cx - w, cy + w), (cx - L, cy), (cx - w, cy - w)], outline=col, width=5)
+
+
+class IconStack:
+    """1-2-3 glass тақташалар, кезекпен белсенді болады (reference-тегі сияқты)."""
+
+    def __init__(self, items, t0, t1, actives, x=905, ys=(640, 835, 1030)):
+        self.items, self.t0, self.t1, self.actives, self.x, self.ys = items, t0, t1, actives, x, ys
+        self.f = font(F_BOLD, 28)
+        self.fn = font(F_BLACK, 24)
+
+    def draw(self, cv, t):
+        if not (self.t0 <= t <= self.t1):
+            return
+        o = ease((self.t1 - t) / 0.3)
+        for n, ((label, kind), y) in enumerate(zip(self.items, self.ys)):
+            i = ease_back((t - self.t0 - n * 0.12) / 0.45, 1.6)
+            k = min(ease((t - self.t0 - n * 0.12) / 0.3), o)
+            if k <= 0.01:
+                continue
+            a0, a1 = self.actives[n]
+            act = ease((t - a0) / 0.25) * ease((a1 - t) / 0.25) if a0 <= t <= a1 else 0
+            sc = 1 + 0.12 * act
+            w, h = 150 * sc, 170 * sc
+            cx = self.x + (1 - i) * 220
+            box = (cx - w / 2, y - h / 2, cx + w / 2, y + h / 2)
+            frosted(cv, box, 30, k * (1 - act * 0.6))
+            d = ImageDraw.Draw(cv, "RGBA")
+            if act > 0:
+                glow = Image.new("RGBA", (int(w) + 80, int(h) + 80), (0, 0, 0, 0))
+                ImageDraw.Draw(glow).rounded_rectangle((40, 40, 40 + w, 40 + h), radius=30,
+                                                       fill=(255, 255, 255, int(150 * act * k)))
+                cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(20)), (int(box[0] - 40), int(box[1] - 40)))
+                d = ImageDraw.Draw(cv, "RGBA")
+                d.rounded_rectangle(box, radius=30, fill=(255, 255, 255, int(245 * act * k)))
+            fg = tuple(int(255 * (1 - act)) for _ in range(3)) + (int(255 * k),)
+            icon_draw(d, kind, cx, y - 18 * sc, 34 * sc, fg)
+            tw = d.textlength(label, font=self.f)
+            d.text((cx - tw / 2, y + 34 * sc), label, font=self.f, fill=fg)
+            # нөмір
+            nx, ny = box[0] + 4, box[1] + 4
+            d.ellipse((nx - 20, ny - 20, nx + 20, ny + 20), fill=(255, 255, 255, int(255 * k)))
+            nt = str(n + 1)
+            d.text((nx - d.textlength(nt, font=self.fn) / 2, ny - 15), nt, font=self.fn, fill=(0, 0, 0, int(255 * k)))
+
+
+class Slider:
+    """Минимализм → Күрделі: glass шкала, тұтқа жылжиды."""
+
+    def __init__(self, t0, t_mid, t1, y=1250):
+        self.t0, self.tm, self.t1, self.y = t0, t_mid, t1, y
+        self.f = font(F_BOLD, 34)
+
+    def draw(self, cv, t):
+        if not (self.t0 <= t <= self.t1):
+            return
+        o = ease((self.t1 - t) / 0.3)
+        k = min(ease((t - self.t0) / 0.35), o)
+        x0, x1, y = 150, W - 150, self.y
+        frosted(cv, (x0 - 40, y - 85, x1 + 40, y + 75), 40, k)
+        d = ImageDraw.Draw(cv, "RGBA")
+        p = 0.08 + 0.84 * (0.25 * ease((t - self.t0 - 0.2) / 0.6) + 0.75 * ease((t - self.tm - 0.1) / 0.9))
+        d.rounded_rectangle((x0, y + 10, x1, y + 22), radius=6, fill=(255, 255, 255, int(70 * k)))
+        kx = x0 + (x1 - x0) * p
+        d.rounded_rectangle((x0, y + 10, kx, y + 22), radius=6, fill=(255, 255, 255, int(240 * k)))
+        for n in range(11):
+            tx = x0 + (x1 - x0) * n / 10
+            d.line([(tx, y + 32), (tx, y + 40)], fill=(255, 255, 255, int(90 * k)), width=2)
+        glow = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((30, 30, 90, 90), fill=(255, 255, 255, int(200 * k)))
+        cv.alpha_composite(glow.filter(ImageFilter.GaussianBlur(12)), (int(kx - 60), int(y + 16 - 60)))
+        d = ImageDraw.Draw(cv, "RGBA")
+        d.ellipse((kx - 24, y - 8, kx + 24, y + 40), fill=(255, 255, 255, int(255 * k)))
+        d.ellipse((kx - 8, y + 8, kx + 8, y + 24), fill=(0, 0, 0, int(255 * k)))
+        for txt, x, right, on in (("Минимал", x0, False, p < 0.5), ("Күрделі", x1, True, p >= 0.5)):
+            tw = d.textlength(txt, font=self.f)
+            a = int(255 * k * (1 if on else 0.45))
+            d.text((x - tw if right else x, y - 62), txt, font=self.f, fill=(255, 255, 255, a))
+
+
+class PhotoCards:
+    """Деталь кадрлары: ақ жиекті фото-карточкалар, серпіліп ұшып келеді."""
+
+    def __init__(self, stills, t0, t1, y=880):
+        self.cards = []
+        conf = [(-275, -9, 0.0), (0, 4, 0.12), (275, -4, 0.24)]
+        for im, (dx, rot, dl) in zip(stills, conf):
+            w, h = 250, 320
+            src = Image.fromarray(im)
+            sw, sh = src.size
+            cw = sw * 0.62
+            ch = cw * h / w
+            src = src.resize((w, h), Image.LANCZOS, box=(sw / 2 - cw / 2, sh * 0.42 - ch / 2, sw / 2 + cw / 2, sh * 0.42 + ch / 2))
+            card = Image.new("RGBA", (w + 24 + 60, h + 24 + 60), (0, 0, 0, 0))
+            sh_ = Image.new("RGBA", card.size, (0, 0, 0, 0))
+            ImageDraw.Draw(sh_).rounded_rectangle((30, 36, 30 + w + 24, 36 + h + 24), radius=26, fill=(0, 0, 0, 140))
+            card.alpha_composite(sh_.filter(ImageFilter.GaussianBlur(14)))
+            ImageDraw.Draw(card).rounded_rectangle((30, 30, 30 + w + 24, 30 + h + 24), radius=26, fill=(255, 255, 255, 255))
+            ph = src.convert("RGBA")
+            ph.putalpha(rounded_mask(w, h, 16))
+            card.alpha_composite(ph, (42, 42))
+            self.cards.append((card, dx, rot, dl))
+        self.t0, self.t1, self.y = t0, t1, y
+
+    def draw(self, cv, t):
+        if not (self.t0 <= t <= self.t1):
+            return
+        o = ease((self.t1 - t) / 0.3)
+        for card, dx, rot, dl in self.cards:
+            p = (t - self.t0 - dl) / 0.6
+            if p <= 0:
+                continue
+            i = ease_back(p, 2.2)
+            k = min(ease(p / 0.5), o)
+            fl = math.sin(t * 1.8 + dx) * 5
+            im = card.rotate(rot + (1 - i) * 25, resample=Image.BICUBIC, expand=True)
+            place(cv, im, W / 2 + dx + (1 - i) * 700, self.y + fl + (1 - i) * 120, opacity=k,
+                  scale=0.7 + 0.3 * i, blur=(1 - k) * 8)
+
+
+class NeonIris:
+    """Қара фон + неон сыйлық иконкасы + айналатын доға, сосын шеңбер-ашылу (iris)."""
+
+    def __init__(self, t0, hold=0.75, open_=0.5, cy=820):
+        self.t0, self.hold, self.open, self.cy = t0, hold, open_, cy
+        S = 420
+        ic = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(ic)
+        c = S / 2
+        d.rounded_rectangle((c - 150, c - 150, c + 150, c + 150), radius=60, outline=(255, 255, 255, 255), width=7)
+        d.rounded_rectangle((c - 80, c - 25, c + 80, c + 85), radius=8, outline=(255, 255, 255, 255), width=6)
+        d.rounded_rectangle((c - 92, c - 60, c + 92, c - 25), radius=8, outline=(255, 255, 255, 255), width=6)
+        d.line([(c, c - 60), (c, c + 85)], fill=(255, 255, 255, 255), width=6)
+        d.ellipse((c - 52, c - 100, c - 2, c - 60), outline=(255, 255, 255, 255), width=6)
+        d.ellipse((c + 2, c - 100, c + 52, c - 60), outline=(255, 255, 255, 255), width=6)
+        glow = ic.filter(ImageFilter.GaussianBlur(14))
+        out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        for _ in range(3):
+            out.alpha_composite(glow)
+        out.alpha_composite(ic)
+        self.icon = out
+
+    def draw(self, cv, t):
+        lt = t - self.t0
+        if not (-0.15 <= lt <= self.hold + self.open):
+            return
+        cy = self.cy
+        fade_in = ease((lt + 0.15) / 0.15)
+        if lt < self.hold:
+            r = 0
+        else:
+            r = 1300 * ease((lt - self.hold) / self.open) ** 1.4
+        blk = Image.new("RGBA", (W, H), (6, 6, 8, int(255 * fade_in)))
+        if r > 0:
+            m = Image.new("L", (W, H), 255)
+            ImageDraw.Draw(m).ellipse((W / 2 - r, cy - r, W / 2 + r, cy + r), fill=0)
+            m = m.filter(ImageFilter.GaussianBlur(6)).point(lambda v: int(v * fade_in))
+            blk.putalpha(m)
+        cv.alpha_composite(blk)
+        ki = ease(lt / 0.35) if lt < self.hold else 1 - ease((lt - self.hold) / (self.open * 0.7))
+        if ki > 0.01:
+            sc = 0.8 + 0.2 * ease(lt / 0.4) + (0.6 * ease((lt - self.hold) / self.open) if lt > self.hold else 0)
+            place(cv, self.icon, W / 2, cy, opacity=ki, scale=sc, blur=(1 - ki) * 10)
+            # айналатын неон доға
+            p = ease(lt / (self.hold * 0.9))
+            arc = Image.new("RGBA", (700, 700), (0, 0, 0, 0))
+            ImageDraw.Draw(arc).arc((60, 60, 640, 640), -90, -90 + 360 * p, fill=(255, 255, 255, 255), width=8)
+            g = arc.filter(ImageFilter.GaussianBlur(12))
+            arc2 = Image.new("RGBA", arc.size, (0, 0, 0, 0))
+            arc2.alpha_composite(g)
+            arc2.alpha_composite(g)
+            arc2.alpha_composite(arc)
+            place(cv, arc2, W / 2, cy, opacity=ki, scale=sc)
 
 
 class Progress:
@@ -440,36 +700,43 @@ def build():
 def main():
     clips, starts, end_fr, end_start, total = build()
     s = starts
+    stills = [load_frames(n_, t_, 0.05)[0] for n_, t_ in
+              (("IMG_4850.mov", 1.0), ("IMG_4838.mov", 1.5), ("IMG_4853.mov", 4.2))]
     ov = [
+        NeonIris(s[7]),
         Snow(),
         Logo(f"{GFX}/logo_white.png", 300, 0.0, end_start - 0.1, 175, opacity=0.85),
-        # 1 — HOOK
-        Pill("Del Papa × Nutella", 0.05, s[1] + 0.1, 330, size=50),
-        Keyword("ЕРЕКШЕ", 0.25, s[1] + 0.15, size=180),
-        Subtitle("жаңа жылдық коллаборация", 0.6, s[1] + 0.15),
-        # 2 — фасад
+        # 1 — HOOK: glass-карточка
+        GlassCard(0.0, s[1] + 0.1, (165, 245, 915, 640)),
+        Pill("Del Papa × Nutella", 0.15, s[1] + 0.1, 340, size=50),
+        Keyword("ЕРЕКШЕ", 0.35, s[1] + 0.15, size=180, y=500),
+        Subtitle("жаңа жылдық коллаборация", 0.7, s[1] + 0.15),
+        # 2–3 — 1-2-3 иконка-стек
+        IconStack([("Қолдан", "star"), ("Ұқыпты", "target"), ("Ерекше", "spark")],
+                  s[1] + 0.2, s[3] + 0.05,
+                  [(s[1] + 0.5, s[2] + 0.1), (s[2] + 0.1, s[2] + 1.1), (s[2] + 1.1, s[3] + 0.05)]),
         Keyword("ҚОЛДАН", s[1] + 0.1, s[2] + 0.1, sparkle=False),
         Subtitle("Әр бөлшегі — қолдан жасалған", s[1] + 0.2, s[2] + 0.1),
-        # 3 — деталь: терезе
         Keyword("ҰҚЫПТЫ", s[2] + 0.1, s[3] + 0.1),
         Subtitle("Әр элементі — ұқыптылықпен", s[2] + 0.2, s[3] + 0.1),
-        # 4 — ірі: пряник адам
+        # 4–5 — слайдер
+        Slider(s[3] + 0.1, s[4], s[5] + 0.1),
         Keyword("МИНИМАЛИЗМНЕН", s[3] + 0.1, s[4] + 0.1, sparkle=False),
-        # 5 — деталь: сыйлық, шырша
         Keyword("КҮРДЕЛІГЕ ДЕЙІН", s[4] + 0.1, s[5] + 0.1),
-        # 6 — орта: өрнек
+        # 6–7 — фото-карточкалар
+        PhotoCards(stills, s[5] + 0.15, s[7] + 0.05),
         Subtitle("Бәрін сіздің қалауыңызша жасаймыз", s[5] + 0.1, s[6] + 0.1),
-        # 7 — орта
         Keyword("СІЗДІҢ ИДЕЯҢЫЗ", s[6] + 0.1, s[7] + 0.1),
         Subtitle("басты орында!", s[6] + 0.25, s[7] + 0.1),
-        # 8 — жалпы: тапсырыс түрлері
-        Keyword("ТАПСЫРЫС", s[7] + 0.1, s[8] + 0.1),
-        Subtitle("қабылдаймыз", s[7] + 0.3, s[8] + 0.1, y=1090),
+        # 8 — неон-интро → тапсырыс түрлері
+        Keyword("ТАПСЫРЫС", s[7] + 0.85, s[8] + 0.1),
+        Subtitle("қабылдаймыз", s[7] + 1.0, s[8] + 0.1, y=1090),
         Chips(["Жаңа жыл", "Мерекелік кеш", "Фотозона", "Сыйлықтар"],
-              s[7] + 0.7, s[8] + 0.1, 1220),
-        # 9 — жекеге жаз
-        Pill("Директ", s[8] + 0.05, end_start + 0.1, 330, size=50, icon=True),
-        Keyword("ЖЕКЕГЕ ЖАЗ", s[8] + 0.15, end_start + 0.1),
+              s[7] + 1.3, s[8] + 0.1, 1220),
+        # 9 — жекеге жаз: glass-карточка
+        GlassCard(s[8] - 0.05, end_start + 0.1, (165, 245, 915, 640)),
+        Pill("Директ", s[8] + 0.1, end_start + 0.1, 340, size=50, icon=True),
+        Keyword("ЖЕКЕГЕ ЖАЗ", s[8] + 0.2, end_start + 0.1, y=500),
         Subtitle("Бағасы мен тапсырыс — директте", s[8] + 0.3, end_start + 0.1),
         Progress(end_start),
         EndCard(end_start),
@@ -541,7 +808,9 @@ def main():
     # ---- дыбыс: музыка + SFX + түсірілімнің амбиенті (ақырын)
     wav = OUT + ".music.wav"
     make_music(total, cuts=list(starts[1:]) + [end_start], drop_at=end_start,
-               click_at=end_start + CLICK, sparkles=[0.6], out_wav=wav)
+               click_at=end_start + CLICK,
+               sparkles=[0.6, s[1] + 0.5, s[2] + 0.1, s[2] + 1.1, s[5] + 0.25, s[5] + 0.4,
+                         s[5] + 0.55, s[7] + 0.1, s[7] + 1.3, s[8] + 0.4], out_wav=wav)
     parts, filt = [], []
     for (shot, nfr), st in zip(clips, starts):
         parts += ["-ss", str(shot[1]), "-t", str(nfr / FPS), "-i", f"{SRC}/{shot[0]}"]
