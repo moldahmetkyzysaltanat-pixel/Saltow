@@ -20,6 +20,25 @@ from render import (F_BLACK, F_SEMI, FPS, GFX, H, OUT, SRC, W, XF, Chips, EndCar
 from music import make_music  # noqa: E402
 
 XS = XF / FPS
+
+# озвучкадағы «ыы/ээ» мен кідірістер (энергия талдауы, −37 дБ-дан төмен ≥0.2 с, 0.08 с қор қалдырылған)
+CUTS = [(0.0, 0.92), (3.66, 3.72), (8.16, 8.44), (9.78, 10.18), (12.04, 12.48), (14.98, 15.66),
+        (18.28, 18.84), (21.34, 21.68), (24.96, 25.34), (27.16, 27.74), (30.34, 30.70), (33.58, 33.98),
+        (35.32, 35.50), (36.70, 36.98), (39.94, 40.24), (41.26, 41.50), (43.46, 44.16)]
+
+
+def T(t):
+    """Ескі уақыт (озвучканың түпнұсқасы) → жаңа уақыт (кідірістер кесілген)."""
+    return t - sum(min(e, t) - s for s, e in CUTS if t > s)
+
+
+def G(tn):
+    """Жаңа уақыт → ескі уақыт (кесілген аралықтарды аттап өтеді)."""
+    t = tn
+    for s, e in CUTS:
+        if t >= s:
+            t += e - s
+    return t
 E0, E1 = 37.0, 40.25        # соңғы «тіркел» карточкасы
 TOTAL = 45.6
 R.CLICK = 39.6 - E0           # «тіркеліп» сөзінде батырма басылады
@@ -46,7 +65,7 @@ END_SRC = ("IMG_4840.mov", 4.6, 1.2)
 
 # озвучка: (мәтін-бөлігі, [(сөз, уақыт)...], көріну соңы)
 CAPS = [
-    ([("Del", 0.10), ("Papa", 0.45), ("×", 1.30), ("Nutella", 1.86)], 2.45),
+    ([("Del", 0.96), ("Papa", 1.22), ("×", 1.50), ("Nutella", 1.86)], 2.45),
     ([("ерекше", 2.50), ("жаңа", 3.00), ("жылдық", 3.36), ("коллаборация", 3.96)], 5.10),
     ([("Әрбір", 5.20), ("бөлшегі", 5.58), ("—", 6.10), ("қолдан", 6.16), ("жасалған,", 6.52)], 6.95),
     ([("әрбір", 7.00), ("элементі", 7.44), ("—", 8.50), ("ұқыптылықпен", 8.54), ("дайындалған.", 9.22)], 10.20),
@@ -54,7 +73,7 @@ CAPS = [
     ([("күрделі", 12.48), ("әрі", 13.12), ("ерекше", 13.42), ("композицияларға", 13.82), ("дейін", 14.72)], 15.70),
     ([("барлығын", 15.76), ("сіздің", 16.26), ("қалауыңызға", 16.62), ("сай", 17.28), ("жасап", 17.52),
       ("береміз.", 17.78)], 18.25),
-    ([("Біз", 18.28), ("үшін", 18.90), ("әр", 19.36), ("тапсырыс", 19.66), ("—", 20.20), ("жеке", 20.26),
+    ([("Біз", 18.88), ("үшін", 19.10), ("әр", 19.36), ("тапсырыс", 19.66), ("—", 20.20), ("жеке", 20.26),
       ("шығармашылық", 20.46), ("жоба.", 21.06)], 21.70),
     ([("Сондықтан", 21.78), ("сіздің", 22.60), ("идеяңыз", 22.78), ("бен", 23.40), ("қалауыңыз", 23.56),
       ("басты", 24.22), ("орында!", 24.60)], 25.30),
@@ -222,8 +241,9 @@ def end_bg(end_fr, lt, cache):
 
 
 def main():
-    starts = [sh[2] for sh in SHOTS]
-    nfrs = [int(round((sh[3] - sh[2] + XS) * FPS)) for sh in SHOTS]
+    starts = [T(sh[2]) for sh in SHOTS]
+    nfrs = [int(round((T(sh[3]) - T(sh[2]) + XS) * FPS)) for sh in SHOTS]
+    total_n = T(TOTAL)
     stills = [load_frames(n_, t_, 0.05)[0] for n_, t_ in
               (("IMG_4850.mov", 1.0), ("IMG_4838.mov", 1.5), ("IMG_4852.mov", 1.2))]
     end_fr = load_frames(*END_SRC)
@@ -235,7 +255,7 @@ def main():
         # 01 — Del Papa мен Nutella — ерекше жаңа жылдық коллаборация
         GlassCard(0.0, 5.15, (165, 245, 915, 640)),
         Pill("Del Papa × Nutella", 0.15, 5.15, 340, size=50),
-        Keyword("DEL PAPA", 0.10, 1.86, y=500, sparkle=False),
+        Keyword("DEL PAPA", 0.96, 1.86, y=500, sparkle=False),
         Keyword("NUTELLA", 1.86, 2.48, y=500, sparkle=False),
         Keyword("ЕРЕКШЕ", 2.50, 3.95, size=180, y=500),
         Keyword("КОЛЛАБОРАЦИЯ", 3.96, 5.15, y=500, sparkle=False),
@@ -292,13 +312,14 @@ def main():
                             "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
                             "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT + ".video.mp4"],
                            stdin=subprocess.PIPE)
-    n_total = int(round(TOTAL * FPS))
+    n_total = int(round(total_n * FPS))
     cache, ecache = {}, {}
     for fi in range(n_total):
-        t = fi / FPS
+        tn = fi / FPS
+        t = G(tn)  # графика ескі (озвучка) уақытында салынады
         layers = []  # (start, float img, alpha)
         for ci, (sh, nfr, st) in enumerate(zip(SHOTS, nfrs, starts)):
-            lf = fi - int(round(st * FPS))
+            lf = fi - int(round(st * FPS))  # видео — жаңа уақытта, үзіліссіз
             if lf >= nfr and ci in cache:
                 del cache[ci]
             if 0 <= lf < nfr:
@@ -315,7 +336,7 @@ def main():
                 a = min(1.0, (lf + 1) / XF) if st > 0 else 1.0
                 layers.append((st, cine_grade(kenburns(fr[min(lf, len(fr) - 1)], z, cx, cy)), a))
         if E0 <= t < E1 + XS:
-            layers.append((E0, end_bg(end_fr, t - E0, ecache), min(1.0, (t - E0) / (2 * XS))))
+            layers.append((T(E0), end_bg(end_fr, t - E0, ecache), min(1.0, (t - E0) / (2 * XS))))
         layers.sort(key=lambda x: x[0])
         frame = layers[0][1]
         for _, im, a in layers[1:]:
@@ -330,20 +351,43 @@ def main():
     enc.stdin.close()
     enc.wait()
 
-    # ---- дыбыс: озвучка (басты) + музыка (ducking) + SFX
+    # ---- дыбыс: озвучка (кідірістер кесілген) + музыка (ducking) + SFX
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", f"{SRC}/vo.m4a", "-f", "f32le", "-ac", "2", "-ar", "48000", "-"],
+                         capture_output=True, check=True).stdout
+    vo = np.frombuffer(raw, np.float32).reshape(-1, 2)
+    sr, fd = 48000, int(0.01 * 48000)
+    keep, prev = [], 0.0
+    for cs, ce in CUTS + [(len(vo) / sr, len(vo) / sr)]:
+        if cs > prev:
+            seg = vo[int(prev * sr):int(cs * sr)].copy()
+            ramp = np.linspace(0, 1, fd)[:, None]
+            seg[:fd] *= ramp
+            seg[-fd:] *= ramp[::-1]
+            keep.append(seg)
+        prev = ce
+    vo_cut = np.concatenate(keep)
+    vo_wav = OUT + ".vo.wav"
+    import wave
+    with wave.open(vo_wav, "wb") as wf:
+        wf.setnchannels(2)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes((np.clip(vo_cut, -1, 1) * 32767).astype(np.int16).tobytes())
+
     wav = OUT + ".music.wav"
-    make_music(TOTAL, cuts=starts[1:], drop_at=E0, click_at=39.6, music_end=40.3, sfx_gain=0.6,
-               sparkles=[2.5, 8.54, 12.48, 16.62, 19.66, 20.26, 22.1, 25.5, 26.02, 27.9, 28.86, 35.84, 42.04], out_wav=wav)
+    make_music(total_n, cuts=starts[1:], drop_at=T(E0), click_at=T(39.6), music_end=T(40.3), sfx_gain=0.6,
+               sparkles=[T(x) for x in (2.5, 8.54, 12.48, 16.62, 19.66, 20.26, 22.1, 25.5, 26.02, 27.9, 28.86,
+                                        35.84, 42.04)], out_wav=wav)
     filt = ("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=70,"
             "acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5:LRA=7,"
             "asplit=2[vo][sc];"
             "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.55[mu];"
             "[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck];"
-            f"[vo][duck]amix=inputs=2:normalize=0,alimiter=limit=0.95,apad,atrim=0:{TOTAL}[aout]")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4", "-i", f"{SRC}/vo.m4a", "-i", wav,
+            f"[vo][duck]amix=inputs=2:normalize=0,alimiter=limit=0.95,apad,atrim=0:{total_n}[aout]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4", "-i", vo_wav, "-i", wav,
                     "-filter_complex", filt, "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "256k", "-t", str(TOTAL), "-movflags", "+faststart", OUT], check=True)
-    print("done", TOTAL)
+                    "-b:a", "256k", "-t", str(total_n), "-movflags", "+faststart", OUT], check=True)
+    print("done", total_n)
 
 
 if __name__ == "__main__":
