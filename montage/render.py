@@ -417,7 +417,30 @@ class GlassCard:
 
 
 def icon_draw(d, kind, cx, cy, s, col):
-    if kind == "star":
+    if kind == "pen":  # дизайн — қалам
+        a = math.radians(-45)
+        ux, uy, vx, vy = math.cos(a), math.sin(a), -math.sin(a), math.cos(a)
+        L, w = s * 0.85, s * 0.22
+
+        def P(u, v):
+            return (cx + ux * u + vx * v, cy + uy * u + vy * v)
+        d.polygon([P(-L, -w), P(L * 0.55, -w), P(L, 0), P(L * 0.55, w), P(-L, w)], outline=col, width=5)
+        d.line([P(L * 0.55, -w), P(L * 0.55, w)], fill=col, width=4)
+        d.line([P(-L * 0.6, -w), P(-L * 0.6, w)], fill=col, width=4)
+    elif kind == "gear":  # өндіріс — тісті дөңгелек
+        pts = []
+        for n in range(32):
+            ang = n * 2 * math.pi / 32
+            r = s if (n // 2) % 2 == 0 else s * 0.75
+            pts.append((cx + r * math.cos(ang), cy + r * math.sin(ang)))
+        d.polygon(pts, outline=col, width=5)
+        r = s * 0.3
+        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=col, width=5)
+    elif kind == "house":  # монтаж — үй
+        d.line([(cx - s, cy - s * 0.05), (cx, cy - s), (cx + s, cy - s * 0.05)], fill=col, width=5, joint="curve")
+        d.rectangle((cx - s * 0.72, cy - s * 0.25, cx + s * 0.72, cy + s * 0.85), outline=col, width=5)
+        d.rectangle((cx - s * 0.2, cy + s * 0.25, cx + s * 0.2, cy + s * 0.85), outline=col, width=4)
+    elif kind == "star":
         pts = []
         for n in range(10):
             r = s if n % 2 == 0 else s * 0.45
@@ -712,7 +735,7 @@ def main():
         Keyword("ЕРЕКШЕ", 0.35, s[1] + 0.15, size=180, y=500),
         Subtitle("жаңа жылдық коллаборация", 0.7, s[1] + 0.15),
         # 2–3 — 1-2-3 иконка-стек
-        IconStack([("Қолдан", "star"), ("Ұқыпты", "target"), ("Ерекше", "spark")],
+        IconStack([("Дизайн", "pen"), ("Өндіріс", "gear"), ("Монтаж", "house")],
                   s[1] + 0.2, s[3] + 0.05,
                   [(s[1] + 0.5, s[2] + 0.1), (s[2] + 0.1, s[2] + 1.1), (s[2] + 1.1, s[3] + 0.05)]),
         Keyword("ҚОЛДАН", s[1] + 0.1, s[2] + 0.1, sparkle=False),
