@@ -142,7 +142,8 @@ def sparkle(amp=0.06):
     return s
 
 
-def make_music(total, cuts, drop_at, click_at, sparkles, out_wav):
+def make_music(total, cuts, drop_at, click_at, sparkles, out_wav, music_end=None, sfx_gain=1.0):
+    music_end = drop_at if music_end is None else music_end
     n = int((total + 0.05) * SR)
     mus = np.zeros(n)
     drums = np.zeros(n)
@@ -152,7 +153,7 @@ def make_music(total, cuts, drop_at, click_at, sparkles, out_wav):
     arp = [0, 1, 2, 3, 2, 1, 2, 3]
     for b in range(nbars):
         t0 = b * bar
-        if t0 >= drop_at + 0.6:
+        if t0 >= music_end:
             break
         root, tones = CHORDS[b % 4]
         add(mus, pad([mf(x) for x in tones], bar + 0.6), t0)
@@ -164,19 +165,19 @@ def make_music(total, cuts, drop_at, click_at, sparkles, out_wav):
                 add(mus, bass(mf(root), BEAT * 1.8), t0 + k * BEAT)
             add(mus, bass(mf(root + 7), BEAT * 0.9, 0.15), t0 + 3.5 * BEAT)
             for k in range(4):
-                add(drums, kick(0.30 if k in (0, 2) else 0.18), t0 + k * BEAT)
+                add(drums, kick(0.24 if k in (0, 2) else 0.12), t0 + k * BEAT)
                 add(drums, hat(), t0 + k * BEAT + BEAT / 2)
             for k in range(16):
                 if k % 2:
                     add(drums, shaker(), t0 + k * BEAT / 4)
     # финал: соңғы карточкада ұзақ C аккорды + қоңырау
-    add(mus, pad([mf(x) for x in [60, 64, 67, 72]], total - drop_at + 0.5, 0.06), drop_at)
+    add(mus, pad([mf(x) for x in [60, 64, 67, 72]], total - music_end + 0.5, 0.07), music_end)
     for k, m in enumerate([72, 76, 79, 84, 88]):
-        add(mus, bell(mf(m), 2.5, 0.12), drop_at + 0.15 + k * 0.12)
-    add(mus, bass(mf(36), 2.5, 0.25), drop_at)
+        add(mus, bell(mf(m), 2.5, 0.12), music_end + 0.15 + k * 0.12)
+    add(mus, bass(mf(36), 3.0, 0.25), music_end)
 
     for c in cuts:
-        add(sfx, whoosh(), c - 0.33)
+        add(sfx, whoosh(amp=0.16 * sfx_gain), c - 0.33)
     add(sfx, riser(), drop_at - 1.4)
     add(sfx, impact(), drop_at)
     add(sfx, click(), click_at)

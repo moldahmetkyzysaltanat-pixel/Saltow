@@ -1,0 +1,290 @@
+"""ADecor.kz × Del Papa × Nutella — озвучкамен премиум Reels.
+
+Қолдануы: python3 render_vo.py <src_dir> <gfx_dir> <out.mp4>
+src_dir ішінде клиптер (IMG_*.mov) және vo.m4a болуы керек.
+Кадрлар мен субтитрлер озвучканың сөз-уақыттарына (Whisper) синхрондалған.
+"""
+import math
+import os
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image, ImageDraw
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render as R  # noqa: E402  (дайын моушн-элементтер)
+from render import (F_BLACK, F_SEMI, FPS, GFX, H, OUT, SRC, W, XF, Chips, EndCard, GlassCard,  # noqa: E402
+                    IconStack, Keyword, Logo, NeonIris, PhotoCards, Pill, Progress, Slider, Snow, Subtitle,
+                    ease, font, kenburns, load_frames, text_layer, place)
+from music import make_music  # noqa: E402
+
+XS = XF / FPS
+E0, E1 = 36.35, 40.25        # соңғы «тіркел» карточкасы
+TOTAL = 45.6
+R.CLICK = 39.55 - E0          # «тіркеліп» сөзінде батырма басылады
+
+# file, src_start, t_in, t_out, z0, z1, c0, c1   — план түрі
+SHOTS = [
+    ("IMG_4835.mov", 0.2, 0.00, 2.45, 1.00, 1.08, (0.5, 0.45), (0.5, 0.45)),    # жалпы — establishing
+    ("IMG_4849.mov", 0.3, 2.45, 5.15, 1.04, 1.14, (0.5, 0.42), (0.5, 0.42)),    # жалпы — үй
+    ("IMG_4850.mov", 0.2, 5.15, 7.00, 1.12, 1.00, (0.45, 0.5), (0.45, 0.5)),    # ірі — пряник адам
+    ("IMG_4852.mov", 0.2, 7.00, 8.50, 1.00, 1.10, (0.5, 0.45), (0.5, 0.40)),    # деталь — неон шырша
+    ("IMG_4838.mov", 0.6, 8.50, 10.25, 1.30, 1.42, (0.55, 0.30), (0.55, 0.32)), # деталь — терезе
+    ("IMG_4868.mov", 0.2, 10.25, 12.45, 1.10, 1.00, (0.5, 0.5), (0.5, 0.5)),    # орта — шырша, сыйлық
+    ("IMG_4853.mov", 1.9, 12.45, 15.70, 1.00, 1.06, (0.5, 0.5), (0.5, 0.5)),    # деталь — қозғалыс
+    ("IMG_4869.mov", 1.3, 15.70, 18.25, 1.00, 1.06, (0.5, 0.45), (0.5, 0.42)),  # орта — фасад
+    ("IMG_4857.mov", 0.3, 18.25, 21.70, 1.16, 1.02, (0.5, 0.45), (0.5, 0.45)),  # орта — өрнек
+    ("IMG_4841.mov", 0.1, 21.70, 25.40, 1.00, 1.08, (0.5, 0.48), (0.5, 0.45)),  # жалпы — бұрыш
+    ("IMG_4864.mov", 1.1, 25.40, 28.60, 1.08, 1.00, (0.5, 0.45), (0.5, 0.45)),  # жалпы — композиция
+    ("IMG_4863.mov", 0.3, 28.60, 31.50, 1.00, 1.05, (0.5, 0.45), (0.5, 0.45)),  # орта — шыршалар → белгі
+    ("IMG_4840.mov", 1.2, 31.50, 32.85, 1.10, 1.02, (0.45, 0.48), (0.5, 0.48)), # жалпы — үй
+    ("IMG_4869.mov", 2.4, 32.85, 36.45, 1.00, 1.12, (0.5, 0.40), (0.5, 0.36)),  # ірі — DEL PAPA белгісі
+    ("IMG_4830.mov", 1.0, 40.25, TOTAL, 1.00, 1.08, (0.5, 0.48), (0.5, 0.46)),  # жалпы — ағаш-wipe финал
+]
+END_SRC = ("IMG_4840.mov", 4.6, 1.2)
+
+# озвучка: (мәтін-бөлігі, [(сөз, уақыт)...], көріну соңы)
+CAPS = [
+    ([("Del", 0.10), ("Papa", 0.45), ("×", 1.30), ("Nutella", 1.86)], 2.45),
+    ([("ерекше", 2.50), ("жаңа", 3.00), ("жылдық", 3.36), ("коллаборация", 3.96)], 5.10),
+    ([("Әрбір", 5.20), ("бөлшегі", 5.58), ("—", 6.10), ("қолдан", 6.16), ("жасалған,", 6.52)], 6.95),
+    ([("әрбір", 7.00), ("элементі", 7.44), ("—", 8.50), ("ұқыптылықпен", 8.54), ("дайындалған.", 9.22)], 10.20),
+    ([("Қарапайым", 10.28), ("минимализмнен", 10.76), ("бастап,", 11.66)], 12.40),
+    ([("күрделі", 12.48), ("әрі", 13.12), ("ерекше", 13.42), ("композицияларға", 13.82), ("дейін", 14.72)], 15.70),
+    ([("барлығын", 15.76), ("сіздің", 16.26), ("қалауыңызға", 16.62), ("сай", 17.28), ("жасап", 17.52),
+      ("береміз.", 17.78)], 18.25),
+    ([("Біз", 18.28), ("үшін", 18.90), ("әр", 19.36), ("тапсырыс", 19.66), ("—", 20.20), ("жеке", 20.26),
+      ("шығармашылық", 20.46), ("жоба.", 21.06)], 21.70),
+    ([("Сондықтан", 21.78), ("сіздің", 22.60), ("идеяңыз", 22.78), ("бен", 23.40), ("қалауыңыз", 23.56),
+      ("басты", 24.22), ("орында!", 24.60)], 25.30),
+    ([("Жаңа", 25.50), ("жылға,", 25.80), ("мерекелік", 26.02), ("кештерге,", 26.60), ("фотозоналарға", 27.90)], 28.60),
+    ([("және", 28.66), ("ерекше", 28.86), ("сыйлықтарға", 29.22), ("арналған", 29.72), ("декорацияларға", 30.80)], 31.50),
+    ([("тапсырыс", 31.56), ("қабылдаймыз.", 32.04)], 32.80),
+    ([("Бағасын", 32.84), ("білу", 33.26), ("және", 34.08), ("тапсырыс", 34.32), ("беру", 34.84), ("үшін", 35.14),
+      ("—", 35.80), ("жекеге", 35.84), ("жазыңыз.", 36.10)], 36.40),
+    ([("Алда", 40.34), ("сіздерді", 40.76), ("бұдан", 41.58), ("да", 41.88), ("ерекше", 42.04), ("жұмыстар", 42.44),
+      ("күтіп", 42.90), ("тұр!", 43.28)], 44.40),
+]
+
+
+class SyncCaption(Subtitle):
+    """Субтитр: әр сөз озвучкада айтылған сәтте шығады."""
+
+    def __init__(self, words, t1, y=1250, size=58):
+        super().__init__(" ".join(w for w, _ in words), words[0][1] - 0.05, t1, y=y, size=size)
+        self.times = [tm for _, tm in words]
+
+    def draw(self, cv, t):
+        if not (self.t0 <= t <= self.t1):
+            return
+        o = ease((self.t1 - t) / 0.2)
+        for (lay, cx, cy), tm in zip(self.items, self.times):
+            i = ease((t - tm + 0.04) / 0.2)
+            a = min(i, o)
+            if a > 0:
+                place(cv, lay, cx, cy, opacity=a, blur=(1 - a) * 8, dy=(1 - i) * 12)
+
+
+class Chapter:
+    """Бөлім белгісі: «01 —— КОЛЛАБОРАЦИЯ» (сол жақ, төмен) — премиум журнал стилі."""
+
+    def __init__(self, num, title, t0, t1, y=1490):
+        self.num = text_layer(num, font(F_BLACK, 34), shadow=True)
+        self.title = text_layer(title, font(F_SEMI, 28), shadow=True, tracking=6)
+        self.t0, self.t1, self.y = t0, t1, y
+
+    def draw(self, cv, t):
+        if not (self.t0 <= t <= self.t1):
+            return
+        o = ease((self.t1 - t) / 0.3)
+        i = ease((t - self.t0) / 0.5)
+        k = min(i, o)
+        x = 80
+        place(cv, self.num, x + self.num.width / 2 - 40, self.y, opacity=k, blur=(1 - k) * 6)
+        lx = x + self.num.width - 70
+        ln = 70 * ease((t - self.t0 - 0.15) / 0.5) * o
+        ImageDraw.Draw(cv, "RGBA").line([(lx, self.y + 2), (lx + ln, self.y + 2)], fill=(255, 255, 255, int(200 * k)),
+                                        width=2)
+        j = min(ease((t - self.t0 - 0.3) / 0.45), o)
+        place(cv, self.title, lx + 90 + self.title.width / 2 - 40 - (1 - j) * 20, self.y, opacity=j, blur=(1 - j) * 6)
+
+
+class Window:
+    """Элементті уақыт аралығында ғана көрсетіп, соңында жұмсақ сөндіреді."""
+
+    def __init__(self, obj, t1, fade=0.35):
+        self.obj, self.t1, self.fade = obj, t1, fade
+
+    def draw(self, cv, t):
+        if t > self.t1:
+            return
+        if t < self.t1 - self.fade:
+            return self.obj.draw(cv, t)
+        lay = Image.new("RGBA", cv.size, (0, 0, 0, 0))
+        self.obj.draw(lay, t)
+        a = ease((self.t1 - t) / self.fade)
+        lay.putalpha(lay.split()[3].point(lambda v: int(v * a)))
+        cv.alpha_composite(lay)
+
+
+class Blackout:
+    def __init__(self, t0, t1):
+        self.t0, self.t1 = t0, t1
+
+    def draw(self, cv, t):
+        if t < self.t0:
+            return
+        a = ease((t - self.t0) / (self.t1 - self.t0))
+        cv.alpha_composite(Image.new("RGBA", cv.size, (0, 0, 0, int(255 * a))))
+
+
+# ---------------------------------------------------------------- кинематографиялық грейд + дән
+_GRAIN = None
+
+
+def grain(fi):
+    global _GRAIN
+    if _GRAIN is None:
+        r = np.random.default_rng(11)
+        _GRAIN = [np.asarray(Image.fromarray((r.normal(128, 40, (H // 2, W // 2))).clip(0, 255).astype(np.uint8))
+                             .resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] - 128 for _ in range(6)]
+    return _GRAIN[fi % 6]
+
+
+def cine_grade(img):
+    a = np.asarray(img).astype(np.float32) / 255
+    a = np.where(a > 0.82, 0.82 + (a - 0.82) * 0.6, a)          # highlight roll-off
+    a = 0.5 + (a - 0.5) * 1.10                                   # контраст
+    lum = a.mean(2, keepdims=True)
+    a = lum + (a - lum) * 0.90                                   # сәл десатурация
+    sh = np.clip(0.45 - lum, 0, 0.45) / 0.45                      # көлеңкеге салқын реңк
+    a = a + sh * np.array([-0.025, 0.005, 0.03], np.float32)
+    a = a * R.vignette()
+    return np.clip(a * 255, 0, 255)
+
+
+def end_bg(end_fr, lt, cache):
+    lf = min(int(lt * FPS), len(end_fr) - 1)
+    k = ease(lt / 0.6)
+    if lf not in cache:
+        cache[lf] = Image.fromarray(end_fr[max(lf, 0)]).resize((W // 4, H // 4), Image.BILINEAR)
+    from PIL import ImageFilter
+    small = cache[lf].filter(ImageFilter.GaussianBlur(2 + 8 * k))
+    bg = np.asarray(small.resize((W, H), Image.BICUBIC)).astype(np.float32)
+    bg = bg.mean(2, keepdims=True) * k + bg * (1 - k)
+    return bg * (1 - 0.74 * k)
+
+
+def main():
+    starts = [sh[2] for sh in SHOTS]
+    nfrs = [int(round((sh[3] - sh[2] + XS) * FPS)) for sh in SHOTS]
+    stills = [load_frames(n_, t_, 0.05)[0] for n_, t_ in
+              (("IMG_4850.mov", 1.0), ("IMG_4838.mov", 1.5), ("IMG_4852.mov", 1.2))]
+    end_fr = load_frames(*END_SRC)
+
+    ov = [
+        NeonIris(25.25, hold=0.45, open_=0.55),
+        Snow(n=40),
+        Logo(f"{GFX}/logo_white.png", 280, 0.0, E0 - 0.1, 175, opacity=0.85),
+        # 01 — коллаборация (glass-карточка)
+        GlassCard(0.0, 5.1, (165, 245, 915, 640)),
+        Pill("Del Papa × Nutella", 0.15, 5.1, 340, size=50),
+        Keyword("ЕРЕКШЕ", 2.45, 5.1, size=180, y=500),
+        # 02 — қол еңбегі
+        Keyword("ҚОЛДАН", 6.05, 6.98, sparkle=False),
+        Keyword("ҰҚЫПТЫ", 8.45, 10.22),
+        # 03 — композиция: слайдер
+        Slider(10.3, 12.45, 15.65, y=1060),
+        Keyword("МИНИМАЛИЗМ", 10.7, 12.48, sparkle=False),
+        Keyword("КҮРДЕЛІ", 12.45, 15.68),
+        # 04 — жеке жоба: дизайн → өндіріс → монтаж
+        IconStack([("Дизайн", "pen"), ("Өндіріс", "gear"), ("Монтаж", "house")], 15.75, 21.7,
+                  [(15.9, 17.6), (17.6, 19.6), (19.6, 21.7)]),
+        Keyword("СІЗДІҢ ҚАЛАУЫҢЫЗ", 16.2, 18.25, sparkle=False),
+        Keyword("ЖЕКЕ ЖОБА", 20.2, 21.72),
+        PhotoCards(stills, 22.0, 25.25, y=860),
+        Keyword("ИДЕЯҢЫЗ", 22.72, 25.3),
+        # 05 — тапсырыс
+        Keyword("ДЕКОРАЦИЯЛАР", 26.0, 31.45, sparkle=False),
+        Chips(["Жаңа жыл", "Мерекелік кеш", "Фотозона", "Сыйлықтар"], 25.5, 32.8, 960),
+        Keyword("ТАПСЫРЫС", 31.5, 32.85),
+        # 06 — байланыс
+        GlassCard(32.8, 36.45, (165, 245, 915, 640)),
+        Pill("Директ", 32.95, 36.45, 340, size=50, icon=True),
+        Keyword("ЖЕКЕГЕ ЖАЗ", 33.0, 36.45, y=500),
+        Chapter("01", "КОЛЛАБОРАЦИЯ", 0.4, 5.1),
+        Chapter("02", "ҚОЛ ЕҢБЕГІ", 5.2, 10.2),
+        Chapter("03", "КОМПОЗИЦИЯ", 10.3, 15.65),
+        Chapter("04", "ЖЕКЕ ЖОБА", 15.75, 25.25),
+        Chapter("05", "ТАПСЫРЫС", 26.0, 32.8),
+        Chapter("06", "БАЙЛАНЫС", 32.9, 36.35),
+        Progress(E0),
+    ] + [SyncCaption(w, t1) for w, t1 in CAPS] + [
+        Window(EndCard(E0), E1 + 0.1),
+        # финал: «Алда…» + логотип, қараңғыға сөну
+        Blackout(44.3, 45.4),
+        Logo(f"{GFX}/logo_white.png", 560, 40.6, 99, 860),
+    ]
+    # финал субтитрі Blackout-тан кейін де көрінуі үшін — тізімде ол Blackout алдында тұр (сөнеді)
+
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17",
+                            "-pix_fmt", "yuv420p", "-movflags", "+faststart", OUT + ".video.mp4"],
+                           stdin=subprocess.PIPE)
+    n_total = int(round(TOTAL * FPS))
+    cache, ecache = {}, {}
+    for fi in range(n_total):
+        t = fi / FPS
+        layers = []  # (start, float img, alpha)
+        for ci, (sh, nfr, st) in enumerate(zip(SHOTS, nfrs, starts)):
+            lf = fi - int(round(st * FPS))
+            if lf >= nfr and ci in cache:
+                del cache[ci]
+            if 0 <= lf < nfr:
+                if ci not in cache:
+                    cache[ci] = load_frames(sh[0], sh[1], (nfr + 6) / FPS)
+                fr = cache[ci]
+                p = lf / max(nfr - 1, 1)
+                pe = p * p * (3 - 2 * p)
+                z = sh[4] + (sh[5] - sh[4]) * pe
+                cx = sh[6][0] + (sh[7][0] - sh[6][0]) * pe
+                cy = sh[6][1] + (sh[7][1] - sh[6][1]) * pe
+                if st > 0:
+                    z *= 1 + 0.05 * (1 - ease(lf / FPS / 0.5))
+                a = min(1.0, (lf + 1) / XF) if st > 0 else 1.0
+                layers.append((st, cine_grade(kenburns(fr[min(lf, len(fr) - 1)], z, cx, cy)), a))
+        if E0 <= t < E1 + XS:
+            layers.append((E0, end_bg(end_fr, t - E0, ecache), min(1.0, (t - E0) / (2 * XS))))
+        layers.sort(key=lambda x: x[0])
+        frame = layers[0][1]
+        for _, im, a in layers[1:]:
+            frame = frame * (1 - a) + im * a
+        frame = np.clip(frame + grain(fi) * 0.07, 0, 255).astype(np.uint8)
+        cv = Image.fromarray(frame).convert("RGBA")
+        for o in ov:
+            o.draw(cv, t)
+        enc.stdin.write(np.asarray(cv.convert("RGB")).tobytes())
+        if fi % 90 == 0:
+            print(f"{fi}/{n_total}", flush=True)
+    enc.stdin.close()
+    enc.wait()
+
+    # ---- дыбыс: озвучка (басты) + музыка (ducking) + SFX
+    wav = OUT + ".music.wav"
+    make_music(TOTAL, cuts=starts[1:], drop_at=E0, click_at=39.55, music_end=40.3, sfx_gain=0.6,
+               sparkles=[0.3, 2.5, 8.5, 12.5, 15.9, 17.6, 19.6, 22.1, 25.6, 33.0], out_wav=wav)
+    filt = ("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=70,"
+            "acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5:LRA=7,"
+            "asplit=2[vo][sc];"
+            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.55[mu];"
+            "[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck];"
+            f"[vo][duck]amix=inputs=2:normalize=0,alimiter=limit=0.95,apad,atrim=0:{TOTAL}[aout]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4", "-i", f"{SRC}/vo.m4a", "-i", wav,
+                    "-filter_complex", filt, "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac",
+                    "-b:a", "256k", "-t", str(TOTAL), "-movflags", "+faststart", OUT], check=True)
+    print("done", TOTAL)
+
+
+if __name__ == "__main__":
+    main()
