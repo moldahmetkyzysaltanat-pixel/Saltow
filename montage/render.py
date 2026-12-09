@@ -3,8 +3,13 @@
 Стиль: docs/style/MOTION_STYLE.md (шрифт + моушн), бірақ графика ақ-қара.
 Қолдануы: python3 render.py <src_dir> <gfx_dir> <out.mp4>
 """
+import math
+import os
 import subprocess
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from music import BEAT, make_music  # noqa: E402
 
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -19,18 +24,27 @@ XF = 6  # crossfade frames between shots
 
 # ---------------------------------------------------------------- shots
 # file, start, dur, zoom_from, zoom_to, (cx0,cy0)->(cx1,cy1), shot type
+XS = XF / FPS
+
+
+def beats(n):  # кадр ұзақтығы битке тураланады (100 BPM)
+    return round(n * BEAT + XS, 3)
+
+
 SHOTS = [
-    ("IMG_4849.mov", 0.0, 2.7, 1.00, 1.10, (0.5, 0.42), (0.5, 0.42)),   # жалпы — hook
-    ("IMG_4869.mov", 1.6, 2.0, 1.00, 1.06, (0.5, 0.45), (0.5, 0.42)),   # орта — фасад
-    ("IMG_4838.mov", 0.4, 1.8, 1.30, 1.42, (0.55, 0.30), (0.55, 0.32)), # деталь — жарық
-    ("IMG_4850.mov", 0.3, 1.9, 1.10, 1.00, (0.45, 0.50), (0.45, 0.50)), # ірі — пряник адам
-    ("IMG_4853.mov", 2.3, 2.0, 1.00, 1.06, (0.5, 0.5), (0.5, 0.5)),     # деталь — сыйлық, шырша
-    ("IMG_4857.mov", 0.6, 1.8, 1.16, 1.04, (0.5, 0.45), (0.5, 0.45)),   # орта — өрнек
-    ("IMG_4843.mov", 0.1, 1.8, 1.00, 1.10, (0.45, 0.50), (0.42, 0.50)), # орта — сақтап қой
-    ("IMG_4840.mov", 1.4, 3.2, 1.12, 1.00, (0.45, 0.48), (0.55, 0.48)), # жалпы — финал
+    ("IMG_4849.mov", 0.0, beats(4), 1.00, 1.10, (0.5, 0.42), (0.5, 0.42)),   # жалпы — hook
+    ("IMG_4869.mov", 1.4, beats(4), 1.00, 1.06, (0.5, 0.45), (0.5, 0.42)),   # орта — фасад
+    ("IMG_4838.mov", 0.4, beats(4), 1.30, 1.42, (0.55, 0.30), (0.55, 0.32)), # деталь — жарық
+    ("IMG_4850.mov", 0.3, beats(4), 1.10, 1.00, (0.45, 0.50), (0.45, 0.50)), # ірі — пряник адам
+    ("IMG_4853.mov", 2.0, beats(4), 1.00, 1.06, (0.5, 0.5), (0.5, 0.5)),     # деталь — сыйлық, шырша
+    ("IMG_4857.mov", 0.4, beats(3), 1.16, 1.04, (0.5, 0.45), (0.5, 0.45)),   # орта — өрнек
+    ("IMG_4843.mov", 0.0, beats(3), 1.00, 1.10, (0.45, 0.50), (0.42, 0.50)), # орта
+    ("IMG_4840.mov", 1.2, beats(6), 1.12, 1.00, (0.45, 0.48), (0.55, 0.48)), # жалпы — тапсырыс
+    ("IMG_4869.mov", 3.5, beats(4), 1.00, 1.12, (0.5, 0.40), (0.5, 0.36)),   # орта/ірі — жекеге жаз
 ]
 END_SRC = ("IMG_4840.mov", 4.6, 1.2)  # соңғы карточка фоны
-END_DUR = 3.2
+END_DUR = 6 * BEAT
+CLICK = 2.3  # соңғы карточкада батырма басылатын сәт
 
 
 def load_frames(name, start, dur):
@@ -123,23 +137,78 @@ def place(canvas, lay, cx, cy, opacity=1.0, scale=1.0, blur=0.0, dy=0):
     canvas.alpha_composite(lay, (int(cx - lay.width / 2), int(cy - lay.height / 2 + dy)))
 
 
-class Keyword:
-    """Үлкен кілт сөз: blur-in + scale 108→100%, соңында blur-out."""
+_SPARK = None
 
-    def __init__(self, txt, t0, t1, y=430, size=150):
-        f = font(F_BLACK, size)
-        lay = text_layer(txt, f, tracking=-size * 0.03)
-        if lay.width > W * 0.92:  # енге сыйғызу
-            lay = lay.resize((int(W * 0.92), int(lay.height * W * 0.92 / lay.width)), Image.LANCZOS)
-        self.lay, self.t0, self.t1, self.y = lay, t0, t1, y
+
+def sparkle_img():
+    """4 сәулелі жарқыл (✨) — ақ, жұмсақ жарқырауымен."""
+    global _SPARK
+    if _SPARK is None:
+        S = 160
+        im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        c, L, w = S / 2, S * 0.42, S * 0.07
+        d.polygon([(c, c - L), (c + w, c - w), (c + L, c), (c + w, c + w), (c, c + L),
+                   (c - w, c + w), (c - L, c), (c - w, c - w)], fill=(255, 255, 255, 255))
+        glow = im.filter(ImageFilter.GaussianBlur(10))
+        out = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        out.alpha_composite(glow)
+        out.alpha_composite(glow)
+        out.alpha_composite(im)
+        _SPARK = out
+    return _SPARK
+
+
+def draw_sparkle(cv, x, y, t, t0, size=1.0, dur=1.1):
+    p = (t - t0) / dur
+    if not 0 < p < 1:
+        return
+    k = math.sin(p * math.pi) ** 1.5
+    im = sparkle_img().rotate(p * 90, resample=Image.BICUBIC)
+    place(cv, im, x, y, opacity=k, scale=max(0.05, k * size))
+
+
+class Keyword:
+    """Үлкен кілт сөз: әріп-әріппен blur-in + көтерілу, астынан сызық, жарқыл."""
+
+    def __init__(self, txt, t0, t1, y=470, size=160, sparkle=True):
+        while True:
+            f = font(F_BLACK, size)
+            tr = -size * 0.03
+            d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+            ws = [d0.textlength(c, font=f) for c in txt]
+            tot = sum(ws) + tr * (len(txt) - 1)
+            if tot <= W * 0.88 or size < 60:
+                break
+            size = int(size * 0.94)
+        self.chars = []
+        x = W / 2 - tot / 2
+        for c, w in zip(txt, ws):
+            if c != " ":
+                self.chars.append((text_layer(c, f), x + w / 2))
+            x += w + tr
+        self.tot, self.size = tot, size
+        self.t0, self.t1, self.y, self.sparkle = t0, t1, y, sparkle
 
     def draw(self, cv, t):
         if not (self.t0 <= t <= self.t1):
             return
-        i = ease((t - self.t0) / 0.4)
         o = ease((self.t1 - t) / 0.3)
-        k = min(i, o)
-        place(cv, self.lay, W / 2, self.y, opacity=k, scale=1.08 - 0.08 * i, blur=(1 - k) * 22)
+        for k, (lay, cx) in enumerate(self.chars):
+            i = ease((t - self.t0 - k * 0.035) / 0.4)
+            a = min(i, o)
+            if a > 0.01:
+                place(cv, lay, cx, self.y, opacity=a, blur=(1 - a) * 14, dy=(1 - i) * 50)
+        # астыңғы сызық — ортадан екі жаққа өседі
+        g = ease((t - self.t0 - 0.3) / 0.45) * o
+        if g > 0.01:
+            half = self.tot * 0.18 * g
+            yl = self.y + self.size * 0.62
+            ImageDraw.Draw(cv, "RGBA").rounded_rectangle(
+                (W / 2 - half, yl, W / 2 + half, yl + 6), radius=3, fill=(255, 255, 255, int(230 * o)))
+        if self.sparkle:
+            draw_sparkle(cv, W / 2 - self.tot / 2 - 10, self.y - self.size * 0.55, t, self.t0 + 0.35, 0.75)
+            draw_sparkle(cv, W / 2 + self.tot / 2 + 5, self.y + self.size * 0.30, t, self.t0 + 0.6, 0.5)
 
 
 class Subtitle:
@@ -185,11 +254,12 @@ class Subtitle:
 class Pill:
     """Ақ таблетка-белгі (қара мәтін)."""
 
-    def __init__(self, txt, t0, t1, y, size=44, inverted=False):
+    def __init__(self, txt, t0, t1, y, size=44, inverted=False, icon=False):
         f = font(F_BOLD, size)
         d0 = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
         tw = d0.textlength(txt, font=f)
-        ph, pw = int(size * 2.0), int(tw + size * 1.6)
+        iw = size * 1.3 if icon else 0
+        ph, pw = int(size * 2.0), int(tw + iw + size * 1.6)
         lay = Image.new("RGBA", (pw + 60, ph + 60), (0, 0, 0, 0))
         d = ImageDraw.Draw(lay)
         bg, fg = ((255, 255, 255, 240), (0, 0, 0, 255)) if not inverted else ((0, 0, 0, 200), (255, 255, 255, 255))
@@ -197,7 +267,13 @@ class Pill:
         if inverted:
             d.rounded_rectangle((30, 30, 30 + pw, 30 + ph), radius=ph // 2, outline=(255, 255, 255, 120), width=2)
         asc, desc = f.getmetrics()
-        d.text((30 + (pw - tw) / 2, 30 + (ph - asc - desc) / 2 + 2), txt, font=f, fill=fg)
+        tx = 30 + (pw - tw - iw) / 2 + iw
+        d.text((tx, 30 + (ph - asc - desc) / 2 + 2), txt, font=f, fill=fg)
+        if icon:  # қағаз ұшақ
+            ix, iy, s = tx - iw, 30 + ph / 2, size * 0.5
+            d.polygon([(ix, iy - s * 0.1), (ix + s * 2, iy - s), (ix + s * 1.3, iy + s),
+                       (ix + s * 0.8, iy + s * 0.25)], fill=fg)
+            d.line([(ix + s * 0.8, iy + s * 0.25), (ix + s * 2, iy - s)], fill=bg, width=3)
         self.lay, self.t0, self.t1, self.y = lay, t0, t1, y
 
     def draw(self, cv, t):
@@ -224,6 +300,51 @@ class Logo:
         place(cv, self.lay, W / 2, self.y, opacity=k * self.op, scale=1.06 - 0.06 * i, blur=(1 - k) * 16)
 
 
+class Snow:
+    """Жеңіл қар — екі тереңдік қабаты, көзге жұмсақ."""
+
+    def __init__(self, n=70, seed=3):
+        r = np.random.default_rng(seed)
+        self.f = [(r.uniform(0, W), r.uniform(0, H), r.uniform(50, 170), r.uniform(1.5, 6.5),
+                   r.uniform(15, 45), r.uniform(0, 6.28), r.uniform(0.6, 1.4)) for _ in range(n)]
+
+    def draw(self, cv, t):
+        d = ImageDraw.Draw(cv, "RGBA")
+        for x0, y0, v, sz, amp, ph, fr in self.f:
+            y = (y0 + v * t) % (H + 40) - 20
+            x = x0 + amp * math.sin(t * fr + ph)
+            a = int(60 + 120 * (sz - 1.5) / 5)
+            d.ellipse((x - sz * 1.8, y - sz * 1.8, x + sz * 1.8, y + sz * 1.8), fill=(255, 255, 255, a // 5))
+            d.ellipse((x - sz, y - sz, x + sz, y + sz), fill=(255, 255, 255, a))
+
+
+class Chips:
+    """Тапсырыс түрлері — қара-ақ таблеткалар кезекпен «секіріп» шығады."""
+
+    def __init__(self, items, t0, t1, y, size=42, per_row=2):
+        self.pills = []
+        rows = [items[i:i + per_row] for i in range(0, len(items), per_row)]
+        k = 0
+        for ri, row in enumerate(rows):
+            lays = [Pill(x, 0, 0, 0, size=size, inverted=True).lay for x in row]
+            tot = sum(l.width - 60 for l in lays) + 24 * (len(lays) - 1)
+            x = W / 2 - tot / 2
+            for l in lays:
+                cx = x + (l.width - 60) / 2
+                self.pills.append((l, cx, y + ri * (size * 2.0 + 26), t0 + k * 0.18))
+                x += l.width - 60 + 24
+                k += 1
+        self.t1 = t1
+
+    def draw(self, cv, t):
+        o = ease((self.t1 - t) / 0.25)
+        for lay, cx, cy, ts in self.pills:
+            if ts <= t <= self.t1:
+                i = ease_back((t - ts) / 0.35, 2.0)
+                a = min(ease((t - ts) / 0.2), o)
+                place(cv, lay, cx, cy, opacity=a, scale=0.6 + 0.4 * i, blur=(1 - a) * 8)
+
+
 class Progress:
     """Жұқа ақ прогресс сызығы — көрерменді соңына дейін ұстайды."""
 
@@ -233,7 +354,7 @@ class Progress:
     def draw(self, cv, t):
         if t >= self.t1:
             return
-        d = ImageDraw.Draw(cv)
+        d = ImageDraw.Draw(cv, "RGBA")
         x = int(80 + (W - 160) * min(t / self.t1, 1))
         d.rounded_rectangle((80, 1560, W - 80, 1566), radius=3, fill=(255, 255, 255, 50))
         d.rounded_rectangle((80, 1560, max(x, 86), 1566), radius=3, fill=(255, 255, 255, 220))
@@ -246,7 +367,7 @@ class EndCard:
         self.t0 = t0
         self.logo = Logo(f"{GFX}/logo_white.png", 760, t0 + 0.1, 99, 700)
         self.title = Subtitle("Парақшаға тіркел", t0 + 0.6, 99, y=960, size=92, step=0.14, font_path=F_BLACK)
-        self.sub = Subtitle("Жаңа жобаларды жіберіп алма", t0 + 1.0, 99, y=1060, size=46, step=0.07,
+        self.sub = Subtitle("Алда бұдан да ерекше жұмыстар!", t0 + 1.0, 99, y=1060, size=46, step=0.07,
                             font_path=F_SEMI)
         f = font(F_BLACK, 50)
         self.btn = {}
@@ -283,7 +404,7 @@ class EndCard:
         self.sub.draw(cv, t)
         bt = lt - 1.3
         if bt > 0:
-            click = 2.15
+            click = CLICK
             state = "on" if lt > click else "off"
             i = ease_back(bt / 0.4)
             sc = 0.8 + 0.2 * i
@@ -320,29 +441,36 @@ def main():
     clips, starts, end_fr, end_start, total = build()
     s = starts
     ov = [
-        # 1 — HOOK: бұл не?
+        Snow(),
         Logo(f"{GFX}/logo_white.png", 300, 0.0, end_start - 0.1, 175, opacity=0.85),
-        Pill("Бұл не?", 0.05, s[1] + 0.1, 330, size=56),
-        Keyword("ПРЯНИК ҮЙІ", 0.35, s[1] + 0.15, y=470, size=170),
-        Subtitle("Del Papa × Nutella үшін жаңажылдық инсталляция", 0.7, s[1] + 0.15),
-        # 2 — орта: фасад
-        Subtitle("Бренд үшін арнайы жасалған қысқы үй", s[1] + 0.15, s[2] + 0.1),
-        # 3 — деталь: жарық
-        Keyword("ЖАРЫҚ", s[2] + 0.1, s[3] + 0.1, y=470),
-        Subtitle("Жылы гирлянда мен жарқыраған терезелер", s[2] + 0.2, s[3] + 0.1),
+        # 1 — HOOK
+        Pill("Del Papa × Nutella", 0.05, s[1] + 0.1, 330, size=50),
+        Keyword("ЕРЕКШЕ", 0.25, s[1] + 0.15, size=180),
+        Subtitle("жаңа жылдық коллаборация", 0.6, s[1] + 0.15),
+        # 2 — фасад
+        Keyword("ҚОЛДАН", s[1] + 0.1, s[2] + 0.1, sparkle=False),
+        Subtitle("Әр бөлшегі — қолдан жасалған", s[1] + 0.2, s[2] + 0.1),
+        # 3 — деталь: терезе
+        Keyword("ҰҚЫПТЫ", s[2] + 0.1, s[3] + 0.1),
+        Subtitle("Әр элементі — ұқыптылықпен", s[2] + 0.2, s[3] + 0.1),
         # 4 — ірі: пряник адам
-        Keyword("ДЕТАЛЬ", s[3] + 0.1, s[4] + 0.1, y=470),
-        Subtitle("Әр бөлшегі ойластырылған", s[3] + 0.2, s[4] + 0.1),
-        # 5 — деталь: сыйлық, кәмпит, шырша
-        Subtitle("Кәмпит, сыйлық, шырша — бәрі бір стильде", s[4] + 0.15, s[5] + 0.1),
+        Keyword("МИНИМАЛИЗМНЕН", s[3] + 0.1, s[4] + 0.1, sparkle=False),
+        # 5 — деталь: сыйлық, шырша
+        Keyword("КҮРДЕЛІГЕ ДЕЙІН", s[4] + 0.1, s[5] + 0.1),
         # 6 — орта: өрнек
-        Subtitle("Қысқы өрнек пен кәмпит-бағаналар", s[5] + 0.15, s[6] + 0.1),
-        # 7 — орта: сақта / жібер (охват үшін)
-        Pill("Сақтап қой", s[6] + 0.1, s[7] + 0.1, 330, size=56),
-        Subtitle("Жаңа жылға идея іздеген досыңа жібер", s[6] + 0.2, s[7] + 0.1),
-        # 8 — жалпы: финал
-        Keyword("ЖАҢА ЖЫЛ", s[7] + 0.1, end_start + 0.1, y=470, size=170),
-        Subtitle("Мерекелік атмосфераны бірге жасайық", s[7] + 0.3, end_start + 0.1),
+        Subtitle("Бәрін сіздің қалауыңызша жасаймыз", s[5] + 0.1, s[6] + 0.1),
+        # 7 — орта
+        Keyword("СІЗДІҢ ИДЕЯҢЫЗ", s[6] + 0.1, s[7] + 0.1),
+        Subtitle("басты орында!", s[6] + 0.25, s[7] + 0.1),
+        # 8 — жалпы: тапсырыс түрлері
+        Keyword("ТАПСЫРЫС", s[7] + 0.1, s[8] + 0.1),
+        Subtitle("қабылдаймыз", s[7] + 0.3, s[8] + 0.1, y=1090),
+        Chips(["Жаңа жыл", "Мерекелік кеш", "Фотозона", "Сыйлықтар"],
+              s[7] + 0.7, s[8] + 0.1, 1220),
+        # 9 — жекеге жаз
+        Pill("Директ", s[8] + 0.05, end_start + 0.1, 330, size=50, icon=True),
+        Keyword("ЖЕКЕГЕ ЖАЗ", s[8] + 0.15, end_start + 0.1),
+        Subtitle("Бағасы мен тапсырыс — директте", s[8] + 0.3, end_start + 0.1),
         Progress(end_start),
         EndCard(end_start),
     ]
@@ -376,6 +504,8 @@ def main():
                     z = shot[3] + (shot[4] - shot[3]) * pe
                     cx = shot[5][0] + (shot[6][0] - shot[5][0]) * pe
                     cy = shot[5][1] + (shot[6][1] - shot[5][1]) * pe
+                    if st > 0:  # кіру сәтіндегі жеңіл zoom-punch
+                        z *= 1 + 0.07 * (1 - ease(lf / FPS / 0.45))
                     a = min(1.0, (lf + 1) / XF) if st > 0 else 1.0
                     layers.append((kenburns(fr[lf], z, cx, cy), a))
             if layers:
@@ -408,20 +538,23 @@ def main():
     enc.stdin.close()
     enc.wait()
 
-    # ---- дыбыс
+    # ---- дыбыс: музыка + SFX + түсірілімнің амбиенті (ақырын)
+    wav = OUT + ".music.wav"
+    make_music(total, cuts=list(starts[1:]) + [end_start], drop_at=end_start,
+               click_at=end_start + CLICK, sparkles=[0.6], out_wav=wav)
     parts, filt = [], []
     for (shot, nfr), st in zip(clips, starts):
         parts += ["-ss", str(shot[1]), "-t", str(nfr / FPS), "-i", f"{SRC}/{shot[0]}"]
-    parts += ["-ss", str(END_SRC[1]), "-t", str(END_DUR + 0.5), "-i", f"{SRC}/{END_SRC[0]}"]
-    n = len(clips) + 1
+    n = len(clips)
     for k in range(n):
-        filt.append(f"[{k + 1}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.55[a{k}]")
+        filt.append(f"[{k + 2}:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.18[a{k}]")
     chain = "[a0]"
     for k in range(1, n):
-        filt.append(f"{chain}[a{k}]acrossfade=d={XF / FPS}:c1=tri:c2=tri[x{k}]")
+        filt.append(f"{chain}[a{k}]acrossfade=d={XS}:c1=tri:c2=tri[x{k}]")
         chain = f"[x{k}]"
-    filt.append(f"{chain}apad,atrim=0:{total},afade=t=in:d=0.3,afade=t=out:st={total - 0.8}:d=0.8[aout]")
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4"] + parts + [
+    filt.append(f"{chain}apad,atrim=0:{total},afade=t=out:st={end_start - 0.4}:d=1.0[amb]")
+    filt.append("[1:a][amb]amix=inputs=2:normalize=0[aout]")
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4", "-i", wav] + parts + [
         "-filter_complex", ";".join(filt), "-map", "0:v", "-map", "[aout]",
         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(total), "-movflags", "+faststart", OUT]
     subprocess.run(cmd, check=True)
