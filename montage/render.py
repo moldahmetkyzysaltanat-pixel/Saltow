@@ -321,7 +321,7 @@ class Snow:
 class Chips:
     """Тапсырыс түрлері — қара-ақ таблеткалар кезекпен «секіріп» шығады."""
 
-    def __init__(self, items, t0, t1, y, size=42, per_row=2):
+    def __init__(self, items, t0, t1, y, size=42, per_row=2, times=None):
         self.pills = []
         rows = [items[i:i + per_row] for i in range(0, len(items), per_row)]
         k = 0
@@ -331,7 +331,8 @@ class Chips:
             x = W / 2 - tot / 2
             for l in lays:
                 cx = x + (l.width - 60) / 2
-                self.pills.append((l, cx, y + ri * (size * 2.0 + 26), t0 + k * 0.18))
+                ts = times[k] if times else t0 + k * 0.18
+                self.pills.append((l, cx, y + ri * (size * 2.0 + 26), ts))
                 x += l.width - 60 + 24
                 k += 1
         self.t1 = t1
@@ -502,8 +503,8 @@ class IconStack:
 class Slider:
     """Минимализм → Күрделі: glass шкала, тұтқа жылжиды."""
 
-    def __init__(self, t0, t_mid, t1, y=1250):
-        self.t0, self.tm, self.t1, self.y = t0, t_mid, t1, y
+    def __init__(self, t0, t_mid, t1, y=1250, labels=("Минимал", "Күрделі")):
+        self.t0, self.tm, self.t1, self.y, self.labels = t0, t_mid, t1, y, labels
         self.f = font(F_BOLD, 34)
 
     def draw(self, cv, t):
@@ -527,7 +528,7 @@ class Slider:
         d = ImageDraw.Draw(cv, "RGBA")
         d.ellipse((kx - 24, y - 8, kx + 24, y + 40), fill=(255, 255, 255, int(255 * k)))
         d.ellipse((kx - 8, y + 8, kx + 8, y + 24), fill=(0, 0, 0, int(255 * k)))
-        for txt, x, right, on in (("Минимал", x0, False, p < 0.5), ("Күрделі", x1, True, p >= 0.5)):
+        for txt, x, right, on in ((self.labels[0], x0, False, p < 0.5), (self.labels[1], x1, True, p >= 0.5)):
             tw = d.textlength(txt, font=self.f)
             a = int(255 * k * (1 if on else 0.45))
             d.text((x - tw if right else x, y - 62), txt, font=self.f, fill=(255, 255, 255, a))
