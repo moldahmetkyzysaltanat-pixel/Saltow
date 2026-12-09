@@ -23,27 +23,27 @@ from kulynshak import (ACC, ACC_D, ACC_L, BG_D, F_BLACK, F_BOLD, F_SEMI, FPS, GL
                        place, pluck_music, sparkle, styled, text_mask, vignette)
 
 T_VIDEO_MAX = 6.0
-D_PHOTO, D_CHAPTER, D_OUTRO, TR = 2.5, 3.3, 5.6, 0.36
+D_PHOTO, D_CHAPTER, D_OUTRO, TR = 2.2, 3.3, 5.6, 0.36
 
 
 # ====================================================================== медиа
 class Photo:
-    def __init__(self, path, fx=0.5, idx=0):
+    def __init__(self, path, fx=0.5, idx=0, z=1.0, fy=0.42):
         im = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
         s = max(W / im.width, H / im.height) * 1.2
         if s < 1:
             im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
         self.img = np.asarray(im)
-        self.fx = fx
+        self.fx, self.z0, self.fy = fx, z, fy
         self.dir = 1 if idx % 2 == 0 else -1
         self.dur = None
 
     def frame(self, p):
         """p — 0..1 сегмент ішінде (шетінен шығуы мүмкін — ауысу үшін)."""
         p = min(max(p, -0.3), 1.3)
-        z = 1.03 + 0.09 * (p if self.dir > 0 else 1 - p)
+        z = self.z0 * 1.03 + 0.09 * (p if self.dir > 0 else 1 - p)
         fx = min(max(self.fx + 0.05 * (p - 0.5) * self.dir, 0), 1)
-        return cover_fit(self.img, W, H, z, fx, 0.42)
+        return cover_fit(self.img, W, H, z, fx, self.fy)
 
 
 class Clip:
@@ -177,7 +177,8 @@ def build(story_path, media, out):
     for ci, ch in enumerate(st["chapters"]):
         for ii, it in enumerate(ch["items"]):
             path = os.path.join(media, it["src"])
-            m = Clip(path) if it["src"].lower().endswith((".mov", ".mp4")) else Photo(path, it.get("fx", 0.5), len(items))
+            m = Clip(path) if it["src"].lower().endswith((".mov", ".mp4")) else Photo(path, it.get("fx", 0.5), len(items),
+                                                                                    it.get("z", 1.0), it.get("fy", 0.42))
             first_photo = isinstance(m, Photo) and not any(isinstance(x["m"], Photo) and x["ch"] == ci for x in items)
             dur = m.dur if isinstance(m, Clip) else (D_CHAPTER if first_photo else D_PHOTO)
             items.append(dict(m=m, a=t, b=t + dur, cap=Caption(it["cap"]), ch=ci, title=first_photo,
