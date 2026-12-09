@@ -1,0 +1,14 @@
+«Менің туған жерім» — қолданылған материалдар
+
+Кейіпкерлер суреті: тапсырыс берушінің суреті (анасы мен қызы).
+Анимация: puppet.py — 2.5D (ауыз, көз, бас, тыныс), AI-видео емес.
+Дауыстар: Meta MMS-TTS (facebook/mms-tts-kaz, CC-BY-NC 4.0) + pyworld арқылы әйел/бала дауысына өзгертілген.
+Музыка: кодпен синтезделген (домбыра-тәрізді шертпе + pad).
+
+Фотолар — Wikimedia Commons (әр файлдың лицензиясын commons.wikimedia.org/wiki/File:<атауы> бетінен тексеріңіз):
+  - Rakhmanovskie_Klyuchi.jpg  (Алтай)
+  - Kolsai_lakes.jpg, Kolsay_lake.jpg, Kolsai.jpg  (Көлсай)
+  - Okzhetpes.jpg  (Бурабай)
+  - Medeo.jpg  (Алматы)
+  - Mausoleum_of_Khoja_Ahmed_Yasawi.jpg  (Түркістан)
+Иллюстрациялар (scenes.py, кодпен салынған): кең дала, Астана (Бәйтерек).
