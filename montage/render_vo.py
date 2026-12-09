@@ -128,6 +128,19 @@ class Window:
         cv.alpha_composite(lay)
 
 
+class Dim:
+    """Финалда логотип анық көрінуі үшін фонды жұмсақ қараңғылату."""
+
+    def __init__(self, t0, amount=0.45):
+        self.t0, self.amount = t0, amount
+
+    def draw(self, cv, t):
+        if t < self.t0:
+            return
+        a = ease((t - self.t0) / 0.6) * self.amount
+        cv.alpha_composite(Image.new("RGBA", cv.size, (0, 0, 0, int(255 * a))))
+
+
 class Blackout:
     def __init__(self, t0, t1):
         self.t0, self.t1 = t0, t1
@@ -190,6 +203,7 @@ def main():
         # 01 — коллаборация (glass-карточка)
         GlassCard(0.0, 5.1, (165, 245, 915, 640)),
         Pill("Del Papa × Nutella", 0.15, 5.1, 340, size=50),
+        Keyword("КОЛЛАБОРАЦИЯ", 0.35, 2.47, y=500, sparkle=False),
         Keyword("ЕРЕКШЕ", 2.45, 5.1, size=180, y=500),
         # 02 — қол еңбегі
         Keyword("ҚОЛДАН", 6.05, 6.98, sparkle=False),
@@ -220,7 +234,7 @@ def main():
         Chapter("05", "ТАПСЫРЫС", 26.0, 32.8),
         Chapter("06", "БАЙЛАНЫС", 32.9, 36.35),
         Progress(E0),
-    ] + [SyncCaption(w, t1) for w, t1 in CAPS] + [
+    ] + [Dim(40.4)] + [SyncCaption(w, t1) for w, t1 in CAPS] + [
         Window(EndCard(E0), E1 + 0.1),
         # финал: «Алда…» + логотип, қараңғыға сөну
         Blackout(44.3, 45.4),
