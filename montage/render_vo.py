@@ -380,13 +380,14 @@ def main():
                                         35.84, 42.04)], out_wav=wav)
     filt = ("[1:a]aformat=sample_rates=48000:channel_layouts=stereo,highpass=f=70,"
             "acompressor=threshold=-20dB:ratio=3:attack=5:release=120,loudnorm=I=-15:TP=-1.5:LRA=7,"
-            "asplit=2[vo][sc];"
-            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.55[mu];"
+            "aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vo][sc0];[sc0]apad[sc];"
+            "[2:a]aresample=48000,aformat=sample_rates=48000:channel_layouts=stereo,volume=0.55[mu];"
             "[mu][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=350[duck];"
-            f"[vo][duck]amix=inputs=2:normalize=0,alimiter=limit=0.95,apad,atrim=0:{total_n}[aout]")
+            "[vo][duck]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.95,"
+            f"aresample=48000,apad,atrim=0:{total_n}[aout]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT + ".video.mp4", "-i", vo_wav, "-i", wav,
                     "-filter_complex", filt, "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac",
-                    "-b:a", "256k", "-t", str(total_n), "-movflags", "+faststart", OUT], check=True)
+                    "-ar", "48000", "-b:a", "256k", "-t", str(total_n), "-movflags", "+faststart", OUT], check=True)
     print("done", total_n)
 
 
