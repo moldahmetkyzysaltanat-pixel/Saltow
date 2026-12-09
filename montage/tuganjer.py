@@ -22,7 +22,7 @@ import soundfile as sf
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from puppet import Character, blink_track, envelope, noise1d, smooth  # noqa: E402
+from puppet import Character, _align, blink_track, envelope, noise1d, smooth, viseme_track  # noqa: E402
 
 A, OUT = sys.argv[1], sys.argv[2]
 W, H, FPS = 1080, 1920, 30
@@ -139,10 +139,10 @@ BASE, ALPHA = prep_mask(BASE0)
 
 GIRL = Character(mouth=(364, 1372), mouth_hw=46, jaw_h=70, eyes=[(289, 1288, 34, 17), (426, 1284, 27, 17)],
                  head_c=(368, 1160), head_r=(175, 305), pivot=(362, 1500), body_x=(20, 560),
-                 shoulder_y=1520, seat_y=1980, gap_max=22)
+                 shoulder_y=1520, seat_y=1980, gap_max=16, smile=7)
 MOM = Character(mouth=(1088, 1352), mouth_hw=58, jaw_h=85, eyes=[(1009, 1201, 35, 21), (1182, 1201, 42, 21)],
                 head_c=(1120, 1170), head_r=(205, 290), pivot=(1100, 1530), body_x=(650, 1438),
-                shoulder_y=1580, seat_y=2400, gap_max=24)
+                shoulder_y=1580, seat_y=2400, gap_max=18, smile=3)
 
 
 def load_img(name):
@@ -180,21 +180,40 @@ for L in LINES:
     assert sr == SR
     VO.append(x)
 
-# сөйлем басталатын уақыттар (сек)
-STARTS = [10.0, 13.2, 14.6, 20.15, 22.9, 25.15, 27.0, 29.9, 32.5, 35.8]
-TOTAL = 44.6
+# сөйлем басталатын уақыттар — дауыс ұзақтығынан есептеледі
+STARTS, t = [], 10.0
+for k, (L, x) in enumerate(zip(LINES, VO)):
+    STARTS.append(round(t, 2))
+    nxt = LINES[k + 1]["who"] if k + 1 < len(LINES) else None
+    t += len(x) / SR + (0.32 if nxt == L["who"] else 0.5)
+ENDS = [s0 + len(x) / SR for s0, x in zip(STARTS, VO)]
+END = ENDS[-1] + 0.7          # соңғы карточка басталады
+TOTAL = round(END + 4.2, 2)
 NF = int(TOTAL * FPS)
-# L2 ішіндегі сөздердің басталуы (whisper бойынша)
-W2 = dict(tau=0.42, kol=1.26, orm=2.54, dala=3.88)
-T_KOL = STARTS[2] + W2["kol"] - 0.12
-T_ORM = STARTS[2] + W2["orm"] - 0.1
-T_DALA = STARTS[2] + W2["dala"] - 0.12
+
+
+def word_t(i, j):
+    """i-сөйлемнің j-сөзінің басталу уақыты (видеодағы)."""
+    al = _align(LINES[i]["text"], LINES[i].get("words", []), len(VO[i]) / SR)
+    return STARTS[i] + al[j][1]
+
+
+T_KOL = word_t(2, 2) - 0.12    # «мөлдір»
+T_ORM = word_t(2, 4) - 0.1     # «жасыл»
+T_DALA = word_t(2, 7) - 0.12   # «шексіз»
+T_LOVE = word_t(8, 5)          # «жақсы»
+print("STARTS", STARTS, "TOTAL", TOTAL, flush=True)
 
 ENV = {"g": np.zeros(NF), "m": np.zeros(NF)}
+OPEN = {"g": np.zeros(NF), "m": np.zeros(NF)}
+ROUND = {"g": np.zeros(NF), "m": np.zeros(NF)}
 SPEAK = {"g": np.zeros(NF), "m": np.zeros(NF)}
 for L, x, t0 in zip(LINES, VO, STARTS):
     e = envelope(x, SR, FPS, NF, t0)
     ENV[L["who"]] = np.maximum(ENV[L["who"]], e)
+    o, r = viseme_track(L["text"], L.get("words", []), x, SR, FPS, NF, t0)
+    OPEN[L["who"]] = np.maximum(OPEN[L["who"]], o)
+    ROUND[L["who"]] = np.maximum(ROUND[L["who"]], r)
     f0, f1 = int(t0 * FPS), int((t0 + len(x) / SR) * FPS)
     SPEAK[L["who"]][f0:f1 + 6] = 1
 for k in SPEAK:  # «сөйлеп тұр» күйі — жұмсақ ауысу
@@ -275,8 +294,7 @@ def room_full(fi, t):
     al = ALPHA.copy()
     for who, C in (("g", GIRL), ("m", MOM)):
         theta, tx, ty, lift, gaze = pose(who, fi, t)
-        o = ENV[who][fi]
-        C.mouth_open(img, o)
+        C.mouth_open(img, OPEN[who][fi], ROUND[who][fi])
         C.eye_lids(img, BLINK[who][fi], gaze=gaze)
         C.apply_body(img, al, theta, tx, ty, lift)
     X0, Y0, X1, Y1 = SCREEN
@@ -312,25 +330,26 @@ G_CU = (372, 1300, 2.35)
 M_MED = (1060, 1370, 1.75)
 M_CU = (1095, 1290, 2.25)
 
+S, E = STARTS, ENDS
 SEG = [
     ("still", 0.0, 3.3, "altai", 1.18, 1.05, (0.35, 0.5), (0.6, 0.5)),
     ("still", 3.3, 5.1, "kolsai", 1.0, 1.10, (0.5, 0.35), (0.5, 0.55)),
     ("still", 5.1, 6.9, "burabay", 1.12, 1.02, (0.7, 0.5), (0.4, 0.5)),
     ("still", 6.9, 8.7, "steppe", 1.0, 1.08, (0.45, 0.6), (0.55, 0.62)),
-    ("room", 8.7, 10.0, (719, 1250, 1.0), (719, 1300, 1.12)),
-    ("room", 10.0, 13.05, G_MED, (385, 1310, 2.0)),
-    ("room", 13.05, 15.75, M_MED, (1075, 1340, 1.9)),
-    ("still", 15.75, 17.05, "kolsai2", 1.15, 1.03, (0.5, 0.6), (0.5, 0.45)),
-    ("room", 17.05, 18.4, (719, 1300, 1.08), TWO),
-    ("still", 18.4, 20.05, "steppe", 1.12, 1.0, (0.5, 0.7), (0.5, 0.55)),
-    ("room", 20.05, 22.8, M_CU, (1092, 1300, 2.45)),
-    ("still", 22.8, 25.05, "astana", 1.0, 1.12, (0.5, 0.45), (0.5, 0.3)),
-    ("still", 25.05, 26.9, "almaty", 1.12, 1.0, (0.3, 0.5), (0.6, 0.5)),
-    ("still", 26.9, 29.75, "turkistan", 1.0, 1.1, (0.45, 0.5), (0.6, 0.45)),
-    ("room", 29.75, 32.35, TWO, (735, 1330, 1.45)),
-    ("room", 32.35, 35.6, G_CU, (370, 1300, 2.55)),
-    ("room", 35.6, 40.4, (1000, 1330, 1.55), (719, 1290, 1.0)),
-    ("end", 40.4, TOTAL),
+    ("room", 8.7, S[0], (719, 1250, 1.0), (719, 1300, 1.12)),
+    ("room", S[0], E[0] + 0.2, G_MED, (385, 1310, 2.0)),
+    ("room", E[0] + 0.2, T_KOL - 0.05, M_MED, (1075, 1340, 1.9)),
+    ("still", T_KOL - 0.05, T_ORM - 0.05, "kolsai2", 1.15, 1.03, (0.5, 0.6), (0.5, 0.45)),
+    ("room", T_ORM - 0.05, T_DALA - 0.05, (719, 1300, 1.08), TWO),
+    ("still", T_DALA - 0.05, E[2] + 0.2, "steppe", 1.12, 1.0, (0.5, 0.7), (0.5, 0.55)),
+    ("room", E[2] + 0.2, S[4] - 0.1, M_CU, (1092, 1300, 2.45)),
+    ("still", S[4] - 0.1, S[5] - 0.1, "astana", 1.0, 1.12, (0.5, 0.45), (0.5, 0.3)),
+    ("still", S[5] - 0.1, S[6] - 0.1, "almaty", 1.12, 1.0, (0.3, 0.5), (0.6, 0.5)),
+    ("still", S[6] - 0.1, E[6] + 0.2, "turkistan", 1.0, 1.1, (0.45, 0.5), (0.6, 0.45)),
+    ("room", E[6] + 0.2, S[8] - 0.15, TWO, (735, 1330, 1.45)),
+    ("room", S[8] - 0.15, S[9] - 0.15, G_CU, (370, 1300, 2.55)),
+    ("room", S[9] - 0.15, END, (1000, 1330, 1.55), (719, 1290, 1.0)),
+    ("end", END, TOTAL),
 ]
 
 
@@ -586,7 +605,7 @@ class Shade:
         self.lay.putalpha(Image.fromarray(a))
 
     def draw(self, cv, t):
-        if 9.6 < t < 40.6:
+        if 9.6 < t < END + 0.2:
             cv.alpha_composite(self.lay)
 
 
@@ -653,25 +672,23 @@ class Fade:
 def build_overlays():
     ov = [Shade()]
     # кіріспе: тақырып + жер атаулары
-    ov += [Keyword("МЕНІҢ", 0.25, 3.15, 560, size=120, sparkle_on=False),
-           Keyword("ТУҒАН ЖЕРІМ", 0.5, 3.15, 720, size=170),
-           Label("Алтай таулары", 1.7, 3.2, 1500),
+    ov += [Label("Алтай таулары", 0.5, 3.2, 1500),
            Label("Көлсай көлдері", 3.45, 5.0, 1500),
            Label("Бурабай", 5.25, 6.8, 1500),
            Label("Кең дала", 7.05, 8.6, 1500)]
     # диалог ішіндегі кесінділер
-    ov += [Label("Мөлдір көлдер", T_KOL + 0.15, 17.0, 420),
-           Label("Шексіз дала", T_DALA + 0.2, 20.0, 420),
-           Keyword("АСТАНА", STARTS[4] + 0.05, 25.0, 520, size=190),
-           Label("әсем елордамыз", STARTS[4] + 0.7, 25.0, 700, size=40),
-           Keyword("АЛМАТЫ", STARTS[5] + 0.02, 26.85, 520, size=190),
-           Label("сұлу шаһарымыз", STARTS[5] + 0.5, 26.85, 700, size=40),
-           Keyword("ТҮРКІСТАН", STARTS[6] + 0.02, 29.7, 520, size=190),
-           Label("тарихымыздың алтын бесігі", STARTS[6] + 0.7, 29.7, 700, size=40),
-           Hearts(STARTS[8] + 2.0, STARTS[8] + 3.8, 380, 780)]
+    ov += [Label("Мөлдір көлдер", T_KOL + 0.15, T_ORM - 0.1, 420),
+           Label("Шексіз дала", T_DALA + 0.2, E[2] + 0.15, 420),
+           Keyword("АСТАНА", S[4] + 0.05, S[5] - 0.15, 520, size=190),
+           Label("әсем елордамыз", S[4] + 0.6, S[5] - 0.15, 700, size=40),
+           Keyword("АЛМАТЫ", S[5] + 0.02, S[6] - 0.15, 520, size=190),
+           Label("сұлу шаһарымыз", S[5] + 0.45, S[6] - 0.15, 700, size=40),
+           Keyword("ТҮРКІСТАН", S[6] + 0.02, E[6] + 0.15, 520, size=190),
+           Label("тарихымыздың алтын бесігі", S[6] + 0.6, E[6] + 0.15, 700, size=40),
+           Hearts(T_LOVE - 0.1, E[8] + 0.6, 380, 780)]
     for L, x, t0, txt in zip(LINES, VO, STARTS, CAP):
         ov.append(Caption(L["who"], txt, t0, len(x) / SR))
-    ov += [EndCard(40.4), Fade(0, TOTAL, 0.5)]
+    ov += [EndCard(END), Fade(0, TOTAL, 0.5)]
     return ov
 
 

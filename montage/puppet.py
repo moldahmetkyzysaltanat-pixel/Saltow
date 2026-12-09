@@ -16,7 +16,7 @@ def smooth(x):
 
 class Character:
     def __init__(self, mouth, mouth_hw, jaw_h, eyes, head_c, head_r, pivot, body_x, shoulder_y, seat_y,
-                 gap_max, inner_top=(62, 22, 28), inner_bot=(120, 46, 52)):
+                 gap_max, smile=0.0, inner_top=(46, 14, 18), inner_bot=(112, 44, 48)):
         self.mouth = mouth            # (cx, cy) — еріндердің түйіскен сызығы
         self.hw = mouth_hw            # ауыздың жарты ені
         self.jaw_h = jaw_h            # иек аймағының биіктігі (ауыз ашылғанда төмен жылжиды)
@@ -26,6 +26,7 @@ class Character:
         self.body_x = body_x          # (x0, x1)
         self.shoulder_y, self.seat_y = shoulder_y, seat_y
         self.gap_max = gap_max
+        self.smile = smile            # ерін сызығының иілуі (бұрыштары жоғары), px
         self.inner_top = np.array(inner_top, np.float32)
         self.inner_bot = np.array(inner_bot, np.float32)
         # ROI — бас + иық
@@ -35,51 +36,59 @@ class Character:
                     int(max(hx + rx * 1.5, body_x[1])), int(seat_y))
 
     # ------------------------------------------------------------------ ауыз
-    def mouth_open(self, img, o, wide=0.0):
-        """o ∈ [0,1] — ашылу дәрежесі. Төменгі ерін мен иекті төмен тартып,
-        арасын ауыз қуысымен (қараңғы + жоғарғы тістер) толтырады."""
-        if o < 0.02:
+    def mouth_open(self, img, o, rnd=0.0):
+        """o ∈ [0,1] — ашылу, rnd ∈ [0,1] — еріннің дөңгеленуі (о, ө, у, ұ, ү).
+        Төменгі ерін мен иек төмен жылжиды, дөңгеленгенде ерін бұрыштары
+        ішке тартылады; арасы — жұмсақ ауыз қуысы, үлкен ашылғанда ғана тістер."""
+        if o < 0.015 and rnd < 0.05:
             return
         cx, cy = self.mouth
-        hw, H = self.hw * (1 - 0.12 * o + 0.1 * wide), self.jaw_h
-        G = self.gap_max * o
-        x0, x1 = int(cx - self.hw * 1.6), int(cx + self.hw * 1.6)
-        y0, y1 = int(cy - 26), int(cy + H + 6)
+        H = self.jaw_h
+        hw = self.hw * (1 - 0.30 * rnd) * (1 - 0.05 * o)
+        G = self.gap_max * o * (1 + 0.12 * rnd)
+        x0, x1 = int(cx - self.hw * 1.7), int(cx + self.hw * 1.7)
+        y0, y1 = int(cy - 30), int(cy + H + 6)
         reg = img[y0:y1, x0:x1].astype(np.float32)
         hh, ww = reg.shape[:2]
         xs = np.arange(ww, dtype=np.float32)[None, :] + x0
         ys = np.arange(hh, dtype=np.float32)[:, None] + y0
+        ufull = np.clip((xs - cx) / (self.hw * 1.05), -1.3, 1.3)
+        line = cy - self.smile * ufull * ufull        # ерін түйіскен сызық (күлімсіреу)
+        dy = ys - line
+        # ерінді жиыру (pucker): ерін жолағында көлденең сығу
+        lipband = smooth((22 - np.abs(dy - 2)) / 14)
+        ux = (xs - cx) / (self.hw * 1.45)
+        wx = np.clip(1 - ux * ux, 0, 1)
+        squeeze = 1 + 0.30 * rnd * wx * lipband
+        src_x = cx + (xs - cx) * squeeze
         u = (xs - cx) / hw
-        prof = np.clip(1 - u * u, 0, 1) ** 1.4          # ортасы көбірек ашылады
-        g = G * prof                                      # төменгі ерін жылжуы
-        gu = 0.22 * g                                     # жоғарғы ерін сәл көтеріледі
-        # төменгі бөлік: [cy, cy+H] → [cy+g, cy+H]
-        dy = ys - cy
-        src_y = np.where(dy >= 0, cy + (dy - g) * H / np.maximum(H - g, 1), ys)
+        prof = np.clip(1 - u * u, 0, 1) ** (1.35 - 0.8 * rnd)
+        g = G * prof
+        gu = 0.38 * g
+        src_y = np.where(dy >= 0, line + (dy - g) * H / np.maximum(H - g, 1), ys)
         src_y = np.where(dy >= H, ys, src_y)
-        # жоғарғы ерін: [cy-18, cy] → [cy-18, cy-gu]
-        up = (dy < 0) & (dy > -18)
-        src_y = np.where(up, ys + gu * (dy + 18) / 18, src_y)
-        src_x = np.broadcast_to(xs, src_y.shape).astype(np.float32)
-        mx = (src_x - x0).astype(np.float32)
-        my = (src_y - y0).astype(np.float32)
+        up = (dy < 0) & (dy > -20)
+        src_y = np.where(up, ys + gu * (dy + 20) / 20, src_y)
+        mx = np.broadcast_to(src_x - x0, (hh, ww)).astype(np.float32)
+        my = np.broadcast_to(src_y - y0, (hh, ww)).astype(np.float32)
         warped = cv2.remap(reg, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
-        # ауыз қуысы: y ∈ (cy - gu, cy + g)
-        top = cy - gu
-        bot = cy + g
-        a = np.clip(ys - top + 0.5, 0, 1) * np.clip(bot - ys + 0.5, 0, 1)
-        a = a * smooth((1 - np.abs(u)) * 3.0)
-        span = np.maximum(bot - top, 1)
-        k = np.clip((ys - top) / span, 0, 1)[..., None]
-        inner = self.inner_top * (1 - k) + self.inner_bot * k
-        # жоғарғы тістер — ашық жолақ
-        teeth_h = np.minimum(span * 0.32, 5.0)
-        tm = (np.clip(top + teeth_h - ys, 0, 1) * smooth((0.78 - np.abs(u)) * 4) * min(1.0, o * 1.6))[..., None]
-        inner = inner * (1 - tm) + np.array([238, 232, 226], np.float32) * tm
-        # бұрыштарда көлеңке
-        inner = inner * (1 - 0.35 * np.clip(np.abs(u), 0, 1))[..., None]
-        a = a[..., None]
-        warped = warped * (1 - a) + inner * a
+        if G > 0.4:
+            top = line - gu
+            bot = line + g
+            a = smooth((ys - top) / 2.2 + 0.5) * smooth((bot - ys) / 2.2 + 0.5)
+            a = a * smooth((1 - np.abs(u)) * 2.5)
+            span = np.maximum(bot - top, 1)
+            k = np.clip((ys - top) / span, 0, 1)[..., None]
+            inner = self.inner_top * (1 - k) + self.inner_bot * k
+            # жоғарғы тістер — тек айқын ашылғанда, жұмсақ
+            tv = smooth((o - 0.35) / 0.3) * (1 - 0.7 * rnd)
+            if tv > 0.01:
+                th = np.minimum(span * 0.24, 3.5)
+                tm = (smooth((top + th - ys) / 1.6) * smooth((0.62 - np.abs(u)) * 3) * tv * 0.6)[..., None]
+                inner = inner * (1 - tm) + np.array([196, 176, 168], np.float32) * tm
+            inner = inner * (1 - 0.4 * np.clip(np.abs(u), 0, 1))[..., None]
+            a = a[..., None]
+            warped = warped * (1 - a) + inner * a
         img[y0:y1, x0:x1] = np.clip(warped, 0, 255).astype(img.dtype)
 
     # ------------------------------------------------------------------ көз
@@ -205,3 +214,80 @@ def noise1d(total_frames, fps, seed, speeds=(0.13, 0.31, 0.57)):
     for i, f in enumerate(speeds):
         out += math.pow(0.55, i) * np.sin(2 * math.pi * f * t + rng.uniform(0, 6.28))
     return out / 1.8
+
+
+# ---------------------------------------------------------------------- визема (әріп → ауыз пішіні)
+VIS = {}
+for ch in "аәяа":
+    VIS[ch] = (1.0, 0.0)
+for ch in "еэ":
+    VIS[ch] = (0.72, 0.0)
+for ch in "оө":
+    VIS[ch] = (0.70, 0.85)
+for ch in "уұүю":
+    VIS[ch] = (0.38, 1.0)
+for ch in "ыіий":
+    VIS[ch] = (0.42, 0.0)
+for ch in "мбп":
+    VIS[ch] = (0.0, 0.15)
+for ch in "вф":
+    VIS[ch] = (0.12, 0.0)
+for ch in "шжщчс":
+    VIS[ch] = (0.28, 0.45)
+CONS = (0.26, 0.0)
+
+
+def _align(text, words, dur):
+    """Мәтін сөздерін Whisper сөздерінің уақытына сәйкестендіру."""
+    tw = [w for w in text.replace("—", " ").split() if any(c.isalpha() for c in w)]
+    ww = [w for w in words if any(c.isalpha() for c in w[0])]
+    if ww and len(ww) == len(tw):
+        return [(t, s, e) for t, (_, s, e) in zip(tw, ww)]
+    s0 = ww[0][1] if ww else 0.05
+    s1 = ww[-1][2] if ww else dur - 0.05
+    lens = [len(t) + 1 for t in tw]
+    tot = sum(lens)
+    out, acc = [], s0
+    for t, n in zip(tw, lens):
+        d = (s1 - s0) * n / tot
+        out.append((t, acc, acc + d * 0.92))
+        acc += d
+    return out
+
+
+def viseme_track(text, words, wav, sr, fps, total_frames, t0):
+    """Әріп-әріппен ауыз пішіні (ашылу, дөңгелену) + дыбыс қаттылығымен табиғи араласуы."""
+    dur = len(wav) / sr
+    keys = []   # (уақыт, ашылу, дөңгелену)
+    for w, s, e in _align(text, words, dur):
+        letters = [c for c in w.lower() if c.isalpha()]
+        if not letters:
+            continue
+        step = (e - s) / len(letters)
+        for j, c in enumerate(letters):
+            ov, rv = VIS.get(c, CONS)
+            keys.append((s + (j + 0.5) * step, ov, rv))
+        keys.append((e + 0.04, 0.05, 0.0))
+    n = int(np.ceil(dur * fps)) + 2
+    tt = np.arange(n) / fps
+    if keys:
+        kt = np.array([k[0] for k in keys])
+        ko = np.interp(tt, kt, [k[1] for k in keys], left=0, right=0)
+        kr = np.interp(tt, kt, [k[2] for k in keys], left=0, right=0)
+    else:
+        ko = kr = np.zeros(n)
+    env = envelope(wav, sr, fps, n, 0.0)
+    gate = np.clip(env * 2.2, 0, 1)
+    op = (0.62 * ko + 0.38 * env) * (0.35 + 0.65 * gate)
+    # коартикуляция — жұмсақ ауысу (робот сияқты тықылдамасын)
+    ker = np.exp(-0.5 * (np.arange(-3, 4) / 1.15) ** 2)
+    ker /= ker.sum()
+    op = np.convolve(op, ker, "same")
+    kr = np.convolve(kr * (0.3 + 0.7 * gate), ker, "same")
+    o_full = np.zeros(total_frames)
+    r_full = np.zeros(total_frames)
+    f0 = int(round(t0 * fps))
+    mlen = max(0, min(n, total_frames - f0))
+    o_full[f0:f0 + mlen] = op[:mlen]
+    r_full[f0:f0 + mlen] = kr[:mlen]
+    return np.clip(o_full, 0, 1), np.clip(r_full, 0, 1)

@@ -2,7 +2,7 @@
 
 Кейіпкерлер суреті: тапсырыс берушінің суреті (анасы мен қызы).
 Анимация: puppet.py — 2.5D (ауыз, көз, бас, тыныс), AI-видео емес.
-Дауыстар: анасы — Piper TTS (ISSAI KazakhTTS2, speaches-ai/piper-kk_KZ-issai-high); қызы — OmniVoice (k2-fsa/OmniVoice, CC-BY-NC), «female, child, high pitch».
+Дауыстар: OmniVoice (k2-fsa/OmniVoice, CC-BY-NC): анасы — «female, young adult, low pitch», қызы — «female, child, high pitch»; әр кейіпкердің барлық сөйлемі бір дауыс үлгісінен клондалған.
 Музыка: кодпен синтезделген (домбыра-тәрізді шертпе + pad).
 
 Фотолар — Wikimedia Commons (әр файлдың лицензиясын commons.wikimedia.org/wiki/File:<атауы> бетінен тексеріңіз):
