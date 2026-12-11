@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:420px;background:linear-gradient(to bottom,rgba(22,23,70,.82) 0,rgba(22,23,70,.45) 45%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(22,23,70,.55) 40%,rgba(10,11,38,.9) 100%)}
+#logo{left:50%;top:54px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:1470px;text-align:center}
+.l1{font-weight:800;font-size:62px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:58px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#161746;border:2px solid rgba(168,171,240,.45);box-shadow:0 10px 40px rgba(22,23,70,.6)}
+.card{left:200px;width:680px;height:124px;border-radius:30px;background:rgba(22,23,70,.78);border:2px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 26px;gap:24px}
+.ico{width:76px;height:76px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:42px;height:42px;stroke:#161746;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.eb{font-size:21px;font-weight:700;letter-spacing:.28em;color:#A8ABF0}
+.tt{font-size:40px;font-weight:800;margin-top:4px}
+#cta{white-space:nowrap;left:50%;top:600px;height:104px;border-radius:52px;background:#fff;color:#161746;display:flex;align-items:center;gap:18px;padding:0 44px 0 34px;font-weight:800;font-size:42px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+#cta svg{width:46px;height:46px;stroke:#161746;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tapdot{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(22,23,70,.5)}
+#ripple{width:60px;height:60px;border-radius:50%;border:4px solid #fff}
+.corner{width:110px;height:110px;border-color:#fff;border-style:solid;border-width:0}
+#vf{left:120px;top:400px;width:840px;height:960px}
+#c1{left:0;top:0;border-top-width:8px;border-left-width:8px;border-top-left-radius:28px}
+#c2{right:0;top:0;border-top-width:8px;border-right-width:8px;border-top-right-radius:28px}
+#c3{left:0;bottom:0;border-bottom-width:8px;border-left-width:8px;border-bottom-left-radius:28px}
+#c4{right:0;bottom:0;border-bottom-width:8px;border-right-width:8px;border-bottom-right-radius:28px}
+#rec{left:50%;top:300px;height:70px;border-radius:35px;background:rgba(22,23,70,.82);border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;padding:0 30px 0 22px;font-weight:700;font-size:26px;letter-spacing:.22em}
+#rec svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+.badge{left:50%;top:330px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(22,23,70,.55),0 20px 60px rgba(0,0,0,.35)}
+.badge svg{width:96px;height:96px;stroke:#161746;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:640px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1420px;text-align:center;font-size:24px;font-weight:700;letter-spacing:.4em;color:#A8ABF0}
+
+.tile{width:180px;height:150px;border-radius:26px;background:rgba(22,23,70,.8);border:2px solid rgba(255,255,255,.16);box-shadow:0 14px 40px rgba(0,0,0,.35);padding:18px 20px}
+.tile .n{font-size:18px;font-weight:700;letter-spacing:.25em;color:#A8ABF0}
+.tile svg{width:54px;height:54px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:8px}
+.tile .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:#fff;border-radius:4px}
+#waves{left:240px;top:250px;width:600px;height:340px}
+#waves path{stroke:#fff;fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(168,171,240,.9))}
+.spark{width:60px;height:60px}
+.spark svg{width:100%;height:100%;fill:#fff}
+
+.pill2{height:96px;border-radius:48px;padding:0 40px;display:flex;align-items:center;gap:14px;font-weight:800;font-size:40px;background:rgba(22,23,70,.82);border:2px solid rgba(255,255,255,.2);color:#fff;white-space:nowrap}
+.pill2.sel{background:#fff;color:#161746}
+.card .bar{height:10px;border-radius:5px;background:rgba(255,255,255,.15);margin-top:8px;width:420px;overflow:hidden}
+.card .bar i{display:block;height:100%;background:#fff;border-radius:5px}
+</style></head><body>
+<div id="topband" class="abs"></div><div id="botband" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<div id="k0" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg></div><div><div class="eb">ХОШ ИІС</div><div class="tt">Fresh</div></div></div><div id="k1" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 21c-2-3 2-5 0-8s2-5 0-8"/><path d="M14 21c-2-3 2-5 0-8s2-5 0-8"/></svg></div><div><div class="eb">ХОШ ИІС</div><div class="tt">Сигара</div></div></div><div id="k2" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8.5" cy="14" r="3.2"/><circle cx="15.5" cy="14" r="3.2"/><circle cx="12" cy="18.5" r="3.2"/><path d="M12 10V5m0 0c-2 0-3.5 1-4 2.5M12 5c2 0 3.5 1 4 2.5"/></svg></div><div><div class="eb">ХОШ ИІС</div><div class="tt">Жабайы жидек</div></div></div><div id="k3" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg></div><div><div class="eb">СИПАТЫ</div><div class="tt">Сергіткіш</div></div></div><div id="k4" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M7.8 10.3 3 7.5v9l4.8-2.8M16.2 10.3 21 7.5v9l-4.8-2.8"/></svg></div><div><div class="eb">СИПАТЫ</div><div class="tt">Өте тәтті</div></div></div><div id="k5" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg></div><div><div class="eb">СИПАТЫ</div><div class="tt">Өте сергітеді</div></div></div><div id="k6" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="6.5" y="9" width="11" height="12" rx="2.5"/><path d="M10 9V6h4v3M9.5 3h5v3h-5z"/></svg></div><div><div class="eb">КӨЛЕМ</div><div class="tt">Үлкен флакон</div></div></div><div id="k7" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21a6 6 0 0 1-6-6c0-4 3-5.5 3.5-9.5 2 1.5 3 3 3 5 1-1 1.5-2 1.5-3 2.5 2 4 4.5 4 7.5a6 6 0 0 1-6 6z"/></svg></div><div><div class="eb">СИПАТЫ</div><div class="tt">Қанық иіс</div></div></div><div id="k8" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c0-3 2.5-3 2.5-1s-1 2.5-2.5 1.9M14.2 10c3 0 3 2.5 1 2.5s-2.5-1-1.9-2.5M12 12.2c0 3-2.5 3-2.5 1s1-2.5 2.5-1.9M9.8 10c-3 0-3-2.5-1-2.5s2.5 1 1.9 2.5"/><path d="M12 12.5V21M12 17c-2 0-3.5-1-4-2.5"/></svg></div><div><div class="eb">ХОШ ИІС</div><div class="tt">Ваниль</div></div></div><div id="k9" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div><div class="eb">50 МЛ</div><div class="tt">1 айдан артық</div><div class="bar"><i id="vbar"></i></div></div></div>
+<div id="sp0" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp1" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp2" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+<div id="p0" class="abs pill2"><svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><circle cx="12" cy="12" r="4.5"/><path d="M7.8 10.3 3 7.5v9l4.8-2.8M16.2 10.3 21 7.5v9l-4.8-2.8"/></svg>Тәтті</div>
+<div id="p1" class="abs pill2"><svg viewBox="0 0 24 24" style="width:40px;height:40px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19 13 11"/></svg>Сергіткіш</div>
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<script>
+const CAPS=[
+ [0.10,1.60,'Бұл қандай','хош иіс?'],
+ [1.65,3.40,'Fresh —','сергіткіш иіс'],
+ [3.50,5.20,'Бұл —','«Сигара»'],
+ [5.35,6.85,'Өте','жақсы!'],
+ [6.95,9.75,'Қызылы — жабайы жидек,','тәттілеу'],
+ [9.80,11.40,'Мынауы —','сергіткіш'],
+ [11.45,13.00,'Мынауы —','өте тәтті'],
+ [13.10,15.40,'Мынауы —','өте сергітеді'],
+ [15.90,18.35,'Бұл —','үлкен көлемі'],
+ [18.45,20.00,'Мынауы —','қанық иіс'],
+ [20.05,23.00,'Ванильді де байқаңыз,','ол да сұранысқа ие'],
+ [23.10,25.00,'Сізге қай','иіс ұнайды?'],
+ [25.30,28.00,'Мына','сергіткіштері'],
+ [28.10,31.55,'50 мл —','бір айдан артық жетеді'],
+];
+const CARDS=[["k0", 0.2, 3.45, 260], ["k1", 3.5, 6.85, 260], ["k2", 6.95, 9.75, 260], ["k3", 9.8, 13.0, 260], ["k4", 11.45, 13.0, 404], ["k5", 13.1, 15.45, 260], ["k6", 15.9, 18.4, 260], ["k7", 18.45, 20.05, 260], ["k8", 20.1, 23.05, 260], ["k9", 28.1, 31.55, 260]];
+const OUT=31.65;
+const capsEl=document.getElementById('caps');
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;
+ d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;capsEl.appendChild(d)});
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=26,blur=14,scale0=1,inD=.35,outD=.25,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translateY(${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.display=op<=0.001?'none':'';
+}
+const SP=[[230,250,20.4],[830,420,20.7],[160,470,21.1]];
+window.render=function(t){
+ const outro=pr(t,OUT,.4);
+ $('topband').style.opacity=1-outro;$('botband').style.opacity=1-outro;
+ vis($('logo'),t,0,99,{dy:-10,blur:16,scale0:.92,inD:.5,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ CARDS.forEach(([id,a,b,top])=>{vis($(id),t,a,b,{dy:-40,inD:.45,outD:.3});$(id).style.top=top+'px'});
+ // bigger bottle: grow icon
+ const g=eo(pr(t,16.4,.8));$('k6').querySelector('.ico').style.transform=`scale(${1+0.25*g})`;
+ $('vbar').style.width=(100*eo(pr(t,28.6,2.2))).toFixed(1)+'%';
+ SP.forEach(([x,y,a],i)=>{const el=$('sp'+i);el.style.left=x+'px';el.style.top=y+'px';
+   const on=pr(t,a,.35)*(1-pr(t,22.7,.3));const tw=0.55+0.45*Math.sin((t-a)*5+i);
+   el.style.opacity=(on*tw).toFixed(3);el.style.transform=`scale(${(0.3+0.7*back(pr(t,a,.4)))*(0.8+0.25*tw)}) rotate(${(t-a)*40}deg)`;el.style.display=on>0?'':'none'});
+ // choice pills
+ vis($('p0'),t,23.3,28.0,{dy:30,scale0:.7,inD:.4,outD:.3});$('p0').style.left='170px';$('p0').style.top='290px';
+ vis($('p1'),t,23.5,28.0,{dy:30,scale0:.7,inD:.4,outD:.3});$('p1').style.left='520px';$('p1').style.top='290px';
+ const sel=t>=25.4; $('p1').classList.toggle('sel',sel);
+ const sp=pr(t,25.4,.12)*(1-pr(t,25.52,.2)); if(t<28) $('p1').style.transform+=` scale(${(1+0.08*sp).toFixed(3)})`;
+ $('p0').style.opacity=(+$('p0').style.opacity*(sel?0.45:1)).toFixed(3);
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);vis(el,t,c[0],c[1],{dy:22,inD:.3,outD:.18});
+   const l2=el.querySelector('.l2wrap');const p=pr(t,c[0]+.15,.3);l2.style.opacity=p;l2.style.filter=`blur(${12*(1-eo(p))}px)`;l2.style.transform=`translateY(${18*(1-eo(p))}px)`});
+ $('veil').style.opacity=outro.toFixed(3);$('veil').style.display=outro>0?'':'none';
+ vis($('biglogo'),t,OUT+.35,99,{dy:20,blur:18,scale0:.9,inD:.6});
+};
+render(0);
+</script></body></html>
