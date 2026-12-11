@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:420px;background:linear-gradient(to bottom,rgba(22,23,70,.82) 0,rgba(22,23,70,.45) 45%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(22,23,70,.55) 40%,rgba(10,11,38,.9) 100%)}
+#logo{left:50%;top:54px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:1470px;text-align:center}
+.l1{font-weight:800;font-size:62px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:58px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#161746;border:2px solid rgba(168,171,240,.45);box-shadow:0 10px 40px rgba(22,23,70,.6)}
+.card{left:200px;width:680px;height:124px;border-radius:30px;background:rgba(22,23,70,.78);border:2px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 26px;gap:24px}
+.ico{width:76px;height:76px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:42px;height:42px;stroke:#161746;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.eb{font-size:21px;font-weight:700;letter-spacing:.28em;color:#A8ABF0}
+.tt{font-size:40px;font-weight:800;margin-top:4px}
+#cta{white-space:nowrap;left:50%;top:600px;height:104px;border-radius:52px;background:#fff;color:#161746;display:flex;align-items:center;gap:18px;padding:0 44px 0 34px;font-weight:800;font-size:42px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+#cta svg{width:46px;height:46px;stroke:#161746;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tapdot{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(22,23,70,.5)}
+#ripple{width:60px;height:60px;border-radius:50%;border:4px solid #fff}
+.corner{width:110px;height:110px;border-color:#fff;border-style:solid;border-width:0}
+#vf{left:120px;top:400px;width:840px;height:960px}
+#c1{left:0;top:0;border-top-width:8px;border-left-width:8px;border-top-left-radius:28px}
+#c2{right:0;top:0;border-top-width:8px;border-right-width:8px;border-top-right-radius:28px}
+#c3{left:0;bottom:0;border-bottom-width:8px;border-left-width:8px;border-bottom-left-radius:28px}
+#c4{right:0;bottom:0;border-bottom-width:8px;border-right-width:8px;border-bottom-right-radius:28px}
+#rec{left:50%;top:300px;height:70px;border-radius:35px;background:rgba(22,23,70,.82);border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;padding:0 30px 0 22px;font-weight:700;font-size:26px;letter-spacing:.22em}
+#rec svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+.badge{left:50%;top:330px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(22,23,70,.55),0 20px 60px rgba(0,0,0,.35)}
+.badge svg{width:96px;height:96px;stroke:#161746;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:640px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1420px;text-align:center;font-size:24px;font-weight:700;letter-spacing:.4em;color:#A8ABF0}
+
+.tile{width:180px;height:150px;border-radius:26px;background:rgba(22,23,70,.8);border:2px solid rgba(255,255,255,.16);box-shadow:0 14px 40px rgba(0,0,0,.35);padding:18px 20px}
+.tile .n{font-size:18px;font-weight:700;letter-spacing:.25em;color:#A8ABF0}
+.tile svg{width:54px;height:54px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:8px}
+.tile .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:#fff;border-radius:4px}
+#waves{left:240px;top:250px;width:600px;height:340px}
+#waves path{stroke:#fff;fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(168,171,240,.9))}
+.spark{width:60px;height:60px}
+.spark svg{width:100%;height:100%;fill:#fff}
+</style></head><body>
+<div id="topband" class="abs"></div><div id="botband" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<div id="card1" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div><div class="eb">КӨРМЕ</div><div class="tt">ZamZam стенді</div></div></div>
+<div id="card2" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></svg></div><div><div class="eb">СЫНАМА</div><div class="tt">Хош иістер</div></div></div>
+<svg id="waves" class="abs" viewBox="0 0 600 340"><path id="w0" d="M150 330 C110 270 190 230 150 170 S110 70 150 10"/><path id="w1" d="M300 330 C260 270 340 230 300 170 S260 70 300 10"/><path id="w2" d="M450 330 C410 270 490 230 450 170 S410 70 450 10"/></svg>
+<div id="card3" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3z"/></svg></div><div><div class="eb">ХОШ ИІС</div><div class="tt">Әрқайсысы ерекше</div></div></div>
+<div id="sp0" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp1" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp2" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp3" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+<div id="card4" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="3.4"/><path d="M3.5 19.5c0-3.4 2.9-5.8 6.5-5.8 1.6 0 3 .4 4.1 1.2"/><path d="m15 18 2.2 2.2L21 16"/></svg></div><div><div class="eb">КЕҢЕСШІ</div><div class="tt">Жеке таңдау</div></div></div>
+<div id="t0" class="abs tile"><div class="n">01</div><svg viewBox="0 0 24 24"><rect x="6.5" y="9" width="11" height="12" rx="2.5"/><path d="M10 9V6h4v3M9.5 3h5v3h-5z"/></svg><div class="bar"><i id="b0"></i></div></div>
+<div id="t1" class="abs tile"><div class="n">02</div><svg viewBox="0 0 24 24"><rect x="6.5" y="9" width="11" height="12" rx="2.5"/><path d="M10 9V6h4v3M9.5 3h5v3h-5z"/></svg><div class="bar"><i id="b1"></i></div></div>
+<div id="t2" class="abs tile"><div class="n">03</div><svg viewBox="0 0 24 24"><rect x="6.5" y="9" width="11" height="12" rx="2.5"/><path d="M10 9V6h4v3M9.5 3h5v3h-5z"/></svg><div class="bar"><i id="b2"></i></div></div>
+<div id="cta" class="abs"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Хош иісіңді тап <span style="font-size:38px">↗</span></div>
+<div id="ripple" class="abs"></div><div id="tapdot" class="abs"></div>
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<script>
+const CAPS=[
+ [0.30,3.60,'Көрмедегі','ZamZam стенді'],
+ [3.90,7.70,'Қонақтар хош иістерді','сынап көруде'],
+ [8.10,12.90,'Әр хош иістің','өз сыры бар'],
+ [13.30,17.10,'Кеңесші сізге','лайықтысын ұсынады'],
+ [17.50,20.55,'Өз хош иісіңізді','ZamZam-нан табыңыз'],
+];
+const OUT=20.6;
+const capsEl=document.getElementById('caps');
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;
+ d.innerHTML=(c[2]?`<div class="l1">${c[2]}</div>`:'')+`<div class="l2wrap"><span class="l2">${c[3]}</span></div>`;capsEl.appendChild(d)});
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=26,blur=14,scale0=1,inD=.35,outD=.25,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translateY(${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.display=op<=0.001?'none':'';
+}
+const SP=[[230,300,8.4],[820,270,8.7],[300,560,9.1],[780,520,9.5]];
+const WL=[600,600,600];
+window.render=function(t){
+ const outro=pr(t,OUT,.4);
+ $('topband').style.opacity=1-outro;$('botband').style.opacity=1-outro;
+ vis($('logo'),t,0,99,{dy:-10,blur:16,scale0:.92,inD:.5,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ // scene 1
+ vis($('card1'),t,0.35,3.65,{dy:-40,inD:.45,outD:.3});$('card1').style.top='260px';
+ // scene 2: aroma waves + card
+ vis($('card2'),t,3.95,7.75,{dy:-40,inD:.45,outD:.3});$('card2').style.top='260px';
+ vis($('waves'),t,4.3,7.75,{dy:0,blur:8,inD:.4,outD:.3});$('waves').style.top='410px';
+ ['w0','w1','w2'].forEach((id,i)=>{const p=$(id);const L=WL[i];p.setAttribute('stroke-dasharray',`${L*0.45} ${L}`);
+   const ph=((t-4.3-i*0.35)/1.6)%1; p.setAttribute('stroke-dashoffset',(L*0.45 - (L*1.45)*((ph+1)%1)).toFixed(1));
+   p.style.opacity=(0.55+0.45*Math.sin(Math.PI*((ph+1)%1))).toFixed(3)});
+ // scene 3: card + sparkles
+ vis($('card3'),t,8.15,12.95,{dy:-40,inD:.45,outD:.3});$('card3').style.top='260px';
+ SP.forEach(([x,y,a],i)=>{const el=$('sp'+i);el.style.left=x+'px';el.style.top=y+'px';
+   const on=pr(t,a,.35)*(1-pr(t,12.6,.3));const tw=0.55+0.45*Math.sin((t-a)*5+i);
+   el.style.opacity=(on*tw).toFixed(3);el.style.transform=`scale(${(0.3+0.7*back(pr(t,a,.4)))*(0.8+0.25*tw)}) rotate(${(t-a)*40}deg)`;el.style.display=on>0?'':'none'});
+ // scene 4: consultant + tiles
+ vis($('card4'),t,13.35,17.15,{dy:-40,inD:.45,outD:.3});$('card4').style.top='260px';
+ [0,1,2].forEach(i=>{const a=13.8+i*0.2;vis($('t'+i),t,a,17.15,{dy:30,scale0:.7,inD:.4,outD:.3});
+   $('t'+i).style.left=(250+i*200)+'px';$('t'+i).style.top='410px';
+   $('b'+i).style.width=(100*eo(pr(t,a+.3,1.2))*[0.9,0.6,0.75][i]).toFixed(1)+'%'});
+ const pick=pr(t,15.6,.35);$('t1').style.boxShadow=`0 0 0 ${(6*pick).toFixed(1)}px #fff, 0 14px 40px rgba(0,0,0,.35)`;
+ // scene 5: CTA + tap
+ vis($('cta'),t,17.6,20.55,{dy:30,scale0:.85,inD:.4,outD:.3,extra:'translateX(-50%)'});$('cta').style.top='300px';
+ const tap=19.1,press=pr(t,tap,.12)*(1-pr(t,tap+.12,.18));
+ if(t>tap-0.2&&t<tap+0.4){$('cta').style.transform+=` scale(${(1-0.07*press).toFixed(3)})`}
+ const dIn=pr(t,18.5,.55),dOut=pr(t,19.5,.25);
+ const tx=820-180*eo(dIn),ty=500-148*eo(dIn);
+ $('tapdot').style.left=(tx-23)+'px';$('tapdot').style.top=(ty-23)+'px';
+ $('tapdot').style.opacity=(dIn*(1-dOut)).toFixed(3);$('tapdot').style.transform=`scale(${1-0.25*press})`;
+ const rp=pr(t,tap,.55);$('ripple').style.left=(640-30)+'px';$('ripple').style.top=(352-30)+'px';
+ $('ripple').style.opacity=(rp>0&&rp<1?(1-rp)*.9:0).toFixed(3);$('ripple').style.transform=`scale(${1+3.2*eo(rp)})`;
+ // captions
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);vis(el,t,c[0],c[1],{dy:22,inD:.32,outD:.2});
+   const l2=el.querySelector('.l2wrap');const p=pr(t,c[0]+.18,.32);l2.style.opacity=p;l2.style.filter=`blur(${12*(1-eo(p))}px)`;l2.style.transform=`translateY(${18*(1-eo(p))}px)`});
+ $('veil').style.opacity=outro.toFixed(3);$('veil').style.display=outro>0?'':'none';
+ vis($('biglogo'),t,OUT+.35,99,{dy:20,blur:18,scale0:.9,inD:.6});
+};
+render(0);
+</script></body></html>
