@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:420px;background:linear-gradient(to bottom,rgba(22,23,70,.82) 0,rgba(22,23,70,.45) 45%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(22,23,70,.55) 40%,rgba(10,11,38,.9) 100%)}
+#logo{left:50%;top:54px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:1470px;text-align:center}
+.l1{font-weight:800;font-size:62px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:58px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#161746;border:2px solid rgba(168,171,240,.45);box-shadow:0 10px 40px rgba(22,23,70,.6)}
+.card{left:200px;width:680px;height:124px;border-radius:30px;background:rgba(22,23,70,.78);border:2px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 26px;gap:24px}
+.ico{width:76px;height:76px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:42px;height:42px;stroke:#161746;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.eb{font-size:21px;font-weight:700;letter-spacing:.28em;color:#A8ABF0}
+.tt{font-size:40px;font-weight:800;margin-top:4px}
+#cta{left:50%;top:600px;height:104px;border-radius:52px;background:#fff;color:#161746;display:flex;align-items:center;gap:18px;padding:0 44px 0 34px;font-weight:800;font-size:42px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+#cta svg{width:46px;height:46px;stroke:#161746;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tapdot{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(22,23,70,.5)}
+#ripple{width:60px;height:60px;border-radius:50%;border:4px solid #fff}
+.corner{width:110px;height:110px;border-color:#fff;border-style:solid;border-width:0}
+#vf{left:120px;top:400px;width:840px;height:960px}
+#c1{left:0;top:0;border-top-width:8px;border-left-width:8px;border-top-left-radius:28px}
+#c2{right:0;top:0;border-top-width:8px;border-right-width:8px;border-top-right-radius:28px}
+#c3{left:0;bottom:0;border-bottom-width:8px;border-left-width:8px;border-bottom-left-radius:28px}
+#c4{right:0;bottom:0;border-bottom-width:8px;border-right-width:8px;border-bottom-right-radius:28px}
+#rec{left:50%;top:300px;height:70px;border-radius:35px;background:rgba(22,23,70,.82);border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;padding:0 30px 0 22px;font-weight:700;font-size:26px;letter-spacing:.22em}
+#rec svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+.badge{left:50%;top:330px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(22,23,70,.55),0 20px 60px rgba(0,0,0,.35)}
+.badge svg{width:96px;height:96px;stroke:#161746;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:640px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1420px;text-align:center;font-size:24px;font-weight:700;letter-spacing:.4em;color:#A8ABF0}
+</style></head><body>
+<div id="topband" class="abs"></div>
+<div id="botband" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+
+<div id="card1" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 13.6c2.8.2 5 2 5 4.9"/></svg></div><div><div class="eb">ІС-ШАРА</div><div class="tt">Ұйымдастырушы</div></div></div>
+<div id="card2" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 2.8 20.5 7v10L12 21.2 3.5 17V7z"/><path d="M3.5 7 12 11.2 20.5 7M12 11.2v10"/></svg></div><div><div class="eb">ZAMZAM</div><div class="tt">Дистрибьютор</div></div></div>
+<div id="cta" class="abs"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.2H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Сатып алу <span style="font-size:38px">↗</span></div>
+<div id="ripple" class="abs"></div>
+<div id="tapdot" class="abs"></div>
+
+<div id="vf" class="abs"><div id="c1" class="abs corner"></div><div id="c2" class="abs corner"></div><div id="c3" class="abs corner"></div><div id="c4" class="abs corner"></div></div>
+<div id="rec" class="abs"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.6"/></svg>ФОТО</div>
+<div id="check" class="abs badge"><svg viewBox="0 0 48 48"><path id="ckp" d="M12 25l8 8 16-17" stroke-dasharray="40" stroke-dashoffset="40"/></svg></div>
+<div id="heart" class="abs badge"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z" style="fill:#161746"/></svg></div>
+
+<div id="caps"></div>
+<div id="flash" class="abs"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<div id="outtag" class="abs"></div>
+
+<script>
+const CAPS=[
+ [0.20,2.62,'Ол — іс-шараны','ұйымдастырушылардың бірі'],
+ [2.68,4.35,'Әрі ресми','дистрибьютор'],
+ [4.40,6.80,'Сатып алғыңыз келсе,','осы кісіге хабарласыңыз'],
+ [7.75,9.60,'Бір сурет','түсірсем бола ма?'],
+ [9.66,10.75,'Иә,','әрине!'],
+ [10.80,11.55,'','Рахмет!'],
+];
+const capsEl=document.getElementById('caps');
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;
+ d.innerHTML=(c[2]?`<div class="l1">${c[2]}</div>`:'')+`<div class="l2wrap"><span class="l2">${c[3]}</span></div>`;capsEl.appendChild(d)});
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+// generic enter/exit style
+function vis(el,t,a,b,{dy=26,blur=14,scale0=1,inD=.35,outD=.25,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);
+ const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);
+ el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translateY(${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.display=op<=0.001?'none':'';
+}
+window.render=function(t){
+ const OUT=11.55;
+ // brand bars + top logo
+ const outro=pr(t,OUT,.4);
+ $('topband').style.opacity=1-outro; $('botband').style.opacity=1-outro;
+ vis($('logo'),t,0.0,99,{dy:-10,blur:16,scale0:.92,inD:.5,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ // cards
+ vis($('card1'),t,0.30,6.75,{dy:-40,inD:.45,outD:.3}); $('card1').style.top='250px';
+ vis($('card2'),t,2.75,6.75,{dy:-40,inD:.45,outD:.3}); $('card2').style.top='394px';
+ // CTA + tap
+ vis($('cta'),t,4.55,6.80,{dy:30,scale0:.85,inD:.4,outD:.3,extra:'translateX(-50%)'}); $('cta').style.top='560px';
+ const tap=5.85, press=pr(t,tap,.12)*(1-pr(t,tap+.12,.18));
+ if(t>tap-0.2&&t<tap+0.4){$('cta').style.transform+=` scale(${(1-0.07*press).toFixed(3)})`}
+ const dIn=pr(t,5.25,.55),dOut=pr(t,6.25,.25);
+ const tx=760-180*eo(dIn), ty=760-100*eo(dIn);
+ $('tapdot').style.left=(tx-23)+'px';$('tapdot').style.top=(ty-23)+'px';
+ $('tapdot').style.opacity=(dIn*(1-dOut)).toFixed(3);$('tapdot').style.transform=`scale(${1-0.25*press})`;
+ const rp=pr(t,tap,.55);
+ $('ripple').style.left=(580-30)+'px';$('ripple').style.top=(660-30)+'px';
+ $('ripple').style.opacity=(rp>0&&rp<1?(1-rp)*.9:0).toFixed(3);$('ripple').style.transform=`scale(${1+3.2*eo(rp)})`;
+ // photo scene
+ vis($('vf'),t,7.70,10.35,{dy:0,scale0:1.08,inD:.4,outD:.3});
+ vis($('rec'),t,7.80,9.70,{dy:-24,inD:.35,extra:'translateX(-50%)'});
+ const fl=pr(t,9.72,.04)*(1-pr(t,9.76,.3));
+ $('flash').style.opacity=(0.75*fl).toFixed(3);
+ vis($('check'),t,9.78,10.80,{dy:0,scale0:.4,inD:.4,outD:.25});
+ $('ckp').setAttribute('stroke-dashoffset',(40*(1-eo(pr(t,9.95,.35)))).toFixed(2));
+ vis($('heart'),t,10.82,11.60,{dy:0,scale0:.4,inD:.4,outD:.25});
+ // captions
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);vis(el,t,c[0],c[1],{dy:22,inD:.32,outD:.2});
+   const l2=el.querySelector('.l2wrap');if(c[2]){const p=pr(t,c[0]+.18,.32);l2.style.opacity=p;l2.style.filter=`blur(${12*(1-eo(p))}px)`;l2.style.transform=`translateY(${18*(1-eo(p))}px)`}});
+ // outro
+ $('veil').style.opacity=(outro).toFixed(3); $('veil').style.display=outro>0?'':'none';
+ vis($('biglogo'),t,OUT+.35,99,{dy:20,blur:18,scale0:.9,inD:.6});
+ vis($('outtag'),t,OUT+.75,99,{dy:14,inD:.5});
+ const fin=pr(t,13.25,.3); document.body.style.opacity=1; // keep alpha; black fade done in ffmpeg
+};
+render(0);
+</script></body></html>
