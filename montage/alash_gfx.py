@@ -542,27 +542,31 @@ class MapCard:
 # ------------------------------------------------------------------ рендер
 _BOT = None
 _VIG = None
-SEPIA = np.array([1.10, 0.96, 0.78], np.float32)     # жылы кино-сепия тоны
+MODERN_FROM = 144.62    # осы уақыттан бастап — бүгінгі заман: түсті күйінде қалады
+# жылы амбер «шам жарығы» градиент-картасы (lum → түс): қоңыр көлеңке → амбер → кремді жарық
+GMAP_X = np.array([0.0, 0.18, 0.45, 0.75, 1.0], np.float32)
+GMAP_C = np.array([[16, 8, 4], [70, 36, 16], [186, 112, 52], [244, 182, 112], [255, 232, 196]], np.float32) / 255
+LUT = np.stack([np.interp(np.linspace(0, 1, 256), GMAP_X, GMAP_C[:, c]) for c in range(3)], 1).astype(np.float32)
 
 
 def grade(fr):
-    """Барлық кадр бір стильде: жартылай сепия, жылы реңк, бірдей жарықтық, сәл қараңғы, виньетка."""
+    """Тарихи кадрлар бір стильде: жылы амбер, шам жарығы, бай қоңыр реңк (референс сияқты), қараңғыламай."""
     global _VIG
     if _VIG is None:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        v = 1 - 0.32 * np.clip(((xx - W / 2) / (W * 0.66)) ** 2 + ((yy - H / 2) / (H * 0.66)) ** 2, 0, 1)
+        v = 1 - 0.22 * np.clip(((xx - W / 2) / (W * 0.68)) ** 2 + ((yy - H / 2) / (H * 0.68)) ** 2, 0, 1)
         _VIG = v[..., None]
     a = fr.astype(np.float32) / 255
-    lum = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
     m = float(lum[::8, ::8].mean())
-    gain = np.clip((0.34 / max(m, 0.05)) ** 0.6, 0.62, 1.12)   # ашық кадр — күңгірттеледі, қараңғысы сәл ашылады
-    a, lum = a * gain, lum * gain
-    a = lum + (a - lum) * 0.42                                # түсті азайту
-    a = a * 0.45 + np.clip(lum * SEPIA, 0, 1.2) * 0.55        # сепияға тартып тонировка
-    a = np.where(a > 0.78, 0.78 + (a - 0.78) * 0.45, a)       # жарықты жұмсарту
-    a = 0.5 + (a - 0.5) * 1.08                                # контраст
-    a = a * 0.93 + 0.012                                      # жалпы сәл қараңғы, қара сәл «пленкалы»
-    return a * _VIG
+    gain = float(np.clip((0.40 / max(m, 0.05)) ** 0.4, 0.82, 1.12))   # жарықтықты теңестіру (жеңіл)
+    a, lum = a * gain, np.clip(lum * gain, 0, 1)
+    toned = LUT[(lum * 255).astype(np.uint8)]
+    sat = lum[..., None] + (a - lum[..., None]) * 0.9
+    out = sat * 0.40 + toned * 0.60
+    out = 0.5 + (out - 0.5) * 1.06                                   # сәл контраст                                  # амбер тонировка, түстің біразы сақталады
+    out = np.where(out > 0.85, 0.85 + (out - 0.85) * 0.55, out)
+    return out * _VIG
 
 
 def compose(fr, t, gfx):
@@ -570,7 +574,8 @@ def compose(fr, t, gfx):
     if _BOT is None:   # субтитр үшін жұмсақ төменгі градиент
         yy = np.linspace(0, 1, H)[:, None, None]
         _BOT = (1 - 0.38 * np.clip((yy - 0.72) / 0.28, 0, 1) ** 1.5).astype(np.float32)
-    a = (np.clip(grade(fr) * _BOT, 0, 1) * 255).astype(np.uint8)
+    g = grade(fr) if t < MODERN_FROM else fr.astype(np.float32) / 255
+    a = (np.clip(g * _BOT, 0, 1) * 255).astype(np.uint8)
     cv = Image.fromarray(a).convert("RGBA")
     for g in gfx:
         g.draw(cv, t)
