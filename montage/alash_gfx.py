@@ -549,24 +549,34 @@ GMAP_C = np.array([[16, 8, 4], [70, 36, 16], [186, 112, 52], [244, 182, 112], [2
 LUT = np.stack([np.interp(np.linspace(0, 1, 256), GMAP_X, GMAP_C[:, c]) for c in range(3)], 1).astype(np.float32)
 
 
+# референс — дала видеосы (бәсең жылы қоңыр-зәйтүн, сұрғылт аспан): YCbCr орта мәні мен ауытқуы
+REF_MEAN = np.array([0.364, -0.059, 0.0485], np.float32)
+REF_STD = np.array([0.169, 0.016, 0.0128], np.float32)
+_M = np.array([[0.299, 0.587, 0.114], [-0.168736, -0.331264, 0.5], [0.5, -0.418688, -0.081312]], np.float32)
+_MI = np.linalg.inv(_M).astype(np.float32)
+
+
 def grade(fr):
-    """Тарихи кадрлар бір стильде: жылы амбер, шам жарығы, бай қоңыр реңк (референс сияқты), қараңғыламай."""
+    """Тарихи кадрлар референс-видеоның түсіне келтіріледі (Reinhard түс тасымалдауы, YCbCr)."""
     global _VIG
     if _VIG is None:
         yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
-        v = 1 - 0.22 * np.clip(((xx - W / 2) / (W * 0.68)) ** 2 + ((yy - H / 2) / (H * 0.68)) ** 2, 0, 1)
+        v = 1 - 0.20 * np.clip(((xx - W / 2) / (W * 0.68)) ** 2 + ((yy - H / 2) / (H * 0.68)) ** 2, 0, 1)
         _VIG = v[..., None]
     a = fr.astype(np.float32) / 255
-    lum = a @ np.array([0.299, 0.587, 0.114], np.float32)
-    m = float(lum[::8, ::8].mean())
-    gain = float(np.clip((0.40 / max(m, 0.05)) ** 0.4, 0.82, 1.12))   # жарықтықты теңестіру (жеңіл)
-    a, lum = a * gain, np.clip(lum * gain, 0, 1)
-    toned = LUT[(lum * 255).astype(np.uint8)]
-    sat = lum[..., None] + (a - lum[..., None]) * 0.9
-    out = sat * 0.40 + toned * 0.60
-    out = 0.5 + (out - 0.5) * 1.06                                   # сәл контраст                                  # амбер тонировка, түстің біразы сақталады
-    out = np.where(out > 0.85, 0.85 + (out - 0.85) * 0.55, out)
-    return out * _VIG
+    y = a @ _M.T
+    sm = y[::6, ::6].reshape(-1, 3)
+    mu, sd = sm.mean(0), sm.std(0) + 1e-4
+    # жарықтық: орта мән мен контрастты жартылай референске тарту
+    ty_m = mu[0] + (REF_MEAN[0] - mu[0]) * 0.6
+    ty_s = sd[0] + (REF_STD[0] - sd[0]) * 0.5
+    y0 = (y[..., 0] - mu[0]) * (ty_s / sd[0]) + ty_m
+    # түс (Cb, Cr): толық референске — бәсең, жылы
+    r = np.clip(REF_STD[1:] / sd[1:], 0.15, 1.2)
+    c = (y[..., 1:] - mu[1:]) * r + REF_MEAN[1:]
+    out = np.concatenate([y0[..., None], c], -1) @ _MI.T
+    out = np.where(out > 0.86, 0.86 + (out - 0.86) * 0.5, out)
+    return np.clip(out, 0, 1) * _VIG
 
 
 def compose(fr, t, gfx):
