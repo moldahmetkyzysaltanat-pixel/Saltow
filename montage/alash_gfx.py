@@ -541,6 +541,28 @@ class MapCard:
 
 # ------------------------------------------------------------------ рендер
 _BOT = None
+_VIG = None
+SEPIA = np.array([1.10, 0.96, 0.78], np.float32)     # жылы кино-сепия тоны
+
+
+def grade(fr):
+    """Барлық кадр бір стильде: жартылай сепия, жылы реңк, бірдей жарықтық, сәл қараңғы, виньетка."""
+    global _VIG
+    if _VIG is None:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        v = 1 - 0.32 * np.clip(((xx - W / 2) / (W * 0.66)) ** 2 + ((yy - H / 2) / (H * 0.66)) ** 2, 0, 1)
+        _VIG = v[..., None]
+    a = fr.astype(np.float32) / 255
+    lum = (a @ np.array([0.299, 0.587, 0.114], np.float32))[..., None]
+    m = float(lum[::8, ::8].mean())
+    gain = np.clip((0.34 / max(m, 0.05)) ** 0.6, 0.62, 1.12)   # ашық кадр — күңгірттеледі, қараңғысы сәл ашылады
+    a, lum = a * gain, lum * gain
+    a = lum + (a - lum) * 0.42                                # түсті азайту
+    a = a * 0.45 + np.clip(lum * SEPIA, 0, 1.2) * 0.55        # сепияға тартып тонировка
+    a = np.where(a > 0.78, 0.78 + (a - 0.78) * 0.45, a)       # жарықты жұмсарту
+    a = 0.5 + (a - 0.5) * 1.08                                # контраст
+    a = a * 0.93 + 0.012                                      # жалпы сәл қараңғы, қара сәл «пленкалы»
+    return a * _VIG
 
 
 def compose(fr, t, gfx):
@@ -548,7 +570,7 @@ def compose(fr, t, gfx):
     if _BOT is None:   # субтитр үшін жұмсақ төменгі градиент
         yy = np.linspace(0, 1, H)[:, None, None]
         _BOT = (1 - 0.38 * np.clip((yy - 0.72) / 0.28, 0, 1) ** 1.5).astype(np.float32)
-    a = (fr.astype(np.float32) * _BOT).astype(np.uint8)
+    a = (np.clip(grade(fr) * _BOT, 0, 1) * 255).astype(np.uint8)
     cv = Image.fromarray(a).convert("RGBA")
     for g in gfx:
         g.draw(cv, t)
