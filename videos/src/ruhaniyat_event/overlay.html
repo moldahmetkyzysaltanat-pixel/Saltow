@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:420px;background:linear-gradient(to bottom,rgba(22,23,70,.82) 0,rgba(22,23,70,.45) 45%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1180px;width:1080px;height:740px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(22,23,70,.55) 40%,rgba(10,11,38,.9) 100%)}
+#logo{left:50%;top:54px;height:150px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:1470px;text-align:center}
+.l1{font-weight:800;font-size:56px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:52px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#161746;border:2px solid rgba(168,171,240,.45);box-shadow:0 10px 40px rgba(22,23,70,.6)}
+.card{left:200px;width:680px;height:124px;border-radius:30px;background:rgba(22,23,70,.78);border:2px solid rgba(255,255,255,.16);box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;align-items:center;padding:0 26px;gap:24px}
+.ico{width:76px;height:76px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:42px;height:42px;stroke:#161746;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.eb{font-size:21px;font-weight:700;letter-spacing:.28em;color:#A8ABF0}
+.tt{font-size:40px;font-weight:800;margin-top:4px}
+#cta{white-space:nowrap;left:50%;top:600px;height:104px;border-radius:52px;background:#fff;color:#161746;display:flex;align-items:center;gap:18px;padding:0 44px 0 34px;font-weight:800;font-size:42px;box-shadow:0 16px 50px rgba(0,0,0,.35)}
+#cta svg{width:46px;height:46px;stroke:#161746;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#tapdot{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 0 0 4px rgba(22,23,70,.5)}
+#ripple{width:60px;height:60px;border-radius:50%;border:4px solid #fff}
+.corner{width:110px;height:110px;border-color:#fff;border-style:solid;border-width:0}
+#vf{left:120px;top:400px;width:840px;height:960px}
+#c1{left:0;top:0;border-top-width:8px;border-left-width:8px;border-top-left-radius:28px}
+#c2{right:0;top:0;border-top-width:8px;border-right-width:8px;border-top-right-radius:28px}
+#c3{left:0;bottom:0;border-bottom-width:8px;border-left-width:8px;border-bottom-left-radius:28px}
+#c4{right:0;bottom:0;border-bottom-width:8px;border-right-width:8px;border-bottom-right-radius:28px}
+#rec{left:50%;top:300px;height:70px;border-radius:35px;background:rgba(22,23,70,.82);border:2px solid rgba(255,255,255,.18);display:flex;align-items:center;gap:14px;padding:0 30px 0 22px;font-weight:700;font-size:26px;letter-spacing:.22em}
+#rec svg{width:36px;height:36px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+.badge{left:50%;top:330px;width:170px;height:170px;margin-left:-85px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px rgba(22,23,70,.55),0 20px 60px rgba(0,0,0,.35)}
+.badge svg{width:96px;height:96px;stroke:#161746;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:640px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1420px;text-align:center;font-size:24px;font-weight:700;letter-spacing:.4em;color:#A8ABF0}
+
+.tile{width:180px;height:150px;border-radius:26px;background:rgba(22,23,70,.8);border:2px solid rgba(255,255,255,.16);box-shadow:0 14px 40px rgba(0,0,0,.35);padding:18px 20px}
+.tile .n{font-size:18px;font-weight:700;letter-spacing:.25em;color:#A8ABF0}
+.tile svg{width:54px;height:54px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-top:8px}
+.tile .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden}
+.tile .bar i{display:block;height:100%;background:#fff;border-radius:4px}
+#waves{left:240px;top:250px;width:600px;height:340px}
+#waves path{stroke:#fff;fill:none;stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 10px rgba(168,171,240,.9))}
+.spark{width:60px;height:60px}
+.spark svg{width:100%;height:100%;fill:#fff}
+
+#title{left:0;width:1080px;top:520px;text-align:center}
+#title .eb2{font-size:26px;font-weight:700;letter-spacing:.32em;color:#C9CBFF}
+#title .t1{font-size:68px;font-weight:800;line-height:1.05;margin-top:22px;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+#title .t2{display:inline-block;margin-top:18px;font-size:64px;font-weight:800;padding:10px 38px 16px;border-radius:30px;background:#161746;border:2px solid rgba(168,171,240,.45)}
+#title .tag{margin-top:26px;font-size:28px;font-weight:700;letter-spacing:.3em;color:#fff;opacity:.85}
+#titleVeil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 42%,rgba(22,23,70,.72) 0,rgba(22,23,70,.35) 55%,rgba(22,23,70,0) 80%)}
+#halal{left:780px;top:250px;width:240px;height:240px;margin-left:0;border-radius:50%;background:#fff;color:#161746;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 16px rgba(22,23,70,.55),0 24px 60px rgba(0,0,0,.4)}
+#halal .p{font-size:72px;font-weight:800;line-height:1}
+#halal .h{font-size:28px;font-weight:800;letter-spacing:.2em;margin-top:6px}
+</style></head><body>
+<div id="topband" class="abs"></div><div id="botband" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<div id="titleVeil" class="abs"></div>
+<div id="title" class="abs"><div class="eb2">ҚМДБ · ӘЙЕЛ-ҚЫЗДАР СЕКТОРЫ</div><div class="t1">Руханият жолындағы</div><div class="t2">ізгі қыздар</div><div class="tag">АЛМАТЫ · 2026</div></div>
+<div id="k0" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="10" r="2.2"/><path d="M12 7.8c0-3 2.5-3 2.5-1s-1 2.5-2.5 1.9M14.2 10c3 0 3 2.5 1 2.5s-2.5-1-1.9-2.5M12 12.2c0 3-2.5 3-2.5 1s1-2.5 2.5-1.9M9.8 10c-3 0-3-2.5-1-2.5s2.5 1 1.9 2.5"/><path d="M12 12.5V21"/></svg></div><div><div class="eb">ҚҰРМЕТ</div><div class="tt">Гүл мен алғыс</div></div></div><div id="k1" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21c-5-2-8-6-8-11M12 21c5-2 8-6 8-11"/><path d="M5 9c-1-2 0-4 0-4 2 1 2 3 1 5M5.5 13c-2-1-2.5-3-2.5-3 2 0 3 1 3.5 3M8 16.5c-2 0-3-2-3-2 2-.5 3 .5 3.5 1.8M19 9c1-2 0-4 0-4-2 1-2 3-1 5M18.5 13c2-1 2.5-3 2.5-3-2 0-3 1-3.5 3M16 16.5c2 0 3-2 3-2-2-.5-3 .5-3.5 1.8"/></svg></div><div><div class="eb">МАРАПАТ</div><div class="tt">Үздіктер</div></div></div><div id="k2" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v4M8 21h8M9.5 17h5v4h-5z"/></svg></div><div><div class="eb">НОМИНАЦИЯ</div><div class="tt">Үздік ұстаз</div></div></div><div id="k3" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21c-5-2-8-6-8-11M12 21c5-2 8-6 8-11"/><path d="M5 9c-1-2 0-4 0-4 2 1 2 3 1 5M5.5 13c-2-1-2.5-3-2.5-3 2 0 3 1 3.5 3M8 16.5c-2 0-3-2-3-2 2-.5 3 .5 3.5 1.8M19 9c1-2 0-4 0-4-2 1-2 3-1 5M18.5 13c2-1 2.5-3 2.5-3-2 0-3 1-3.5 3M16 16.5c2 0 3-2 3-2-2-.5-3 .5-3.5 1.8"/></svg></div><div><div class="eb">АТАҚТАР</div><div class="tt">Әр ұстазға — өз атағы</div></div></div><div id="k4" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/></svg></div><div><div class="eb">ЖЫЛЫ СӘТ</div><div class="tt">Алғыс пен құрмет</div></div></div><div id="k5" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3 9h18v3.5H3zM12 9v11.5M12 9C10 5 6.5 5.5 7.5 7.5 8.3 9 12 9 12 9zm0 0c2-4 5.5-3.5 4.5-1.5C15.7 9 12 9 12 9z"/></svg></div><div><div class="eb">ZAMZAM GROUP</div><div class="tt">Сыйлық</div></div></div><div id="k6" class="abs card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></div><div><div class="eb">SAFI</div><div class="tt">Малайзиядан</div></div></div>
+<div id="sp0" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp1" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp2" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div><div id="sp3" class="abs spark"><svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg></div>
+<div id="halal" class="abs"><div class="p">100%</div><div class="h">ХАЛАЛ</div></div>
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<script>
+const CAPS=[
+ [18.75,22.55,'ZamZam Group','компаниясынан'],
+ [22.65,25.45,'Сізге шағын','сыйлығымыз бар'],
+ [25.60,27.90,'Үлкен насихат жасап,','жетістікке жеттіңіздер'],
+ [28.00,31.45,'Ұстаздарымызға','Алла разы болсын'],
+ [31.85,35.40,'Халал өнімді қазақ','қыздары да қолдансын'],
+ [39.15,42.10,'Осы керемет','Safi өнімін әкелдік'],
+ [42.70,44.35,'Сонау','Малайзия төрінен'],
+ [44.75,46.75,'Жүз пайыз','халал өнім!'],
+ [47.00,50.40,'Барлық ұстаздарға','Алла разы болсын!'],
+];
+const CARDS=[["k0", 3.1, 5.55], ["k1", 5.8, 8.25], ["k2", 8.5, 11.95], ["k3", 12.2, 15.65], ["k4", 15.9, 18.35], ["k5", 18.7, 25.5], ["k6", 39.2, 44.35]];
+const OUT=50.8;
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;
+ d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;document.getElementById('caps').appendChild(d)});
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=26,blur=14,scale0=1,inD=.4,outD=.28,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translateY(${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.display=op<=0.001?'none':'';return op;
+}
+const SP=[[150,330,8.8],[880,420,9.1],[200,620,9.5],[840,250,9.9]];
+window.render=function(t){
+ const outro=pr(t,OUT,.45);
+ $('topband').style.opacity=1-outro;$('botband').style.opacity=1-outro;
+ vis($('logo'),t,0,99,{dy:-10,blur:16,scale0:.92,inD:.6,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ // title
+ vis($('titleVeil'),t,0,3.0,{dy:0,blur:0,inD:.4,outD:.5});
+ const T=$('title');vis(T,t,0.15,3.0,{dy:30,inD:.6,outD:.4});
+ [...T.children].forEach((c,i)=>{const p=pr(t,0.15+i*.22,.5);c.style.opacity=eo(p);c.style.filter=`blur(${12*(1-eo(p))}px)`;c.style.transform=`translateY(${20*(1-eo(p))}px) scale(${0.9+0.1*back(p)})`});
+ CARDS.forEach(([id,a,b])=>{vis($(id),t,a,b,{dy:-40,inD:.45,outD:.3});$(id).style.top='250px'});
+ SP.forEach(([x,y,a],i)=>{const el=$('sp'+i);el.style.left=x+'px';el.style.top=y+'px';
+   const on=pr(t,a,.35)*(1-pr(t,11.6,.3));const tw=0.55+0.45*Math.sin((t-a)*5+i);
+   el.style.opacity=(on*tw).toFixed(3);el.style.transform=`scale(${(0.3+0.7*back(pr(t,a,.4)))*(0.8+0.25*tw)}) rotate(${(t-a)*40}deg)`;el.style.display=on>0?'':'none'});
+ vis($('halal'),t,44.6,46.85,{dy:0,scale0:.4,inD:.45,outD:.3});
+ if(t>45.1&&t<46.6){$('halal').style.transform+=` rotate(${Math.sin((t-45.1)*4)*4}deg)`}
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);vis(el,t,c[0],c[1],{dy:22,inD:.32,outD:.2});
+   const l2=el.querySelector('.l2wrap');const p=pr(t,c[0]+.18,.32);l2.style.opacity=p;l2.style.filter=`blur(${12*(1-eo(p))}px)`;l2.style.transform=`translateY(${18*(1-eo(p))}px)`});
+ $('veil').style.opacity=outro.toFixed(3);$('veil').style.display=outro>0?'':'none';
+ vis($('biglogo'),t,OUT+.35,99,{dy:20,blur:18,scale0:.9,inD:.6});
+};
+render(0);
+</script></body></html>
