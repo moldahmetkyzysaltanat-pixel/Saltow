@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:380px;background:linear-gradient(to bottom,rgba(22,23,70,.75) 0,rgba(22,23,70,.35) 50%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1200px;width:1080px;height:720px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(22,23,70,.5) 40%,rgba(10,11,38,.88) 100%)}
+#logo{left:50%;top:54px;height:140px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:1440px;text-align:center}
+.l1{font-weight:800;font-size:56px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:52px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#161746;border:2px solid rgba(168,171,240,.45);box-shadow:0 10px 40px rgba(22,23,70,.6)}
+#prod{left:-30px;top:862px;width:440px;height:224px;border-radius:0 40px 40px 0;background:#161746;border:2px solid rgba(168,171,240,.35);box-shadow:0 18px 50px rgba(0,0,0,.4);padding:30px 30px 0 66px}
+#prod .eb{font-size:21px;font-weight:700;letter-spacing:.28em;color:#A8ABF0}
+#prod .tt{font-size:46px;font-weight:800;margin-top:8px;line-height:1.05}
+#prod .sub{display:inline-block;margin-top:14px;font-size:22px;font-weight:700;letter-spacing:.12em;color:#161746;background:#fff;border-radius:16px;padding:6px 14px}
+#stars{left:0;width:1080px;top:300px;text-align:center}
+.st{display:inline-block;width:92px;height:92px;margin:0 6px}
+.st svg{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 6px 16px rgba(22,23,70,.6))}
+#super{left:600px;top:430px;padding:16px 34px;border-radius:30px;background:#fff;color:#161746;font-weight:900;font-size:58px;letter-spacing:.04em;box-shadow:0 0 0 10px rgba(22,23,70,.5),0 20px 50px rgba(0,0,0,.35)}
+#rev{left:60px;top:250px;width:960px;border-radius:44px;background:rgba(255,255,255,.96);color:#161746;padding:34px 44px 30px;box-shadow:0 30px 80px rgba(10,11,38,.45)}
+#rev .hd{display:flex;align-items:center;gap:20px;margin-bottom:20px}
+#rev .av{width:70px;height:70px;border-radius:50%;background:#161746;display:flex;align-items:center;justify-content:center;flex:none}
+#rev .av svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:2.2;stroke-linecap:round}
+#rev .who{font-size:22px;font-weight:700;letter-spacing:.24em;color:#6b6ea8}
+#rev .rs{font-size:30px;letter-spacing:4px;color:#161746;margin-top:2px}
+#rev .tx{font-size:35px;font-weight:600;line-height:1.38}
+#rev .w{display:inline-block;margin-right:.26em}
+#rev .hl{background:#161746;color:#fff;border-radius:12px;padding:0 10px}
+#rev .tm{position:absolute;right:40px;bottom:22px;font-size:22px;color:#9a9cc4;font-weight:600}
+#heart{left:870px;top:760px;width:110px;height:110px}
+#heart svg{width:100%;height:100%;fill:#e0245e;filter:drop-shadow(0 8px 20px rgba(0,0,0,.3))}
+.spark{width:70px;height:70px}
+.spark svg{width:100%;height:100%;fill:#fff;filter:drop-shadow(0 0 12px rgba(255,255,255,.8))}
+#shine{left:0;top:860px;width:1080px;height:520px;overflow:hidden}
+#shine div{position:absolute;top:-200px;width:160px;height:900px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0));transform:rotate(18deg)}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:600px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1440px;text-align:center}
+#outtag span{display:inline-block;font-size:40px;font-weight:800;padding:16px 36px;border-radius:30px;background:#fff;color:#161746}
+</style></head><body>
+<div id="topband" class="abs"></div><div id="botband" class="abs"></div>
+<div id="shine" class="abs"><div></div></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<div id="prod" class="abs"><div class="eb">SAFI SHAYLA</div><div class="tt">Шашқа<br>күтім</div><div class="sub">МАЛАЙЗИЯ · ХАЛАЛ</div></div>
+<div id="stars" class="abs"></div>
+<div id="super" class="abs">СУПЕР!</div>
+<div id="rev" class="abs"><div class="hd"><div class="av"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-4 4.2-6 7.5-6s6.3 2 7.5 6"/></svg></div><div><div class="who">ТҰТЫНУШЫ ПІКІРІ</div><div class="rs">★★★★★</div></div></div><div class="tx" id="tx"></div><div class="tm">22:07</div></div>
+<div id="heart" class="abs"><svg viewBox="0 0 24 24"><path d="M12 21s-8-4.9-8-11a4.6 4.6 0 0 1 8-3 4.6 4.6 0 0 1 8 3c0 6.1-8 11-8 11z"/></svg></div>
+<div id="sparks"></div>
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<div id="outtag" class="abs"><span>Safi өнімдері — ZamZam-да</span></div>
+<script>
+const CAPS=[[0.1,3.8,'Біріншісін бұрын алғанбыз,','мынаны кеше алып келдік'],[3.93,7.1,'Шампундары өте күшті,','нағыз супер!'],[7.17,9.97,'Қызымның шашы','Safi шампунінен кейін'],[10.62,11.85,'Нағыз','жібектей!'],[12.15,14.6,'Әне, көрдіңіз бе —','қызымның шашы']];
+const OUT=15.66;
+const TXT='Өте керемет сусабын! 😍 Шашымды жақсы тазартып, жұмсартып, *жібектей* етеді. Жағымды иісі бар, шашым ұзақ уақыт бойы таза әрі балғын болып жүреді. Қолданғаныма өте ризамын. Сапасы да көңілімнен шықты. Міндетті түрде тағы аламын! 🌸 Ұсынамын!';
+const $=id=>document.getElementById(id);
+const words=TXT.split(' ');$('tx').innerHTML=words.map((w,i)=>w.startsWith('*')?`<span class="w" id="w${i}"><span class="hl" id="hlw">${w.replace(/\*/g,'')}</span></span>`:`<span class="w" id="w${i}">${w}</span>`).join('');
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;$('caps').appendChild(d)});
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.2 1.3-6.6L2.5 9.3l6.6-.8z"/></svg>';
+for(let i=0;i<5;i++){const s=document.createElement('div');s.className='st';s.id='st'+i;s.innerHTML=STAR;$('stars').appendChild(s)}
+const SP=[[140,980,10.62],[820,1040,10.8],[330,1220,10.95],[700,1260,11.1],[520,940,11.25]];
+const SPSVG='<svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>';
+SP.forEach((p,i)=>{const d=document.createElement('div');d.className='abs spark';d.id='sp'+i;d.innerHTML=SPSVG;$('sparks').appendChild(d)});
+const cl=x=>Math.max(0,Math.min(1,x));const eo=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=26,blur=14,scale0=1,inD=.4,outD=.28,extra='',dx=0}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.visibility=op<=0.001?'hidden':'visible';return op;}
+window.render=function(t){
+ const outro=pr(t,OUT,.45);
+ $('topband').style.opacity=1-outro;$('botband').style.opacity=1-outro;
+ vis($('logo'),t,0,999,{dy:-10,blur:16,scale0:.92,inD:.6,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ // product pill covers left watermark (base also delogo'd)
+ vis($('prod'),t,0,7.42,{dy:0,dx:-120,blur:10,inD:.45,outD:.3});
+ $('prod').style.opacity=Math.max(+$('prod').style.opacity, t<7.3?0.0:0).toFixed(3);
+ // stars & super on "күшті / супер"
+ for(let i=0;i<5;i++){const el=$('st'+i);const a=4.0+i*.14;const p=pr(t,a,.4),po=pr(t,7.0,.25);el.style.opacity=(p*(1-po)).toFixed(3);el.style.transform=`scale(${(0.2+0.8*back(p)).toFixed(3)}) rotate(${(1-eo(p))*-60}deg)`;el.style.filter=`blur(${10*po}px)`}
+ vis($('super'),t,5.85,7.1,{dy:0,scale0:.3,inD:.45,outD:.25,extra:'rotate(-8deg)'});
+ if(t>6.3&&t<6.9)$('super').style.transform+=` scale(${1+0.05*Math.sin((t-6.3)*14)})`;
+ // review card
+ vis($('rev'),t,7.35,OUT+.1,{dy:60,blur:16,scale0:.94,inD:.55,outD:.3});
+ words.forEach((w,i)=>{const el=$('w'+i);const a=7.6+i*0.055;const p=pr(t,a,.3);el.style.opacity=(0.1+0.9*eo(p)).toFixed(3);el.style.filter=`blur(${(6*(1-eo(p))).toFixed(2)}px)`;el.style.transform=`translateY(${(10*(1-eo(p))).toFixed(1)}px)`});
+ const hp=pr(t,10.62,.35);const hl=$('hlw');hl.style.background=`rgba(22,23,70,${(0.12+0.88*eo(hp)).toFixed(3)})`;hl.style.color=hp>.5?'#fff':'#161746';
+ hl.style.display='inline-block';hl.style.transform=`scale(${(1+0.12*Math.sin(Math.PI*cl((t-10.62)/.6))).toFixed(3)})`;
+ // heart on "әне, қызымның шашы"
+ vis($('heart'),t,12.2,OUT+.1,{dy:0,scale0:.2,inD:.5,outD:.3,extra:'rotate(12deg)'});
+ if(t>12.7)$('heart').style.transform+=` scale(${1+0.07*Math.max(0,Math.sin((t-12.7)*7))})`;
+ // silk shine + sparkles on "жібектей"
+ const sh=$('shine').firstChild.nextSibling||$('shine').querySelector('div');const sp=pr(t,10.55,1.1);sh.style.left=(-300+1500*eo(sp))+'px';$('shine').style.opacity=(sp>0&&sp<1)?1:0;
+ SP.forEach(([x,y,a],i)=>{const el=$('sp'+i);el.style.left=x+'px';el.style.top=y+'px';const on=pr(t,a,.3)*(1-pr(t,12.0,.35));const tw=.55+.45*Math.sin((t-a)*6+i);el.style.opacity=(on*tw).toFixed(3);el.style.transform=`scale(${((0.3+0.7*back(pr(t,a,.4)))*(0.8+0.25*tw)).toFixed(3)}) rotate(${(t-a)*50}deg)`});
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);vis(el,t,c[0],c[1],{dy:22,inD:.32,outD:.2});const l2=el.querySelector('.l2wrap');const p=pr(t,c[0]+.18,.32);l2.style.opacity=p;l2.style.filter=`blur(${12*(1-eo(p))}px)`;l2.style.transform=`translateY(${18*(1-eo(p))}px)`});
+ $('veil').style.opacity=outro.toFixed(3);$('veil').style.visibility=outro>0?'visible':'hidden';
+ vis($('biglogo'),t,OUT+.35,999,{dy:20,blur:18,scale0:.9,inD:.6});
+ vis($('outtag'),t,OUT+.65,999,{dy:24,blur:12,inD:.5});
+};
+render(0);
+</script></body></html>
