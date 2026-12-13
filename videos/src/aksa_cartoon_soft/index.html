@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#161746;background:#F4F3FE}
+.abs{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#FBFAFF 0%,#EFEEFD 50%,#E1E2F8 100%)}
+.blob{border-radius:50%;background:radial-gradient(circle,rgba(120,124,230,.16) 0,rgba(120,124,230,0) 70%)}
+.dot{width:12px;height:12px;border-radius:50%;background:rgba(59,63,184,.18)}
+#logo{left:50%;top:60px;height:130px;margin-left:-60px}
+.pb{position:absolute}
+.pb img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 26px rgba(22,23,70,.18))}
+.chip{height:76px;border-radius:38px;padding:0 34px;background:#fff;color:#161746;font-weight:800;font-size:32px;letter-spacing:.14em;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(22,23,70,.12);white-space:nowrap}
+.chip.navy{background:#161746;color:#fff}
+.cc{background:#fff;color:#161746;border-radius:34px;box-shadow:0 18px 44px rgba(22,23,70,.13)}
+.row{display:flex;align-items:center}
+.lbl{font-weight:800;color:#161746;text-align:center}
+.cap{left:0;width:1080px;top:1520px;text-align:center}
+.l1{font-weight:800;font-size:58px;line-height:1.14;color:#161746}
+.l2wrap{margin-top:16px}
+.l2{display:inline-block;font-weight:800;font-size:54px;line-height:1.1;padding:14px 36px 18px;border-radius:30px;background:#161746;color:#fff;box-shadow:0 14px 34px rgba(22,23,70,.22)}
+svg.ico{stroke:#161746;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#161746" flood-opacity=".12"/></filter></defs></svg>
+<div id="bg" class="abs"></div>
+<div id="blobs"></div>
+<img id="logo" class="abs" src="zamzam-logo-navy.png">
+
+<!-- S1 hook -->
+<div id="hookMisk" class="pb" style="left:400px;top:330px;width:280px;height:820px"><img src="misk.png"></div>
+<div id="chipH" class="abs chip navy">✓ ХАЛАЛ</div>
+<div id="chipT" class="abs chip">ТҮРКИЯ</div>
+<div id="chipA" class="abs chip">AKSA</div>
+
+<!-- S2 map -->
+<div id="map" class="abs" style="left:0;top:250px;width:1080px;height:1150px">
+ <svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1150" viewBox="0 0 1080 1150">
+  <path d="M90 760 C120 690 260 670 330 700 C400 720 430 690 470 720 C500 760 420 820 330 830 C230 840 120 840 90 760Z" fill="#fff" filter="url(#sh)"/>
+  <path d="M560 330 C640 250 840 240 960 300 C1030 340 1020 450 960 500 C900 560 780 560 700 520 C620 490 540 420 560 330Z" fill="#fff" filter="url(#sh)"/>
+  <path id="route" d="M280 745 C360 520 560 420 880 470" fill="none" stroke="#3B3FB8" stroke-width="8" stroke-linecap="round" stroke-dasharray="2 22"/>
+ </svg>
+ <div id="pinT" class="abs" style="left:235px;top:650px"><svg width="90" height="110" viewBox="0 0 24 28"><path d="M12 27s-9-9-9-15a9 9 0 0 1 18 0c0 6-9 15-9 15z" fill="#F07178"/><circle cx="12" cy="12" r="3.6" fill="#fff"/></svg></div>
+ <div id="pinA" class="abs" style="left:835px;top:375px"><svg width="90" height="110" viewBox="0 0 24 28"><path d="M12 27s-9-9-9-15a9 9 0 0 1 18 0c0 6-9 15-9 15z" fill="#5BB8E8"/><circle cx="12" cy="12" r="3.6" fill="#fff"/></svg></div>
+ <div id="lblT" class="abs chip" style="left:120px;top:860px">Түркия</div>
+ <div id="lblA" class="abs chip" style="left:700px;top:580px">Алматы</div>
+ <div id="plane" class="abs" style="left:0;top:0;width:140px;height:140px"><svg width="140" height="140" viewBox="0 0 64 64"><path d="M6 34 L58 22 Q63 21 61 26 L52 34 L20 44 Z" fill="#fff" stroke="#161746" stroke-width="2" stroke-linejoin="round"/><path d="M28 33 L18 18 L25 17 L40 30Z M22 40 L18 52 L24 51 L32 39Z" fill="#C9CBF5" stroke="#161746" stroke-width="2" stroke-linejoin="round"/></svg></div>
+</div>
+<!-- box -->
+<div id="boxWrap" class="abs" style="left:270px;top:500px;width:540px;height:600px">
+ <div id="flapL" class="abs" style="left:34px;top:180px;width:236px;height:110px;background:#EBC596;border-radius:12px;transform-origin:100% 100%"></div>
+ <div id="flapR" class="abs" style="left:270px;top:180px;width:236px;height:110px;background:#EBC596;border-radius:12px;transform-origin:0 100%"></div>
+ <div id="bxA" class="pb" style="left:20px;top:20px;width:220px;height:340px"><img src="chery.png"></div>
+ <div id="bxB" class="pb" style="left:300px;top:20px;width:220px;height:330px"><img src="andalusia.png"></div>
+ <div id="bxC" class="pb" style="left:215px;top:0;width:110px;height:360px"><img src="misk.png"></div>
+ <svg class="abs" style="left:0;top:270px;overflow:visible" width="540" height="320" viewBox="0 0 540 320">
+  <rect x="30" y="20" width="480" height="290" rx="22" fill="#E2AF78" filter="url(#sh)"/>
+  <rect x="230" y="20" width="80" height="290" fill="#D49A5E" opacity=".7"/>
+  <text x="270" y="190" text-anchor="middle" font-family="M" font-weight="800" font-size="44" fill="#fff" opacity=".9">AKSA</text>
+ </svg>
+</div>
+
+<!-- S3 hits -->
+<div id="hitY" class="pb" style="left:40px;top:290px;width:480px;height:440px"><img src="yara.png"></div>
+<div id="hitN" class="pb" style="left:560px;top:470px;width:480px;height:440px"><img src="narkotiq.png"></div>
+<div id="hitM" class="pb" style="left:270px;top:940px;width:540px;height:430px"><img src="mway.png"></div>
+<div id="hitBadge" class="abs" style="left:760px;top:250px;width:190px;height:190px"><svg width="190" height="190" viewBox="0 0 100 100"><path d="M50 4 61 30 90 22 76 48 96 70 67 72 62 98 50 78 38 98 33 72 4 70 24 48 10 22 39 30Z" fill="#F5C451" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><text x="50" y="58" text-anchor="middle" font-family="M" font-weight="800" font-size="22" fill="#161746">ХИТ</text></svg></div>
+
+<!-- S4 20 years -->
+<div id="yrs" class="abs" style="left:240px;top:400px;width:600px;height:600px">
+ <svg class="abs" style="overflow:visible" width="600" height="600" viewBox="0 0 600 600"><circle cx="300" cy="300" r="250" fill="#fff" filter="url(#sh)"/><circle cx="300" cy="300" r="205" fill="none" stroke="#ECEBFC" stroke-width="28"/><circle id="yrRing" cx="300" cy="300" r="205" fill="none" stroke="#3B3FB8" stroke-width="28" stroke-linecap="round" transform="rotate(-90 300 300)" stroke-dasharray="1288" stroke-dashoffset="1288"/></svg>
+ <div id="yrNum" class="abs lbl" style="left:0;top:160px;width:600px;font-size:210px;line-height:1">0</div>
+ <div class="abs lbl" style="left:0;top:385px;width:600px;font-size:42px;letter-spacing:.3em;color:#7A7DC8">ЖЫЛ</div>
+</div>
+<div id="halalBadge" class="abs chip navy" style="font-size:40px;height:92px;border-radius:46px">✓ ТЕК ХАЛАЛ</div>
+
+<!-- S5 -->
+<div id="mega" class="abs" style="left:310px;top:440px;width:460px;height:460px">
+ <svg style="overflow:visible" width="460" height="460" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#fff" filter="url(#sh)"/><path d="M24 44 v12 h8 l22 12 V32 L32 44Z" fill="#F5C451" stroke="#161746" stroke-width="2" stroke-linejoin="round"/><path d="M62 40 q6 10 0 20 M68 34 q11 16 0 32" stroke="#161746" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+ <svg class="abs" style="left:0;top:0" width="460" height="460" viewBox="0 0 100 100"><path id="megaXp" d="M20 80 L80 20" stroke="#F07178" stroke-width="7" stroke-linecap="round" stroke-dasharray="85" stroke-dashoffset="85"/></svg>
+</div>
+<div id="shield" class="abs" style="left:310px;top:400px;width:460px;height:515px">
+ <svg style="overflow:visible" width="460" height="515" viewBox="0 0 100 112"><path d="M50 4 L90 18 V52 C90 80 70 98 50 108 C30 98 10 80 10 52 V18Z" fill="#fff" filter="url(#sh)"/><path d="M50 14 L80 25 V52 C80 73 66 87 50 96 C34 87 20 73 20 52 V25Z" fill="#3B3FB8"/><path id="shCk" d="M33 55 l11 11 23 -25" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="60" stroke-dashoffset="60"/></svg>
+</div>
+<div id="respChip" class="abs chip navy" style="font-size:38px;height:90px;border-radius:45px">ЖАУАПКЕРШІЛІК</div>
+
+<!-- S6 why AKSA -->
+<div id="shelfQ" class="abs" style="left:90px;top:520px;width:900px;height:620px">
+ <div id="gb" class="abs"></div>
+ <div class="abs" style="left:0;top:520px;width:900px;height:30px;background:#fff;border-radius:15px;box-shadow:0 14px 30px rgba(22,23,70,.12)"></div>
+ <div id="spot" class="abs" style="left:300px;top:-180px;width:300px;height:720px;background:linear-gradient(to bottom,rgba(245,196,81,0),rgba(245,196,81,.45));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%)"></div>
+ <div id="qMisk" class="pb" style="left:395px;top:130px;width:110px;height:390px"><img src="misk.png"></div>
+ <div id="qMark" class="abs lbl" style="left:650px;top:-30px;width:160px;height:160px;border-radius:50%;background:#F5C451;box-shadow:0 14px 30px rgba(22,23,70,.15);font-size:100px;line-height:160px">?</div>
+</div>
+
+<!-- S7 reasons -->
+<div id="rY" class="pb" style="left:290px;top:290px;width:500px;height:540px"><img src="yara.png"></div>
+<div id="r1" class="abs cc row" style="left:90px;top:890px;width:900px;height:116px;gap:30px;padding:0 40px"><svg class="ico" width="64" height="64" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="#DCDDF7"/><path d="M4 20 20 4" stroke="#F07178" stroke-width="2.4"/></svg><span style="font-weight:800;font-size:44px">Құрамы спиртсіз</span></div>
+<div id="r2" class="abs cc row" style="left:90px;top:1030px;width:900px;height:116px;gap:30px;padding:0 40px"><svg class="ico" width="64" height="64" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6" fill="#F8DA8E"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/><path d="m9.5 9 1.8 1.8L14.8 7"/></svg><span style="font-weight:800;font-size:44px">Сапасы өте жақсы</span></div>
+<div id="r3" class="abs cc row" style="left:90px;top:1170px;width:900px;height:116px;gap:30px;padding:0 40px"><svg class="ico" width="64" height="64" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#DCDDF7"/><path id="clk" d="M12 7v5l3.5 2" stroke-width="2.4"/></svg><span style="font-weight:800;font-size:44px">Иісі ұзақ сақталады</span></div>
+
+<!-- S8 categories -->
+<div id="cat0" class="abs" style="left:20px;top:400px;width:340px;height:1000px"><div class="cc lbl" style="position:absolute;left:30px;top:0;width:280px;height:96px;font-size:42px;line-height:96px">Миск</div>
+ <div class="pb" style="left:120px;top:140px;width:100px;height:400px"><img src="misk.png"></div><div class="pb" style="left:30px;top:580px;width:280px;height:420px"><img src="andalusia.png"></div></div>
+<div id="cat1" class="abs" style="left:370px;top:400px;width:340px;height:1000px"><div class="cc lbl" style="position:absolute;left:30px;top:0;width:280px;height:96px;font-size:42px;line-height:96px">Спрей</div>
+ <div class="pb" style="left:5px;top:140px;width:330px;height:400px"><img src="narkotiq.png"></div><div class="pb" style="left:5px;top:600px;width:330px;height:400px"><img src="mway.png"></div></div>
+<div id="cat2" class="abs" style="left:720px;top:400px;width:340px;height:1000px"><div class="cc lbl" style="position:absolute;left:15px;top:0;width:310px;height:96px;font-size:40px;line-height:96px">Диффузор</div>
+ <div class="pb" style="left:20px;top:130px;width:300px;height:440px"><img src="ganymed.png"></div><div class="pb" style="left:20px;top:600px;width:300px;height:400px"><img src="flower.png"></div></div>
+
+<!-- S9 all in one -->
+<div id="allWrap" class="abs" style="left:0;top:300px;width:1080px;height:1150px">
+ <div class="abs" style="left:50px;top:560px;width:980px;height:30px;background:#fff;border-radius:15px;box-shadow:0 14px 30px rgba(22,23,70,.12)"></div>
+ <div class="abs" style="left:50px;top:1110px;width:980px;height:30px;background:#fff;border-radius:15px;box-shadow:0 14px 30px rgba(22,23,70,.12)"></div>
+</div>
+<div id="thumb" class="abs" style="left:820px;top:250px;width:180px;height:180px"><svg style="overflow:visible" width="180" height="180" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#F5C451" filter="url(#sh)"/><path d="M30 48h10v26H30z M40 72h24c3 0 5-2 6-5l5-16c1-4-2-7-6-7H58l2-10c1-5-3-8-6-8l-14 18" fill="#fff" stroke="#161746" stroke-width="3" stroke-linejoin="round"/></svg></div>
+
+<!-- S10 shop -->
+<div id="shop" class="abs" style="left:70px;top:300px;width:940px;height:1130px">
+ <div class="abs" style="left:0;top:150px;width:940px;height:970px;background:#fff;border-radius:34px;box-shadow:0 22px 50px rgba(22,23,70,.14)"></div>
+ <svg class="abs" style="left:-10px;top:40px" width="960" height="220" viewBox="0 0 960 220"><path d="M20 20 H940 L920 150 H40Z" fill="#fff"/><g fill="#B9BCF2"><path d="M95 20 H185 L178 150 H92Z"/><path d="M275 20 H365 L362 150 H272Z"/><path d="M455 20 H545 L546 150 H452Z"/><path d="M635 20 H725 L730 150 H632Z"/><path d="M815 20 H905 L900 150 H812Z"/></g><path d="M40 150 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0 q45 46 90 0" fill="#fff"/></svg>
+ <div class="abs lbl" style="left:0;top:250px;width:940px;font-size:40px;letter-spacing:.28em;color:#7A7DC8">СІЗДІҢ ДҮКЕН</div>
+ <div class="abs" style="left:50px;top:650px;width:840px;height:18px;background:#DCDDF7;border-radius:9px"></div>
+ <div class="abs" style="left:50px;top:1040px;width:840px;height:18px;background:#DCDDF7;border-radius:9px"></div>
+ <div id="shopRow1" class="abs" style="left:50px;top:330px;width:840px;height:320px"></div>
+ <div id="shopRow2" class="abs" style="left:50px;top:710px;width:840px;height:330px"></div>
+</div>
+
+<!-- S11/12 phone chat -->
+<div id="phone" class="abs" style="left:250px;top:270px;width:580px;height:1150px">
+ <div class="abs" style="left:0;top:0;width:580px;height:1150px;background:#161746;border-radius:70px;box-shadow:0 28px 60px rgba(22,23,70,.25)"></div>
+ <div class="abs" style="left:18px;top:18px;width:544px;height:1114px;background:#F7F7FC;border-radius:54px;overflow:hidden">
+  <div class="abs" style="left:0;top:0;width:544px;height:150px;background:#fff;border-bottom:2px solid #ECECF4"></div>
+  <div class="abs" style="left:30px;top:62px;width:70px;height:70px;border-radius:50%;background:#fff;border:2px solid #ECECF4;display:flex;align-items:center;justify-content:center"><img src="zamzam-logo-navy.png" style="height:52px"></div>
+  <div class="abs" style="left:116px;top:66px;color:#161746;font-weight:800;font-size:30px">ZamZam</div>
+  <div class="abs" style="left:116px;top:104px;color:#8A8CA8;font-weight:600;font-size:22px">Direct</div>
+  <div id="bubMe" class="abs" style="right:28px;top:520px;height:94px;padding:0 34px;border-radius:47px 47px 12px 47px;background:#3B3FB8;color:#fff;font-weight:800;font-size:42px;line-height:94px;letter-spacing:.06em">КАТАЛОГ</div>
+  <div id="bubThem" class="abs" style="left:28px;top:660px;width:400px;padding:22px;border-radius:40px 40px 40px 12px;background:#fff;box-shadow:0 10px 24px rgba(22,23,70,.08);color:#161746">
+   <div style="display:flex;gap:18px;align-items:center"><div style="width:84px;height:104px;border-radius:14px;background:#161746;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:22px">PDF</div><div><div style="font-weight:800;font-size:32px">AKSA</div><div style="font-weight:600;font-size:26px;color:#5A5C8A">каталог</div></div></div>
+  </div>
+  <div class="abs" style="left:24px;top:1000px;width:496px;height:84px;border-radius:42px;background:#fff;border:2px solid #ECECF4"></div>
+  <div id="typed" class="abs" style="left:56px;top:1022px;color:#161746;font-weight:700;font-size:34px;letter-spacing:.06em"></div>
+  <div id="sendBtn" class="abs" style="left:450px;top:1010px;width:64px;height:64px;border-radius:50%;background:#3B3FB8;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 20 4l-6 16-3-7z"/></svg></div>
+ </div>
+</div>
+<div id="tapdot" class="abs" style="width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 0 0 5px rgba(59,63,184,.5)"></div>
+<div id="ripple" class="abs" style="width:64px;height:64px;border-radius:50%;border:5px solid rgba(59,63,184,.6)"></div>
+
+<div id="caps"></div>
+<div id="outro" class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%,#FFFFFF 0,#F1F0FE 45%,#DFE0F8 100%)"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-navy.png" style="left:250px;top:580px;width:580px">
+<div id="outCta" class="abs chip navy" style="font-size:34px">Директке: КАТАЛОГ</div>
+
+<script>
+const D=0.30;
+const END=49.56+D;
+const OUT=END+0.15;
+const CAPS=[
+ [0.20,2.05,'Бұл кішкентай','флакон'],
+ [2.10,7.10,'Түркиядан ұзақ жол','жүріп келген'],
+ [7.30,9.95,'Біздің хит —','AKSA өнімдері'],
+ [10.15,14.40,'20 жылдан бері','тек халал тауар'],
+ [14.60,17.70,'Халал — біз үшін','жарнама емес'],
+ [17.80,19.70,'Бұл — үлкен','жауапкершілік'],
+ [19.75,23.75,'Неге','AKSA-ны таңдадық?'],
+ [23.85,26.95,'Себебі —','құрамы спиртсіз'],
+ [27.00,29.45,'Сапасы','өте жақсы'],
+ [29.50,31.75,'Иісі','ұзақ сақталады'],
+ [31.80,37.50,'AKSA-да бәрі бар:','миск, спрей, диффузор'],
+ [37.55,40.30,'Бәрі бір жерде —','өте ыңғайлы'],
+ [40.40,44.70,'Осы өнімдерді','дүкеніңізде көргіңіз келсе'],
+ [44.80,46.70,'Директке','«КАТАЛОГ» деп жазыңыз'],
+ [46.75,49.60,'Біз сізге','ақпарат жібереміз'],
+];
+const $=id=>document.getElementById(id);
+const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-x,3);
+const soft=x=>{const c=1.15,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};   // gentle overshoot
+const pr=(t,a,d)=>cl((t-a)/d);
+function pop(el,v,a,b,{dy=50,inD=.7,outD=.35,ease=soft,s0=.85,rot=0,wob=0,keep='',blur=10}={}){
+ const pi=pr(v,a,inD),po=pr(v,b-outD,outD);
+ const op=eo(cl(pi*1.6))*(1-po);
+ el.style.display=op<=0.001?'none':'';
+ if(op<=0.001)return 0;
+ el.style.opacity=op.toFixed(3);
+ const e=ease(pi);const sc=(s0+(1-s0)*e)*(1-0.06*eo(po));
+ const w=wob?Math.sin((v-a)*1.6)*wob:0;
+ const fl=Math.sin((v-a)*1.3)*4;
+ el.style.filter=`blur(${(blur*(1-eo(pi))+6*po).toFixed(2)}px)`;
+ el.style.transform=`${keep} translateY(${(dy*(1-eo(pi))+24*eo(po)+fl).toFixed(1)}px) scale(${sc.toFixed(4)}) rotate(${(rot*(1-eo(pi))+w).toFixed(2)}deg)`;
+ return op;
+}
+function place(el,x,y){el.style.left=x+'px';el.style.top=y+'px'}
+const B=[[140,320,520],[860,560,620],[200,1300,560],[900,1520,480],[540,960,420]];
+B.forEach((b,i)=>{const d=document.createElement('div');d.className='abs blob';d.id='blob'+i;d.style.width=d.style.height=b[2]+'px';$('blobs').appendChild(d)});
+for(let i=0;i<18;i++){const d=document.createElement('div');d.className='abs dot';d.id='dot'+i;$('blobs').appendChild(d)}
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;
+ d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;$('caps').appendChild(d)});
+[[20,250,'#C9CBF0'],[150,210,'#DADBF6'],[620,230,'#C9CBF0'],[760,190,'#DADBF6']].forEach(([x,h,c],i)=>{
+ const d=document.createElement('div');d.className='abs';d.id='g'+i;
+ d.innerHTML=`<svg width="120" height="${h+60}" viewBox="0 0 40 ${(h+60)/3}"><rect x="13" y="2" width="14" height="10" rx="3" fill="${c}"/><rect x="4" y="12" width="32" height="${(h+60)/3-14}" rx="8" fill="${c}"/></svg>`;
+ d.style.left=x+'px';d.style.top=(520-h-60)+'px';$('gb').appendChild(d)});
+function pb(parent,id,src,x,y,w,h){const d=document.createElement('div');d.className='pb';d.id=id;d.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;d.innerHTML=`<img src="${src}">`;$(parent).appendChild(d)}
+// all-in-one: two shelves, 3 per shelf, each in its own cell (no overlap)
+const ALL=[['yara.png',60,250,300,310],['chery.png',390,170,300,390],['narkotiq.png',720,250,300,310],
+           ['whitesoap.png',60,700,300,410],['car.png',405,680,270,430],['cream.png',720,800,300,310]];
+ALL.forEach(([s,x,y,w,h],i)=>pb('allWrap','all'+i,s,x,y,w,h));
+const SHOP=[['shopRow1','misk.png',20,20,90,300],['shopRow1','yara.png',130,40,240,280],['shopRow1','narkotiq.png',390,40,240,280],['shopRow1','andalusia.png',650,20,180,300],
+            ['shopRow2','ganymed.png',10,0,200,330],['shopRow2','mway.png',220,90,240,240],['shopRow2','whitesoap.png',470,20,190,310],['shopRow2','flower.png',670,0,170,330]];
+SHOP.forEach(([r,s,x,y,w,h],i)=>pb(r,'sh'+i,s,x,y,w,h));
+const route=$('route');const RL=route.getTotalLength();
+
+window.render=function(t){
+ const v=t-D;
+ B.forEach((b,i)=>place($('blob'+i),b[0]-b[2]/2+Math.sin(t*.3+i)*50,b[1]-b[2]/2+Math.cos(t*.25+i*2)*60));
+ for(let i=0;i<18;i++){const x=(i*157)%1080,y=((i*331)%1920-t*(14+i%5*5))%1920;const el=$('dot'+i);place(el,x+Math.sin(t*.7+i)*18,y<0?y+1920:y);el.style.opacity=(.25+.35*Math.abs(Math.sin(t*.6+i))).toFixed(2)}
+ const outro=pr(v,OUT-D,.6);
+ pop($('logo'),v,-0.3,999,{dy:-20,inD:.9});
+ $('logo').style.opacity=(+($('logo').style.opacity||1)*(1-outro)).toFixed(3);
+ // S1
+ pop($('hookMisk'),v,-0.25,2.75,{dy:120,inD:1.0,s0:.8,rot:-8,wob:1.2});
+ [['chipH',100,1190,0.55],['chipT',390,1190,0.8],['chipA',715,1190,1.05]].forEach(([id,x,y,a])=>{place($(id),x,y);pop($(id),v,a,2.75,{dy:30,inD:.6,s0:.8})});
+ // S2 map
+ if(pop($('map'),v,2.6,6.05,{dy:0,inD:.7,s0:.96})){
+  route.style.opacity=eo(pr(v,3.0,1.0));
+  pop($('pinT'),v,2.85,99,{dy:-50,inD:.7,s0:.6});pop($('pinA'),v,3.1,99,{dy:-50,inD:.7,s0:.6});
+  pop($('lblT'),v,3.0,99,{dy:16,inD:.6});pop($('lblA'),v,3.25,99,{dy:16,inD:.6});
+  const fp=pr(v,3.3,2.6);const k=fp<.5?2*fp*fp:1-Math.pow(-2*fp+2,2)/2;
+  const p=route.getPointAtLength(RL*k),p2=route.getPointAtLength(Math.min(RL,RL*k+4));
+  const ang=Math.atan2(p2.y-p.y,p2.x-p.x)*180/Math.PI;
+  const pl=$('plane');pl.style.display=(fp>0&&fp<1)?'':'none';place(pl,p.x-70,p.y-70);pl.style.transform=`rotate(${ang-10}deg) scale(${1+0.15*Math.sin(Math.PI*k)})`;
+ }
+ // box
+ if(pop($('boxWrap'),v,5.75,7.1,{dy:-180,inD:.8,s0:.9,blur:6})){const op=eo(pr(v,6.25,.5));
+  $('flapL').style.transform=`scaleY(${(0.08+0.92*op).toFixed(3)}) rotate(${(-24*op).toFixed(1)}deg)`;
+  $('flapR').style.transform=`scaleY(${(0.08+0.92*op).toFixed(3)}) rotate(${(24*op).toFixed(1)}deg)`;
+  [['bxA',6.35,-10],['bxC',6.45,0],['bxB',6.55,10]].forEach(([id,a,r])=>{const q=pr(v,a,.6);const el=$(id);el.style.opacity=eo(cl(q*2));el.style.transform=`translateY(${(280-300*soft(q)).toFixed(1)}px) rotate(${(r*eo(q)).toFixed(1)}deg)`})}
+ // S3
+ pop($('hitY'),v,7.3,9.95,{dy:70,inD:.8,rot:-5,wob:.8});
+ pop($('hitN'),v,7.55,9.95,{dy:70,inD:.8,rot:5,wob:.8});
+ pop($('hitM'),v,7.8,9.95,{dy:70,inD:.8,rot:-3,wob:.8});
+ pop($('hitBadge'),v,8.1,9.95,{dy:0,inD:.8,s0:.5,rot:-40});
+ // S4
+ if(pop($('yrs'),v,10.15,14.4,{dy:50,inD:.8,s0:.85})){
+  const c=eo(pr(v,10.5,1.4));$('yrNum').textContent=Math.round(20*c);$('yrRing').setAttribute('stroke-dashoffset',(1288*(1-c)).toFixed(1))}
+ place($('halalBadge'),318,1080);pop($('halalBadge'),v,11.95,14.4,{dy:20,inD:.7,s0:.8});
+ // S5
+ if(pop($('mega'),v,14.6,17.7,{dy:50,inD:.8,rot:-5})){$('megaXp').setAttribute('stroke-dashoffset',(85*(1-eo(pr(v,16.9,.5)))).toFixed(1))}
+ if(pop($('shield'),v,17.8,19.7,{dy:50,inD:.8})){$('shCk').setAttribute('stroke-dashoffset',(60*(1-eo(pr(v,18.25,.6)))).toFixed(1))}
+ place($('respChip'),260,990);pop($('respChip'),v,18.75,19.7,{dy:20,inD:.6});
+ // S6
+ if(pop($('shelfQ'),v,19.75,23.75,{dy:40,inD:.7,s0:.95})){
+  [0,1,2,3].forEach(i=>{const el=$('g'+i);const q=pr(v,19.95+i*.15,.6);el.style.transform=`translateY(${(50*(1-soft(q))).toFixed(1)}px)`;el.style.opacity=eo(q)*(v>22.3?0.5:1)});
+  const hi=pr(v,22.2,.7);$('qMisk').style.opacity=eo(pr(v,20.3,.5));$('qMisk').style.transform=`translateY(${-36*soft(hi)}px) scale(${1+0.1*soft(hi)}) rotate(${Math.sin(v*1.6)*1.5}deg)`;
+  $('spot').style.opacity=(0.85*eo(hi)).toFixed(2);
+  const qm=pr(v,20.6,.7);$('qMark').style.opacity=eo(qm);$('qMark').style.transform=`scale(${0.6+0.4*soft(qm)}) rotate(${Math.sin(v*2)*5}deg)`;
+ }
+ // S7
+ pop($('rY'),v,23.85,31.75,{dy:60,inD:.9,wob:1});
+ pop($('r1'),v,25.9,31.75,{dy:30,inD:.7,s0:.9});
+ pop($('r2'),v,27.0,31.75,{dy:30,inD:.7,s0:.9});
+ pop($('r3'),v,29.55,31.75,{dy:30,inD:.7,s0:.9});
+ $('clk').setAttribute('transform',`rotate(${(v-29.5)*90} 12 12)`);
+ // S8
+ pop($('cat0'),v,32.2,37.5,{dy:80,inD:.8,rot:-3,wob:.5});
+ pop($('cat1'),v,33.95,37.5,{dy:80,inD:.8,rot:3,wob:.5});
+ pop($('cat2'),v,34.95,37.5,{dy:80,inD:.8,rot:-3,wob:.5});
+ // S9
+ if(pop($('allWrap'),v,37.55,40.3,{dy:0,inD:.4,s0:1,blur:0})){
+  ALL.forEach((a,i)=>{const q=pr(v,37.6+i*.14,.7);const el=$('all'+i);el.style.opacity=eo(cl(q*1.5));el.style.transform=`translateY(${(-160*(1-eo(q))).toFixed(1)}px) rotate(${(6*(1-eo(q))*(i%2?1:-1)+Math.sin(v*1.4+i)*.8).toFixed(2)}deg)`})}
+ pop($('thumb'),v,38.9,40.3,{dy:20,inD:.7,s0:.6,rot:-20});
+ // S10
+ if(pop($('shop'),v,40.4,44.7,{dy:70,inD:.8,s0:.92})){
+  SHOP.forEach((s,i)=>{const q=pr(v,41.0+i*.22,.6);const el=$('sh'+i);el.style.opacity=eo(cl(q*1.5));el.style.transform=`translateY(${(-60*(1-soft(q))).toFixed(1)}px) scale(${(0.85+0.15*soft(q)).toFixed(3)})`})}
+ // S11/12
+ if(pop($('phone'),v,44.75,49.6,{dy:90,inD:.8,s0:.9})){
+  const word='КАТАЛОГ';const n=Math.floor(word.length*pr(v,45.2,.9));const sent=v>=46.25;
+  $('typed').textContent=sent?'':word.slice(0,n)+((Math.floor(v*3)%2&&!sent)?'|':'');
+  const bm=pr(v,46.25,.6);$('bubMe').style.opacity=eo(bm);$('bubMe').style.transform=`translateY(${(80*(1-eo(bm))).toFixed(1)}px) scale(${(0.8+0.2*soft(bm)).toFixed(3)})`;$('bubMe').style.transformOrigin='100% 100%';
+  const bt=pr(v,47.65,.7);$('bubThem').style.opacity=eo(bt);$('bubThem').style.transform=`scale(${(0.8+0.2*soft(bt)).toFixed(3)})`;$('bubThem').style.transformOrigin='0 100%';
+  const press=pr(v,46.1,.1)*(1-pr(v,46.2,.2));$('sendBtn').style.transform=`scale(${1-0.15*press})`;
+ }
+ const dIn=pr(v,45.55,.55),dOut=pr(v,46.45,.3);const tx=900-150*eo(dIn),ty=1580-200*eo(dIn);
+ place($('tapdot'),tx-32,ty-32);$('tapdot').style.opacity=(dIn*(1-dOut)).toFixed(3);$('tapdot').style.display=dIn*(1-dOut)>0?'':'none';
+ const rp=pr(v,46.15,.7);place($('ripple'),750-32,1380-32);$('ripple').style.opacity=(rp>0&&rp<1?(1-rp):0).toFixed(3);$('ripple').style.transform=`scale(${1+2.2*eo(rp)})`;
+ // captions
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);pop(el,v,c[0],c[1],{dy:26,inD:.5,outD:.22,s0:.96,blur:8});
+  const l2=el.querySelector('.l2wrap');const p=pr(v,c[0]+.15,.5);l2.style.opacity=eo(p);l2.style.transform=`translateY(${(14*(1-eo(p))).toFixed(1)}px) scale(${(0.92+0.08*soft(p)).toFixed(3)})`});
+ $('outro').style.opacity=outro.toFixed(3);$('outro').style.display=outro>0?'':'none';
+ pop($('biglogo'),v,OUT-D+.35,999,{dy:40,inD:1.0,s0:.85});
+ place($('outCta'),285,1400);pop($('outCta'),v,OUT-D+.9,999,{dy:20,inD:.7});
+};
+render(0);
+</script></body></html>
