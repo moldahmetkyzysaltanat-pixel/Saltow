@@ -212,7 +212,7 @@ class Bubble:
 
 
 class Burst:
-    """«деп 👍👍👍🔥» — хабарламаның төменгі жағынан эмодзилер ұшып шығады."""
+    """«деп 👍👍👍🔥» — хабарламаның артынан эмодзилер жоғары ұшып шығады."""
 
     def __init__(self, t0):
         self.t0 = t0
@@ -222,7 +222,7 @@ class Burst:
         for i in range(14):
             self.ps.append(dict(c="🔥" if i % 4 == 3 else "👍", dt=i * 0.07 + rnd.uniform(0, 0.05),
                                 x=BX + 60 + rnd.uniform(0, 460), vx=rnd.uniform(-60, 60),
-                                vy=rnd.uniform(520, 760), sc=rnd.uniform(0.6, 1.05), rot=rnd.uniform(-25, 25)))
+                                vy=rnd.uniform(420, 640), sc=rnd.uniform(0.6, 1.05), rot=rnd.uniform(-25, 25)))
 
     def draw(self, cv, t, fade=1.0):
         for p in self.ps:
@@ -230,7 +230,7 @@ class Burst:
             if u <= 0 or u > 1.9:
                 continue
             x = p["x"] + p["vx"] * u
-            y = BY + 560 - p["vy"] * u + 140 * u * u
+            y = BY + 30 - p["vy"] * u + 140 * u * u
             a = min(1, u / 0.12) * ease((1.9 - u) / 0.6) * fade
             im = self.ims[p["c"]]
             put(cv, im, x, y, a, p["sc"] * (0.4 + 0.6 * ease_back(u / 0.35, 2.2)), None,
@@ -297,8 +297,8 @@ def main():
             if ke > 0:
                 put(cv, star, hx + head.width - 22, hy + 36, min(1, (t - 0.55) / 0.15) * fade,
                     max(ke, 0.01), (0.5, 0.5), 8 * math.sin(t * 2.2))
+        burst.draw(cv, t, fade)      # хабарламаның артынан жоғары ұшады
         bub.draw(cv, t, fade)
-        burst.draw(cv, t, fade)
         # соңы — логотип
         lt = (t - TE - 0.2) / 0.7
         if lt > 0:
