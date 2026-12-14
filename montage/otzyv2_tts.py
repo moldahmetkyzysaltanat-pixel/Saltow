@@ -25,7 +25,7 @@ LINES = [
     "Қызым вообще шашын жуған сайын, тамсанып, сипалап отырады ғо,",
     "как кератин жасатқандай, шелковистый деп!",
 ]
-SEEDS = range(1, 6)
+SEEDS = range(1, 4)
 os.makedirs(OUT, exist_ok=True)
 
 m = OmniVoice.from_pretrained("k2-fsa/OmniVoice", device_map="cpu", dtype=torch.float32)
@@ -37,8 +37,14 @@ def norm(s):
     return " ".join("".join(c for c in s.lower() if c.isalpha() or c == " ").split())
 
 
+done = {}
+if os.path.exists(f"{OUT}/vo.json"):   # бұрын жасалған сөйлемдерді қайталамау
+    done = {d["i"]: d for d in json.load(open(f"{OUT}/vo.json"))}
 out = []
 for i, txt in enumerate(LINES):
+    if i in done and done[i]["text"] == txt and os.path.exists(f"{OUT}/{i:02d}.wav"):
+        out.append(done[i])
+        continue
     best = None
     for seed in SEEDS:
         torch.manual_seed(seed)
