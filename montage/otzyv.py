@@ -120,14 +120,21 @@ class Chat:
             b = Image.open(f"{SRC}/{fn}").convert("RGBA")
             if i == 2:   # төменгі сол бұрыштағы жүрек стикерінің қалдығын тазарту
                 a = np.asarray(b.getchannel("A")).copy()
-                a[336:, :90] = 0
+                a[345:, :] = 0
+                for k in range(24):   # сол жақ төменгі бұрышты жоғарғы бұрыштың айнасы етіп дөңгелектеу
+                    row = np.where(a[1 + k] > 128)[0]
+                    a[344 - k, :row[0]] = 0
                 b.putalpha(Image.fromarray(a))
+                b.paste((255, 255, 255, 255), (0, 318, 160, 350), Image.fromarray(a[318:350, :160]))   # бұрыштағы сұр іздер
             s = BW / b.width if i != 1 else BW / 867   # бәрі бір масштабта (ең кең хабарлама бойынша)
             b = b.resize((int(b.width * s), int(b.height * s)), Image.LANCZOS)
             self.items.append([b, tt, ts, y, s])
             y += b.height + GAP
         self.end_y = y
         self.heart = Image.open(f"{SRC}/heart.png").convert("RGBA")
+        hm = Image.new("L", (self.heart.width * 4, self.heart.height * 4), 0)   # дөңгелек белгі ғана, фон жиегінсіз
+        ImageDraw.Draw(hm).ellipse([4 * 8, 4 * 3, 4 * 82, 4 * 61], fill=255)
+        self.heart.putalpha(hm.resize(self.heart.size, Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.6)))
 
     def marked(self, b, s, t):
         """bubble3 + маркер (multiply — мәтін қара күйінде қалады)."""
@@ -188,9 +195,6 @@ class Texts:
         fp.set_variation_by_axes([500])
         self.head = text_sprite("Кері байланыс", fp, shadow=0.55)
         self.e_star = emoji("💫", 80)
-        fv = ImageFont.truetype(F_VIBES, 76)
-        self.h1 = text_sprite("@tannur_halal_cosmetics", fv, shadow=0.6, pad=24)
-        self.h2 = text_sprite("@saltowymm", fv, shadow=0.6, pad=24)
         fb = ImageFont.truetype(F_BOLD, 92)
         self.t1 = text_sprite("Таннұр өнімдеріне", fb, shadow=0.65)
         self.t2 = text_sprite("шынайы лебіздер", fb, shadow=0.65)
@@ -207,27 +211,15 @@ class Texts:
             if ke > 0:
                 put(cv, self.e_star, x + self.head.width - 20, 160, min(1, (t - 0.6) / 0.15) * fade, 0,
                     max(ke, 0.01), (0.5, 0.5))
-        # аккаунттар — оң жақта, сызылып шығатын асты сызықпен
-        for i, (sp, tm) in enumerate(((self.h1, 9.3), (self.h2, 9.65))):
-            q = ease((t - tm) / 0.5)
-            if q <= 0:
-                continue
-            x = W - 70 - sp.width + 24 if i == 0 else W - 70 - (self.h1.width - 48) / 2 - sp.width / 2 - 24 + 24
-            y = self.hy + i * 92
-            put(cv, sp, x, y + (1 - q) * 14, q * fade, (1 - q) * 6)
-            d = ImageDraw.Draw(cv, "RGBA")
-            ul = (sp.width - 48) * ease((t - tm - 0.25) / 0.5)
-            d.line([(x + 24, y + sp.height - 30), (x + 24 + ul, y + sp.height - 30)], fill=(255, 255, 255,
-                                                                                            int(230 * fade)), width=3)
         # негізгі жазу
-        ty = 1340
-        for i, (sp, tm) in enumerate(((self.t1, 10.2), (self.t2, 10.45))):
+        ty = 1250
+        for i, (sp, tm) in enumerate(((self.t1, 9.6), (self.t2, 9.85))):
             q = ease((t - tm) / 0.45)
             if q > 0:
                 put(cv, sp, (W - sp.width) / 2, ty + i * 112 + (1 - q) * 26, q * fade, (1 - q) * 14, 1.05 - 0.05 * q)
-        ke = ease_back((t - 11.0) / 0.5, 2.4)
+        ke = ease_back((t - 10.4) / 0.5, 2.4)
         if ke > 0:
-            put(cv, self.e_love, (W - self.e_love.width) / 2, ty + 250, min(1, (t - 11.0) / 0.15) * fade, 0,
+            put(cv, self.e_love, (W - self.e_love.width) / 2, ty + 250, min(1, (t - 10.4) / 0.15) * fade, 0,
                 max(ke, 0.01))
 
 
