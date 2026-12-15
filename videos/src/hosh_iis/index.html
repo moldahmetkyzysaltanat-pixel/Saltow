@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#161746;background:#F4F3FE}
+.abs{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#FBFAFF 0%,#EFEEFD 50%,#E1E2F8 100%)}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(120,124,230,.17) 0,rgba(120,124,230,0) 70%)}
+#logo{left:50%;top:60px;height:130px;transform:translateX(-50%)}
+.pb{position:absolute}
+.pb img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 26px rgba(22,23,70,.18))}
+.chip{height:80px;border-radius:40px;padding:0 36px;background:#fff;color:#161746;font-weight:800;font-size:34px;letter-spacing:.14em;display:flex;align-items:center;gap:14px;box-shadow:0 14px 34px rgba(22,23,70,.12);white-space:nowrap}
+.chip.navy{background:#161746;color:#fff}
+.cc{background:#fff;color:#161746;border-radius:36px;box-shadow:0 18px 44px rgba(22,23,70,.13)}
+.cap{left:0;width:1080px;top:1520px;text-align:center}
+.l1{font-weight:800;font-size:58px;line-height:1.14;color:#161746}
+.l2wrap{margin-top:16px}
+.l2{display:inline-block;font-weight:800;font-size:54px;line-height:1.1;padding:14px 36px 18px;border-radius:30px;background:#161746;color:#fff;box-shadow:0 14px 34px rgba(22,23,70,.22)}
+svg.ico{stroke:#161746;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row{position:absolute;left:380px;width:620px;height:170px;display:flex;align-items:center;gap:26px;padding:0 30px;border-radius:36px;background:#fff;box-shadow:0 18px 44px rgba(22,23,70,.12)}
+.row .ic{width:110px;height:110px;border-radius:30px;background:#EEEEFC;display:flex;align-items:center;justify-content:center;flex:none}
+.row .ic svg{width:64px;height:64px}
+.row .n{font-size:22px;font-weight:800;letter-spacing:.25em;color:#8B8ED8}
+.row .tt{font-size:40px;font-weight:800;margin-top:2px}
+.row.on{background:#161746;color:#fff}
+.row.on .ic{background:#fff}
+.row.on .n{color:#A8ABF0}
+.spark{position:absolute;width:56px;height:56px}
+.spark svg{width:100%;height:100%;fill:#7D80E0}
+#biglogo{left:50%;top:280px;width:460px;margin-left:-230px}
+.btn{position:absolute;left:190px;width:700px;height:200px;border-radius:100px;background:#fff;box-shadow:0 20px 50px rgba(22,23,70,.14);display:flex;align-items:center;gap:34px;padding:0 50px;font-size:58px;font-weight:800}
+.btn .bi{width:120px;height:120px;border-radius:50%;background:#EEEEFC;display:flex;align-items:center;justify-content:center;flex:none}
+.btn .bi svg{width:66px;height:66px}
+.btn.on{background:#161746;color:#fff}
+.btn.on .bi{background:#fff}
+.tap{position:absolute;width:70px;height:70px;border-radius:50%;background:rgba(22,23,70,.25);border:4px solid #fff}
+</style></head><body>
+<div id="bg" class="abs"></div>
+<div id="blobs"></div>
+<img id="logo" class="abs" src="zamzam-logo-navy.png">
+
+<!-- scent wisps (shared) -->
+<svg id="wisps" class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920">
+ <path id="wp0" d="M470 900 C420 820 520 760 470 680 C420 600 520 540 480 460" fill="none" stroke="#8B8ED8" stroke-width="10" stroke-linecap="round"/>
+ <path id="wp1" d="M540 880 C490 800 600 740 540 650 C490 570 590 500 545 420" fill="none" stroke="#B9BBF0" stroke-width="12" stroke-linecap="round"/>
+ <path id="wp2" d="M610 900 C560 820 660 760 610 680 C560 600 660 540 620 460" fill="none" stroke="#8B8ED8" stroke-width="10" stroke-linecap="round"/>
+</svg>
+
+<!-- S1 -->
+<div id="halo" class="abs" style="left:240px;top:560px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,#fff 0,rgba(255,255,255,.7) 45%,rgba(255,255,255,0) 70%)"></div>
+<svg id="flower" class="abs" style="left:390px;top:760px" width="300" height="300" viewBox="-50 -50 100 100">
+ <g id="petals"></g><circle r="11" fill="#F6D27A"/>
+</svg>
+<svg id="moon" class="abs" style="left:800px;top:280px" width="150" height="150" viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.5A7.5 7.5 0 1 1 15 3z" fill="#161746"/></svg>
+<div id="c1" class="abs chip navy" style="left:50%;top:1200px">ХОШ ИІС</div>
+
+<!-- S2 -->
+<div id="sunnah" class="abs cc" style="left:190px;top:600px;width:700px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center">
+ <svg width="150" height="150" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#161746"/><path id="chk" d="M7 12.5l3.3 3.3L17.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="16" stroke-dashoffset="16"/></svg>
+ <div style="font-size:26px;font-weight:800;letter-spacing:.3em;color:#8B8ED8;margin-top:22px">АМАЛ</div>
+ <div style="font-size:84px;font-weight:900;margin-top:4px">Сүннет</div>
+</div>
+
+<!-- S3 -->
+<div id="zero" class="abs" style="left:340px;top:330px;width:400px;height:400px;border-radius:50%;background:#fff;box-shadow:0 0 0 22px rgba(22,23,70,.07),0 24px 60px rgba(22,23,70,.15);display:flex;flex-direction:column;align-items:center;justify-content:center">
+ <svg width="120" height="120" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z" fill="#C9CBF5"/><path d="M4 4l16 16" stroke="#E25563" stroke-width="2.4" stroke-linecap="round"/></svg>
+ <div style="font-size:96px;font-weight:900;line-height:1">0%</div><div style="font-size:30px;font-weight:800;letter-spacing:.25em">СПИРТ</div>
+</div>
+<div id="pA" class="pb" style="left:60px;top:720px;width:330px;height:470px"><img src="andalusia.png"></div>
+<div id="pC" class="pb" style="left:690px;top:720px;width:330px;height:470px"><img src="chery.png"></div>
+<div id="pR" class="pb" style="left:400px;top:560px;width:280px;height:640px"><img src="roller.png"></div>
+<div id="cM" class="abs chip navy" style="left:50%;top:1250px">МИСК</div>
+<div id="r0" class="row" style="top:420px"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></div><div><div class="n">01</div><div class="tt">Майлы</div></div></div>
+<div id="r1" class="row" style="top:620px"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg></div><div><div class="n">02</div><div class="tt">Таза</div></div></div>
+<div id="r2" class="row" style="top:820px"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><div class="n">03</div><div class="tt">Ұзақ сақталады</div></div></div>
+<div id="q0" class="row" style="top:420px"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M8 21v-5l-2.5-3.5a1.6 1.6 0 0 1 2.5-2L9.5 12V4.5a1.5 1.5 0 0 1 3 0V10h.5V5.5a1.5 1.5 0 0 1 3 0V10h.3V7a1.5 1.5 0 0 1 3 0v8c0 3-2 6-5 6z"/></svg></div><div><div class="n">БІРІНШІ</div><div class="tt">Білек</div></div></div>
+<div id="q1" class="row" style="top:620px"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M9 21v-4c-2.5-1-4-3.5-4-7a7 7 0 0 1 14 0c0 1.6-.5 2.6-1.2 3.4.5 1 1.2 2.1 1.2 2.6 0 .6-.7.8-1.5 1V19h-3"/><path d="M14.5 8.5a1.8 1.8 0 0 1 0 3.2"/></svg></div><div><div class="n">ЕКІНШІ</div><div class="tt">Мойын, құлақ арты</div></div></div>
+<div id="q2" class="row" style="top:820px"><div class="ic"><svg class="ico" viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c0 1.7-1.3 3-3 3S8 4.7 8 3z"/></svg></div><div><div class="n">ҮШІНШІ</div><div class="tt">Киім</div></div></div>
+<div id="drops" class="abs" style="left:640px;top:1060px;width:360px;height:300px">
+ <svg id="d0" class="abs" style="left:90px;top:0" width="70" height="90" viewBox="0 0 24 30"><path d="M12 2s9 10 9 17a9 9 0 0 1-18 0C3 12 12 2 12 2z" fill="#E8B23A"/></svg>
+ <svg id="d1" class="abs" style="left:200px;top:0" width="70" height="90" viewBox="0 0 24 30"><path d="M12 2s9 10 9 17a9 9 0 0 1-18 0C3 12 12 2 12 2z" fill="#E8B23A"/></svg>
+ <div id="dl" class="abs chip" style="left:30px;top:190px">1–2 ТАМШЫ</div>
+</div>
+
+<!-- S5 -->
+<div id="cB" class="abs chip navy" style="left:50%;top:1250px">ӘДЕМІ ИІС</div>
+<div id="sparks"></div>
+
+<!-- S6 -->
+<div id="house" class="abs cc" style="left:240px;top:380px;width:600px;height:600px;display:flex;align-items:center;justify-content:center">
+ <svg width="400" height="400" viewBox="0 0 24 24"><path d="M3 11L12 3.5 21 11" fill="none" stroke="#161746" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20.5h13V9.5" fill="#EEEEFC" stroke="#161746" stroke-width="1.4" stroke-linejoin="round"/>
+ <path id="hh" d="M12 18.2s-3.6-2.2-3.6-4.9a2 2 0 0 1 3.6-1.2 2 2 0 0 1 3.6 1.2c0 2.7-3.6 4.9-3.6 4.9z" fill="#E25563"/></svg>
+</div>
+<div id="cH1" class="abs chip navy" style="left:50%;top:1060px">ҮЙДЕ</div>
+<div id="cH2" class="abs chip" style="left:50%;top:1170px">ЖАҚЫНДАРЫНЫҢ ҚАСЫНДА</div>
+
+<!-- S7 -->
+<div id="bS" class="btn" style="top:520px"><div class="bi"><svg class="ico" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>Сақтау</div>
+<div id="bJ" class="btn" style="top:800px"><div class="bi"><svg class="ico" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7z"/><path d="M21 3L10 13"/></svg></div>Жіберу</div>
+<div id="tap" class="tap"></div>
+
+<!-- outro -->
+<img id="biglogo" class="abs" src="zamzam-logo-navy.png">
+<div id="oA" class="pb" style="left:70px;top:1000px;width:260px;height:380px"><img src="andalusia.png"></div>
+<div id="oR" class="pb" style="left:340px;top:920px;width:170px;height:460px"><img src="roller.png"></div>
+<div id="oC" class="pb" style="left:520px;top:1000px;width:240px;height:380px"><img src="chery.png"></div>
+<div id="oY" class="pb" style="left:760px;top:1060px;width:290px;height:320px"><img src="yara.png"></div>
+<div id="oT" class="abs chip navy" style="left:50%;top:1420px">Миск — ZamZam-да</div>
+
+<div id="caps"></div>
+<script>
+const CAPS=[[0.05,3.85,'Пайғамбарымыз (с.ғ.с.)','жақсы көрген'],[3.9,5.8,'нәрселердің бірі —','хош иіс'],[5.9,8.95,'Хош иіс жағу —','сүннет амалдардың бірі'],[9.2,12.3,'Көп мұсылман','спиртсіз иісті таңдайды'],[12.35,13.45,'яғни —','миск'],[13.5,17.95,'Миск — майлы, таза','және ұзақ сақталады'],[18.25,20.8,'Бірінші —','білекке жағады'],[20.89,24.4,'Екінші — мойын мен','құлақтың артына'],[24.47,26.33,'Үшінші —','киімге'],[26.39,28.35,'Бір-екі тамшы','жеткілікті'],[28.47,32.4,'Осының өзі','әдемі иіс береді'],[32.53,34.3,'Әйелдер хош иісті','үйде,'],[34.36,37.4,'жақындарының','қасында жағады'],[37.5,40.72,'Ақпарат пайдалы болса,','сақтап қойыңыз'],[40.78,43.9,'Жақындарыңызға жіберуді','ұмытпаңыз!']];
+const OUT=43.95;
+const $=id=>document.getElementById(id);
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;$('caps').appendChild(d)});
+let pet='';for(let i=0;i<6;i++)pet+=`<ellipse cx="0" cy="-25" rx="15" ry="26" fill="${i%2?'#C9CBF5':'#A8ABF0'}" transform="rotate(${i*60})"/>`;$('petals').innerHTML=pet;
+const BL=[[100,300,420],[760,600,520],[200,1250,460],[820,1500,380]];
+BL.forEach((b,i)=>{const d=document.createElement('div');d.className='blob';d.id='bl'+i;d.style.width=d.style.height=b[2]+'px';$('blobs').appendChild(d)});
+const SP=[[300,520],[760,480],[230,900],[820,880],[420,330],[660,1080]];
+SP.forEach((p,i)=>{const d=document.createElement('div');d.className='spark';d.id='sp'+i;d.innerHTML='<svg viewBox="0 0 24 24"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>';$('sparks').appendChild(d)});
+const cl=x=>Math.max(0,Math.min(1,x));const eo=x=>1-Math.pow(1-x,4);
+const back=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=30,dx=0,blur=12,scale0=.92,inD=.45,outD=.3,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+8*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)-14*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.visibility=op<=0.001?'hidden':'visible';return op;}
+const fl=(t,amp=8,sp=1.3,ph=0)=>` translateY(${(Math.sin(t*sp+ph)*amp).toFixed(1)}px)`;
+function wisps(t,on,y0=0){const g=$('wisps');g.style.opacity=on.toFixed(3);g.style.visibility=on>0?'visible':'hidden';g.style.transform=`translateY(${y0}px)`;
+ for(let i=0;i<3;i++){const p=$('wp'+i);p.setAttribute('stroke-dasharray','120 380');p.setAttribute('stroke-dashoffset',(-(t*160+i*160)%500).toFixed(1));}}
+window.render=function(t){
+ BL.forEach((b,i)=>{const el=$('bl'+i);el.style.left=(b[0]-b[2]/2+Math.sin(t*.4+i)*40)+'px';el.style.top=(b[1]-b[2]/2+Math.cos(t*.35+i*2)*40)+'px'});
+ const outro=pr(t,OUT,.5);
+ $('logo').style.opacity=(eo(pr(t,0,.6))*(1-outro)).toFixed(3);
+ // S1
+ const s1=vis($('halo'),t,0,5.85,{dy:0,scale0:.6,inD:.8});
+ vis($('flower'),t,0.15,5.85,{dy:40,scale0:.3,inD:.7,extra:`rotate(${t*12}deg)`});
+ vis($('moon'),t,0.6,5.85,{dy:-30,scale0:.5,extra:`rotate(${Math.sin(t)*6}deg)`});
+ vis($('c1'),t,4.68,5.85,{scale0:.6,extra:'translateX(-50%)'});
+ // S2
+ vis($('sunnah'),t,5.95,8.95,{dy:60,scale0:.85,inD:.5});
+ $('chk').setAttribute('stroke-dashoffset',(16*(1-eo(pr(t,7.3,.5)))).toFixed(2));
+ // S3a
+ vis($('zero'),t,9.25,12.6,{dy:0,scale0:.3,inD:.5,extra:fl(t,6,2)});
+ const pin=12.44;
+ vis($('pR'),t,pin,13.5,{dy:120,scale0:.7,inD:.55,extra:fl(t,8,1.6)});
+ vis($('pA'),t,pin+.15,13.5,{dx:-120,dy:40,inD:.55,extra:fl(t,6,1.4,1)});
+ vis($('pC'),t,pin+.25,13.5,{dx:120,dy:40,inD:.55,extra:fl(t,6,1.4,2)});
+ vis($('cM'),t,pin+.3,13.5,{scale0:.6,extra:'translateX(-50%)'});
+ 
+ // shared roller left for S3b/S4, center for S5
+ const R=$('pR');
+ if(t>=13.45&&t<28.45){const p=eo(pr(t,13.45,.6));const op=1-pr(t,28.1,.3);
+   let rot=0;[[18.25,0],[20.89,1],[24.47,2]].forEach(([a,k])=>{const q=pr(t,a,.35)*(1-pr(t,a+1.4,.4));rot+=-18*Math.sin(Math.PI*cl((t-a)/1.6))});
+   R.style.visibility='visible';R.style.opacity=op;R.style.filter='none';
+   R.style.left=(400+(110-400)*p)+'px';R.style.top=(560+(440-560)*p)+'px';
+   R.style.transform=`scale(${1-0.12*p})`+fl(t,6,1.5)+` rotate(${rot.toFixed(2)}deg)`;}
+ else if(t>=28.45&&t<32.5){R.style.left='400px';R.style.top='560px';vis(R,t,28.47,32.45,{dy:80,scale0:.7,inD:.5,extra:fl(t,8,1.6)});}
+ else if(t>=13.5&&t>=32.5){R.style.visibility='hidden'}
+ ['r0','r1','r2'].forEach((id,i)=>{const a=[14.18,14.8,16.14][i];vis($(id),t,a,17.95,{dx:120,dy:0,inD:.45});$(id).classList.toggle('on',t>=a&&t<a+1.0)});
+ ['q0','q1','q2'].forEach((id,i)=>{const a=[18.89,20.89,24.47][i];const a0=[18.25,18.35,18.45][i];vis($(id),t,a0,28.35,{dx:120,dy:0,inD:.45});$(id).classList.toggle('on',t>=a)});
+ // drops
+ const dv=vis($('drops'),t,26.39,28.35,{dy:0,blur:0,scale0:1,inD:.2});
+ [0,1].forEach(i=>{const a=26.5+i*.45;const p=pr(t,a,.55);const d=$('d'+i);d.style.opacity=p>0?1:0;d.style.transform=`translateY(${(-160+160*eo(p)).toFixed(1)}px) scale(${(0.5+0.5*back(p)).toFixed(3)})`});
+ vis($('dl'),t,27.3,28.35,{scale0:.6});
+ // wisps: S1 + S5
+ const w1=pr(t,0.8,.8)*(1-pr(t,5.5,.35)),w5=pr(t,29.0,.6)*(1-pr(t,32.1,.35));
+ wisps(t,Math.max(w1,w5), w1>0? -120 : -300);
+ vis($('cB'),t,29.97,32.45,{scale0:.6,extra:'translateX(-50%)'});
+ SP.forEach(([x,y],i)=>{const el=$('sp'+i);el.style.left=x+'px';el.style.top=y+'px';const a=29.97+i*.12;const on=pr(t,a,.3)*(1-pr(t,32.1,.3));const tw=.55+.45*Math.sin((t-a)*6+i);el.style.opacity=(on*tw).toFixed(3);el.style.transform=`scale(${((0.3+0.7*back(pr(t,a,.4)))*(0.8+0.3*tw)).toFixed(3)}) rotate(${(t-a)*50}deg)`;el.style.visibility=on>0?'visible':'hidden'});
+ // S6
+ vis($('house'),t,32.53,37.4,{dy:60,scale0:.85,extra:fl(t,6,1.3)});
+ const hp=pr(t,34.36,.5);$('hh').style.transformOrigin='12px 15px';$('hh').style.transformBox='view-box';$('hh').setAttribute('transform',`translate(12 15) scale(${(0.2+0.8*back(hp)+0.06*Math.max(0,Math.sin((t-34.9)*7))*(t>34.9)).toFixed(3)}) translate(-12 -15)`);$('hh').style.opacity=hp>0?1:0;
+ vis($('cH1'),t,33.0,37.4,{scale0:.6,extra:'translateX(-50%)'});
+ vis($('cH2'),t,34.82,37.4,{scale0:.6,extra:'translateX(-50%)'});
+ // S7
+ vis($('bS'),t,37.5,43.9,{dy:50,inD:.5});vis($('bJ'),t,37.75,43.9,{dy:50,inD:.5});
+ $('bS').classList.toggle('on',t>=39.1);$('bJ').classList.toggle('on',t>=42.1);
+ const tp=$('tap');let tx=null;
+ if(t>38.5&&t<39.6){tx=[700,620,pr(t,38.5,.6),pr(t,39.1,.4)]}else if(t>41.5&&t<42.6){tx=[700,900,pr(t,41.5,.6),pr(t,42.1,.4)]}
+ if(tx){tp.style.visibility='visible';tp.style.left=tx[0]+'px';tp.style.top=(tx[1]+80*(1-eo(tx[2])))+'px';tp.style.opacity=(eo(tx[2])*(1-tx[3])).toFixed(3);tp.style.transform=`scale(${(1-0.25*Math.sin(Math.PI*tx[3])+1.2*tx[3]).toFixed(3)})`}else tp.style.visibility='hidden';
+ if(t>=39.1&&t<39.5)$('bS').style.transform+=` scale(${1-0.04*Math.sin(Math.PI*pr(t,39.1,.4))})`;
+ if(t>=42.1&&t<42.5)$('bJ').style.transform+=` scale(${1-0.04*Math.sin(Math.PI*pr(t,42.1,.4))})`;
+ // captions
+ CAPS.forEach((c,i)=>{const el=$('cap'+i);vis(el,t,c[0],c[1],{dy:22,inD:.32,outD:.2,scale0:1});const l2=el.querySelector('.l2wrap');const p=pr(t,c[0]+.18,.32);l2.style.opacity=p;l2.style.filter=`blur(${10*(1-eo(p))}px)`;l2.style.transform=`translateY(${16*(1-eo(p))}px)`});
+ // outro
+ vis($('biglogo'),t,OUT+.1,999,{dy:30,scale0:.85,inD:.6});
+ [['oA',.35],['oR',.45],['oC',.55],['oY',.65]].forEach(([id,d],i)=>vis($(id),t,OUT+d,999,{dy:80,scale0:.8,inD:.5,extra:fl(t,5,1.4,i)}));
+ vis($('oT'),t,OUT+.9,999,{scale0:.6,extra:'translateX(-50%)'});
+};
+render(0);
+</script></body></html>
