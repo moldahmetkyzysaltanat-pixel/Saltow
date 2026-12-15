@@ -7,7 +7,7 @@
 • видео жоқ жерлерде — таза моушн дизайн (күнтізбе, сағат, кофе, 5 000 ₸ санағыш, логотип).
 Қағаз-стикер стилі (ақ жиек) бірінші нұсқадан сақталған.
 Қолдануы: python3 tannur_invite.py <media_dir> <out.mp4>
-          (c2..c8.mov, n1.mp4, n2.mp4, p_prep/p_even/p_dewy.jpg, vo_fast.wav)   ONLY=1.0,9.0 — тест кадрлар
+          (c1..c8.mov, n2.mp4, money.jpg, p_prep/p_even/p_dewy/p_spray.jpg, vo_fast.wav)   ONLY=1.0,9.0 — тест кадрлар
 """
 import math
 import os
@@ -37,26 +37,29 @@ CREAM = (250, 242, 232)
 WHITE = (255, 255, 255)
 
 
+K = 1.12 / 1.22                 # сөз уақыттары 1.12× нұсқадан алынған; дауыс енді 1.22×
+
+
 def T(a):
-    """Озвучка уақыты → видео уақыты."""
-    return a + VO
+    """Озвучка уақыты (1.12× нұсқа бойынша) → видео уақыты."""
+    return a * K + VO
 
 
 # (басы, соңы, түрі, параметрлер) — түрі: md (моушн дизайн фоны), clip, img
 SCENES = [
     (0.0, T(2.20), "md", "wine"),
     (T(2.20), T(6.40), "md", "cream"),
-    (T(6.40), T(9.70), "clip", ("n2.mp4", 8.2, 14.6)),
-    (T(9.70), T(12.30), "clip", ("n1.mp4", 2.0, 7.1)),
-    (T(12.30), T(14.62), "imgs", ("p_prep.jpg", "p_even.jpg", "p_dewy.jpg")),
+    (T(6.40), T(8.60), "clip", ("n2.mp4", 8.2, 13.4)),
+    (T(8.60), T(12.36), "img", "money.jpg"),
+    (T(12.36), T(14.62), "imgs", ("p_prep.jpg", "p_even.jpg", "p_dewy.jpg", "p_spray.jpg")),
     (T(14.62), T(16.80), "clip", ("c1.mov", 9.5, 15.5)),
     (T(16.80), T(19.70), "clip", ("c2.mov", 0.0, 9.0)),
     (T(19.70), T(22.55), "clip", ("c3.mov", 9.0, 18.0)),
     (T(22.55), T(26.00), "clip", ("c8.mov", 2.0, 14.0)),
     (T(26.00), T(32.95), "md", "cream"),
-    (T(32.95), 38.2, "md", "wine"),
+    (T(32.95), T(35.9) + 2.2, "md", "wine"),
 ]
-TOTAL = 38.2
+TOTAL = T(35.9) + 2.2
 XF = 0.25                      # сахналар арасындағы жұмсақ ауысу
 
 
@@ -299,7 +302,7 @@ class Breakfast:
             put(cv, self.sub, 540, 860, min(1, u2 / 0.25), 0.85 + 0.15 * ease_back(u2 / 0.45))
         u3 = t - T(29.96)
         if u3 > 0:
-            v = int(round(5000 * ease_io(u3 / 0.9) / 50) * 50)
+            v = int(round(5500 * ease_io(u3 / 0.9) / 50) * 50)
             s = f"{v:,}".replace(",", " ") + " ₸"
             im = text(s, 200, WINE)
             put(cv, paper(im, 12), 540, 1130, min(1, u3 / 0.2), 0.85 + 0.15 * ease_back(u3 / 0.5))
@@ -354,10 +357,10 @@ def video_overlays():
     """Видео сахналарының үстіндегі стикерлер (жұмсақ, тыныш)."""
     S = []
     # Таннұрмен табыс
-    S += [Sticker(paper(label("Таннұрмен", 76, WHITE, WINE, F_XB)), T(7.24), T(12.25), 540, 330, -2, -1),
-          Sticker(paper(label("200–500", 150, RASP, WHITE, r=26)), T(8.68), T(12.3), 540, 500, -2),
-          Sticker(paper(label("мың ₸", 92, WHITE, RASP, r=22)), T(10.38), T(12.3), 760, 670, 3, 1),
-          Sticker(paper(label("таза маржа", 66, WINE, WHITE, F_XB, emo="💰")), T(11.46), T(12.3), 420, 800, -2, -1),
+    S += [Sticker(paper(label("Таннұрмен", 76, WHITE, WINE, F_XB)), T(7.24), T(12.25), 540, 260, -2, -1),
+          Sticker(paper(label("200–500", 150, RASP, WHITE, r=26)), T(8.68), T(12.3), 540, 420, -2),
+          Sticker(paper(label("мың ₸", 92, WHITE, RASP, r=22)), T(10.38), T(12.3), 760, 585, 3, 1),
+          Sticker(paper(label("таза маржа", 66, WINE, WHITE, F_XB, emo="💰")), T(11.46), T(12.3), 540, 1600, -2, -1),
           Sticker(paper(label("табыс табу жолын бөлісеміз", 50, WHITE, WINE, F_XB)), T(12.40), T(14.6), 540, 200,
                   1)]
     # Аппарат
@@ -391,44 +394,53 @@ class ClipReader:
         return self.last
 
 
-class Carousel:
-    """Өнім суреттері: бұлдыр фон + ортада карточка, жұмсақ сырғып ауысады."""
+class Collage:
+    """Өнім суреттері: кремді фонда 2×2 коллаж, карточкалар кезекпен жұмсақ шығады."""
+    POS = [(300, 640, -4), (790, 600, 3), (300, 1290, 3), (790, 1260, -3)]
 
     def __init__(self, files, a, b):
         self.a, self.b = a, b
-        self.cards, self.bgs = [], []
+        self.cards = []
         for f in files:
             im = Image.open(f"{SRC}/{f}").convert("RGB")
-            s = max(W / im.width, H / im.height)
-            bg = im.resize((int(im.width * s) + 1, int(im.height * s) + 1)).crop((0, 0, W, H))
-            self.bgs.append(np.asarray(bg.filter(ImageFilter.GaussianBlur(30))).astype(np.float32) * 0.8)
-            cw = 860
-            c = im.resize((cw, int(im.height * cw / im.width)), Image.LANCZOS)
-            if c.height > 1500:
-                c = c.resize((int(c.width * 1500 / c.height), 1500), Image.LANCZOS)
+            s = min(470 / im.width, 640 / im.height)
+            c = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
             m = Image.new("L", c.size, 0)
-            ImageDraw.Draw(m).rounded_rectangle((0, 0, c.width - 1, c.height - 1), 40, fill=255)
+            ImageDraw.Draw(m).rounded_rectangle((0, 0, c.width - 1, c.height - 1), 28, fill=255)
             c = c.convert("RGBA")
             c.putalpha(m)
-            self.cards.append(paper(c, 10, 0.55))
+            self.cards.append(paper(c, 9, 0.5))
 
     def frame(self, t):
-        n = len(self.cards)
-        u = (t - self.a) / (self.b - self.a) * n
-        i = min(n - 1, int(u))
-        f = u - i
-        bg = self.bgs[i]
-        if f > 0.8 and i < n - 1:
-            k = ease_io((f - 0.8) / 0.2)
-            bg = bg * (1 - k) + self.bgs[i + 1] * k
-        cv = Image.fromarray(bg.astype(np.uint8)).convert("RGBA")
-        if f <= 0.8 or i == n - 1:
-            put(cv, self.cards[i], 540, 960, 1.0, 1.0 + 0.03 * f)
-        else:                           # сырғу: ағымдағы солға кетеді, келесісі оңнан кіреді
-            k = ease_io((f - 0.8) / 0.2)
-            put(cv, self.cards[i], 540 - 1100 * k, 960, 1.0, 1.0 + 0.03 * f)
-            put(cv, self.cards[i + 1], 540 + 1100 * (1 - k), 960)
+        cv = md_bg("cream", t).resize((W, H), Image.BILINEAR)
+        u = t - self.a
+        for i, (card, (x, y, rot)) in enumerate(zip(self.cards, self.POS)):
+            q = u - 0.1 - i * 0.22
+            if q <= 0:
+                continue
+            k = ease(q / 0.45)
+            put(cv, card, x, y + 90 * (1 - k), min(1, q / 0.2), (0.85 + 0.15 * ease_back(q / 0.45)) * (1 + 0.012 * u),
+                rot * k)
         return np.asarray(cv.convert("RGB"))
+
+
+class KenBurns:
+    """Бір сурет: баяу жақындау."""
+
+    def __init__(self, f, a, b):
+        im = Image.open(f"{SRC}/{f}").convert("RGB")
+        s = max(W / im.width, H / im.height) * 1.12
+        self.im = im.resize((int(im.width * s), int(im.height * s)), Image.LANCZOS)
+        self.a, self.b = a, b
+
+    def frame(self, t):
+        k = ease_io((t - self.a) / (self.b - self.a))
+        z = 1.0 + 0.10 * k
+        cw, ch = self.im.width / 1.12 / z * 1.0, self.im.height / 1.12 / z
+        cw, ch = min(cw, self.im.width), min(ch, self.im.height)
+        x0 = (self.im.width - cw) / 2
+        y0 = (self.im.height - ch) * (0.55 - 0.1 * k)
+        return np.asarray(self.im.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch)))
 
 
 def sfx_track(path, els):
@@ -463,9 +475,9 @@ def main():
             cv = md_bg(arg, t).resize((W, H), Image.BILINEAR)
             md_scenes[si].draw(cv, t)
             return np.asarray(cv.convert("RGB"))
-        if kind == "imgs":
+        if kind in ("imgs", "img"):
             if si not in carousels:
-                carousels[si] = Carousel(arg, a, b)
+                carousels[si] = Collage(arg, a, b) if kind == "imgs" else KenBurns(arg, a, b)
             return carousels[si].frame(t)
         if si not in readers:
             readers[si] = ClipReader(arg[0], arg[1], arg[2], b - a + XF + 0.1)
