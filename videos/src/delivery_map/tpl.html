@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:420px;background:linear-gradient(to bottom,rgba(22,23,70,.78) 0,rgba(22,23,70,.35) 50%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1200px;width:1080px;height:720px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(22,23,70,.5) 40%,rgba(10,11,38,.88) 100%)}
+#logo{left:50%;top:54px;height:140px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:1470px;text-align:center}
+.l1{font-weight:800;font-size:56px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:52px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#161746;border:2px solid rgba(168,171,240,.45);box-shadow:0 10px 40px rgba(22,23,70,.6)}
+.chip{height:96px;border-radius:48px;padding:0 40px;background:#fff;color:#161746;font-weight:900;font-size:44px;display:flex;align-items:center;gap:16px;box-shadow:0 14px 34px rgba(0,0,0,.3);white-space:nowrap}
+.chip small{font-size:24px;font-weight:800;letter-spacing:.2em;color:#5A5DB8}
+#card{left:50px;top:236px;width:980px;height:610px;border-radius:44px;background:rgba(22,23,70,.86);border:2px solid rgba(168,171,240,.35);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+#cardhd{left:40px;top:30px;font-size:22px;font-weight:800;letter-spacing:.3em;color:#A8ABF0}
+#cardkz{right:40px;top:26px;font-size:30px;font-weight:900}
+#map{left:36px;top:96px;overflow:visible}
+.land{fill:rgba(255,255,255,.10);stroke:rgba(255,255,255,.75);stroke-width:2.2;stroke-linejoin:round}
+.route{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-dasharray:2 14}
+.glow{fill:none;stroke:rgba(168,171,240,.55);stroke-width:16;stroke-linecap:round}
+.pin{transform-box:fill-box;transform-origin:50% 100%}
+.lbl{height:64px;border-radius:32px;padding:0 26px;background:#fff;color:#161746;font-weight:900;font-size:34px;display:flex;align-items:center;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.lbl.navy{background:#161746;color:#fff;border:2px solid rgba(168,171,240,.6);font-size:28px;height:56px}
+.ring{fill:none;stroke:#fff;stroke-width:3}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:560px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1420px;text-align:center}
+#outtag .a{font-size:46px;font-weight:900}
+#outtag span{display:inline-block;margin-top:34px;font-size:38px;font-weight:800;padding:16px 36px;border-radius:30px;background:#fff;color:#161746}
+</style></head><body>
+<div id="topband" class="abs"></div><div id="botband" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<div id="ml" class="abs chip" style="left:0;top:300px"><small>AKSA</small>100 мл диффузор</div>
+<div id="card" class="abs">
+ <div id="cardhd" class="abs">ЖЕТКІЗУ КАРТАСЫ</div>
+ <div id="cardkz" class="abs">Қазақстан</div>
+ <svg id="map" class="abs" width="__W__" height="__H__" viewBox="0 0 __W__ __H__">
+  <defs>
+   <mask id="m1" maskUnits="userSpaceOnUse"><path id="mk1" fill="none" stroke="#fff" stroke-width="30"/></mask>
+   <mask id="m2" maskUnits="userSpaceOnUse"><path id="mk2" fill="none" stroke="#fff" stroke-width="30"/></mask>
+  </defs>
+  <g transform="scale(__S__)"><path class="land" d="__D__"/></g>
+  <path id="g1" class="glow" mask="url(#m1)"/><path id="r1" class="route" mask="url(#m1)"/>
+  <path id="g2" class="glow" mask="url(#m2)"/><path id="r2" class="route" mask="url(#m2)"/>
+  <g id="pins"></g>
+  <g id="truck"><circle r="26" fill="#fff"/>
+   <g transform="translate(-15,-11)" fill="none" stroke="#161746" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M1 2h17v14H1z"/><path d="M18 7h6l5 5v4H18z"/><circle cx="7" cy="18" r="3" fill="#fff"/><circle cx="23" cy="18" r="3" fill="#fff"/></g></g>
+ </svg>
+ <div id="lA" class="abs lbl navy">Алматы · ZamZam</div>
+ <div id="lS" class="abs lbl">Шу</div>
+ <div id="lP" class="abs lbl">Павлодар</div>
+ <div id="lP2" class="abs lbl navy">2 дүкен</div>
+</div>
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<div id="outtag" class="abs"><div class="a">Қазақстан бойынша жеткізу</div><span>@zamzam_muslim_products</span></div>
+<script>
+const S=__S__, C=__C__;
+const P=k=>[C[k][0]*S,C[k][1]*S];
+const CAPS=[[0.05,3.45,'Осы 100 мл-лік','диффузорларымыздан'],[3.5,6.05,'Шу қаласына','тапсырыс алып жатыр'],[6.15,7.62,'Міне,','Павлодар қаласына'],[7.66,11.6,'Осындағы екі дүкенге','тапсырыс жинап жатыр']];
+const OUT=12.45, T1=3.54, T2=6.46;
+const $=id=>document.getElementById(id);
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;$('caps').appendChild(d)});
+const cl=x=>Math.max(0,Math.min(1,x));const eo=x=>1-Math.pow(1-x,4);const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=26,dx=0,blur=14,scale0=1,inD=.4,outD=.28,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.visibility=op<=0.001?'hidden':'visible';return op;}
+// routes
+function curve(a,b,bend){const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1];const L=Math.hypot(dx,dy);
+ const c=[mx-dy/L*bend*L,my+dx/L*bend*L];return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`}
+const A=P('Алматы'),SH=P('Шу'),PV=P('Павлодар');
+const d1=curve(A,SH,.45),d2=curve(A,PV,-.22);
+['r1','g1','mk1'].forEach(i=>$(i).setAttribute('d',d1));['r2','g2','mk2'].forEach(i=>$(i).setAttribute('d',d2));
+const L1=$('mk1').getTotalLength(),L2=$('mk2').getTotalLength();
+// pins
+const NS='http://www.w3.org/2000/svg';
+function mkpin(id,p,col){const g=document.createElementNS(NS,'g');g.id=id;g.setAttribute('transform',`translate(${p[0]},${p[1]})`);
+ g.innerHTML=`<circle class="ring" id="${id}r" r="10"/><g id="${id}b"><path d="M0 0 C-6 -14 -22 -24 -22 -40 A22 22 0 1 1 22 -40 C22 -24 6 -14 0 0Z" fill="${col}" stroke="#fff" stroke-width="3"/><circle cy="-40" r="8" fill="${col=='#fff'?'#161746':'#fff'}"/></g>`;$('pins').appendChild(g);return g}
+mkpin('pA',A,'#A8ABF0');mkpin('pS',SH,'#fff');mkpin('pP',PV,'#fff');
+const mapEl=$('map');const MX=36,MY=96;
+function place(el,p,ox,oy){el.style.left=(MX+p[0]+ox)+'px';el.style.top=(MY+p[1]+oy)+'px'}
+place($('lA'),A,-150,18);place($("lS"),SH,-120,-118);place($('lP'),PV,40,-80);place($('lP2'),PV,40,-8);
+function pinAnim(id,t,a){const q=pr(t,a,.5);const b=$(id+'b');const s=q<=0?0:back(q);
+ b.setAttribute('transform',`translate(0,${(-30*(1-eo(q))).toFixed(1)}) scale(${s.toFixed(3)})`);b.style.opacity=q>0?1:0;
+ const rr=$(id+'r');const k=((t-a)%1.4+1.4)%1.4/1.4;rr.setAttribute('r',(10+50*k).toFixed(1));rr.style.opacity=t>=a?(0.9*(1-k)).toFixed(3):0}
+window.render=function(t){
+ const outro=pr(t,OUT,.45);
+ $('topband').style.opacity=1-outro;$('botband').style.opacity=1-outro;
+ vis($('logo'),t,0,999,{dy:-10,blur:16,scale0:.92,inD:.6,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ // 100 ml chip
+ const ml=$('ml');vis(ml,t,0.44,3.15,{dy:0,scale0:.4,inD:.45});ml.style.left=((1080-ml.offsetWidth)/2)+'px';
+ // card
+ vis($('card'),t,3.05,OUT+.1,{dy:60,scale0:.9,inD:.5});
+ pinAnim('pA',t,3.3);
+ const p1=eio(pr(t,T1,.75)),p2=eio(pr(t,T2,1.2));
+ $('mk1').setAttribute('stroke-dasharray',`${L1} ${L1}`);$('mk1').setAttribute('stroke-dashoffset',(L1*(1-p1)).toFixed(1));
+ $('mk2').setAttribute('stroke-dasharray',`${L2} ${L2}`);$('mk2').setAttribute('stroke-dashoffset',(L2*(1-p2)).toFixed(1));
+ ['r1','r2'].forEach(i=>$(i).setAttribute('stroke-dashoffset',(-t*30).toFixed(1)));
+ pinAnim('pS',t,T1+.6);pinAnim('pP',t,T2+1.05);
+ vis($('lA'),t,3.45,999,{dy:16,scale0:.7,inD:.35});
+ vis($('lS'),t,T1+.7,999,{dy:16,scale0:.6,inD:.35});
+ vis($('lP'),t,T2+1.15,999,{dy:16,scale0:.6,inD:.35});
+ vis($('lP2'),t,8.3,999,{dy:16,scale0:.6,inD:.35});
+ // truck
+ const tr=$('truck');let pt=null,op=0;
+ if(t>=T1&&t<T1+1.2){pt=$('mk1').getPointAtLength(L1*p1);op=pr(t,T1,.15)*(1-pr(t,T1+.85,.3))}
+ else if(t>=T2&&t<T2+1.7){pt=$('mk2').getPointAtLength(L2*p2);op=pr(t,T2,.15)*(1-pr(t,T2+1.3,.35))}
+ if(pt){tr.setAttribute('transform',`translate(${pt.x.toFixed(1)},${(pt.y-4).toFixed(1)})`)}
+ tr.style.opacity=op.toFixed(3);
+ // focus zoom on map
+ const zoom=1+0.05*eio(pr(t,T2,1.2))-0.05*eio(pr(t,T2-.5,.5))*0;
+ mapEl.style.transform=`scale(${zoom.toFixed(4)})`;mapEl.style.transformOrigin='70% 50%';
+ // captions
+ CAPS.forEach((c,i)=>vis($('cap'+i),t,c[0],c[1],{dy:30,inD:.35}));
+ // outro
+ const v=$('veil');v.style.opacity=(outro*.97).toFixed(3);v.style.visibility=outro>0?'visible':'hidden';
+ vis($('biglogo'),t,OUT+.25,999,{dy:30,scale0:.8,inD:.6});
+ vis($('outtag'),t,OUT+.55,999,{dy:40,inD:.5});
+};
+</script></body></html>
