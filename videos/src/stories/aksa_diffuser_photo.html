@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;background:#161746}
+.abs{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 30%,#2B2D8A 0,#161746 45%,#0A0B26 100%)}
+#logo{left:50%;top:150px;height:110px;transform:translateX(-50%)}
+.ph{left:70px;width:940px;border-radius:48px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5);border:4px solid rgba(255,255,255,.9)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.eb{display:inline-flex;align-items:center;height:60px;border-radius:30px;padding:0 28px;background:#fff;color:#161746;font-weight:800;font-size:24px;letter-spacing:.2em;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.ebw{left:0;width:1080px;text-align:center}
+.h{left:0;width:1080px;text-align:center;font-weight:900;font-size:64px;line-height:1.08;letter-spacing:-.5px}
+.h .pill{display:inline-block;background:#fff;color:#161746;border-radius:20px;padding:0 18px 6px}
+.sub{left:0;width:1080px;text-align:center;font-weight:600;font-size:34px;line-height:1.35;color:#D9DAF8}
+.rows{left:90px;width:900px;display:flex;flex-direction:column;gap:16px}
+.r{height:96px;border-radius:28px;background:#fff;color:#161746;display:flex;align-items:center;gap:22px;padding:0 24px}
+.r .n{width:62px;height:62px;border-radius:18px;background:#161746;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:32px;flex:none}
+.r .n svg{width:38px;height:38px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.r .t{font-size:34px;font-weight:800}
+.r .s{font-size:24px;font-weight:600;color:#5B5E9E}
+.grid{left:90px;width:900px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.g{height:150px;border-radius:28px;background:#fff;color:#161746;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-weight:800;font-size:27px;text-align:center;line-height:1.1}
+.g svg{width:54px;height:54px;stroke:#161746;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sizes{left:70px;width:940px;display:flex;gap:14px}
+.sz{flex:1;height:250px;border-radius:30px;background:#fff;color:#161746;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.sz .v{font-size:70px;font-weight:900;line-height:1}.sz .u{font-size:24px;font-weight:800;letter-spacing:.2em}
+.sz .d{font-size:19px;font-weight:700;color:#5B5E9E;margin-top:10px;text-align:center;line-height:1.25}
+.cta{left:50%;transform:translateX(-50%);height:130px;border-radius:65px;background:#25D366;display:flex;align-items:center;gap:20px;padding:0 50px 0 34px;font-size:48px;font-weight:800;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cta svg{width:74px;height:74px}
+.badge{height:64px;border-radius:32px;background:#161746;color:#fff;font-weight:800;font-size:26px;letter-spacing:.14em;display:inline-flex;align-items:center;padding:0 26px;border:3px solid #fff}
+.story{display:none}
+</style></head><body>
+<div id="bg" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+
+<div id="s1" class="story">
+ <div class="abs ph" style="top:300px;height:900px"><img src="ph/wide.jpg" style="object-position:50% 62%"></div>
+ <div class="abs" style="left:110px;top:340px"><span class="badge">AKSA · ДИФФУЗОР</span></div>
+ <div class="abs h" style="top:1250px">Үйге кірген сәтте<br><span class="pill">жұпар иіс</span> қарсы алса?</div>
+ <div class="abs sub" style="top:1440px">Қонақ бірінші байқайтын нәрсе —<br>үйдің иісі. Ол есте ұзақ қалады.</div>
+</div>
+
+<div id="s2" class="story">
+ <div class="abs ph" style="top:300px;height:700px"><img src="ph/cherry.jpg" style="object-position:50% 45%"></div>
+ <div class="abs ebw" style="top:1040px"><span class="eb">ДИФФУЗОР ДЕГЕН НЕ?</span></div>
+ <div class="abs h" style="top:1125px;font-size:56px">Отсыз, электрсіз — <span class="pill">тұрақты иіс</span></div>
+ <div class="abs rows" style="top:1225px">
+  <div class="r"><div class="n">1</div><div class="t">Бөтелкеде — хош иісті сұйықтық</div></div>
+  <div class="r"><div class="n">2</div><div class="t">Таяқшалар оны сіңіреді</div></div>
+  <div class="r"><div class="n">3</div><div><div class="t">Иіс бөлмеге таралады</div><div class="s">күні-түні, өзінен-өзі</div></div></div>
+ </div>
+</div>
+
+<div id="s3" class="story">
+ <div class="abs ph" style="top:300px;height:560px"><img src="ph/green.jpg" style="object-position:50% 55%"></div>
+ <div class="abs ebw" style="top:900px"><span class="eb">НЕГЕ ДИФФУЗОР?</span></div>
+ <div class="abs h" style="top:985px;font-size:56px">Жайлылықтың <span class="pill">5 себебі</span></div>
+ <div class="abs rows" style="top:1085px;gap:12px">
+  <div class="r" style="height:90px"><div class="n"><svg viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8.5a4 4 0 0 1-8 0C8 9 10 8 12 3z"/><path d="M4 4l16 16"/></svg></div><div><div class="t">Қауіпсіз</div><div class="s">от та, ток та керек емес</div></div></div>
+  <div class="r" style="height:90px"><div class="n"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div><div><div class="t">Ұзаққа жетеді</div><div class="s">күн сайын бүркудің қажеті жоқ</div></div></div>
+  <div class="r" style="height:90px"><div class="n"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></div><div><div class="t">Интерьерді әрлейді</div><div class="s">сөреде де әдемі тұрады</div></div></div>
+  <div class="r" style="height:90px"><div class="n"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><div><div class="t">Түркия · Халал</div><div class="s">сапасы тексерілген AKSA</div></div></div>
+  <div class="r" style="height:90px"><div class="n"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="2"/><path d="M3 9h18v3.5H3zM12 9v11.5M12 9C10 5 6.5 5.5 7.5 7.5 8.3 9 12 9 12 9zm0 0c2-4 5.5-3.5 4.5-1.5C15.7 9 12 9 12 9z"/></svg></div><div><div class="t">Сыйлыққа тамаша</div><div class="s">әдемі қорабымен дайын</div></div></div>
+ </div>
+</div>
+
+<div id="s4" class="story">
+ <div class="abs ph" style="top:300px;height:700px"><img src="ph/honey.jpg" style="object-position:50% 55%"></div>
+ <div class="abs ebw" style="top:1040px"><span class="eb">ҚАЙДА ҚОЯДЫ?</span></div>
+ <div class="abs h" style="top:1125px;font-size:56px">Кез келген <span class="pill">бөлмеге</span></div>
+ <div class="abs grid" style="top:1230px">
+  <div class="g"><svg viewBox="0 0 24 24"><path d="M3 11L12 3.5 21 11"/><path d="M5.5 9.5V20.5h13V9.5"/><path d="M10 20.5v-6h4v6"/></svg>Қонақ бөлме</div>
+  <div class="g"><svg viewBox="0 0 24 24"><path d="M3 18V8M3 14h18v4M21 18v-4a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="11" r="1.8"/></svg>Жатын бөлме</div>
+  <div class="g"><svg viewBox="0 0 24 24"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18"/><circle cx="14.5" cy="12" r="1"/></svg>Кіре беріс</div>
+  <div class="g"><svg viewBox="0 0 24 24"><path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/></svg>Жуынатын<br>бөлме</div>
+  <div class="g"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Кеңсе</div>
+  <div class="g"><svg viewBox="0 0 24 24"><path d="M4 10v10h16V10"/><path d="M2.5 10L5 4h14l2.5 6z"/><path d="M9.5 20v-5h5v5"/></svg>Дүкен</div>
+ </div>
+</div>
+
+<div id="s5" class="story">
+ <div class="abs ph" style="top:300px;height:880px"><img src="ph/set.jpg" style="object-position:50% 52%"></div>
+ <div class="abs ebw" style="top:1220px"><span class="eb">ӨЗІҢІЗГЕ ЛАЙЫҚТЫСЫН ТАҢДАҢЫЗ</span></div>
+ <div class="abs h" style="top:1305px;font-size:56px">4 түрлі <span class="pill">көлем</span></div>
+ <div class="abs sizes" style="top:1400px">
+  <div class="sz"><div class="v">50</div><div class="u">МЛ</div><div class="d">АҚ ҚОРАП</div></div>
+  <div class="sz"><div class="v">100</div><div class="u">МЛ</div><div class="d">ОРТАША<br>ҚАРА</div></div>
+  <div class="sz"><div class="v">120</div><div class="u">МЛ</div><div class="d">ҮЛКЕН<br>ҚАРА</div></div>
+  <div class="sz"><div class="v">125</div><div class="u">МЛ</div><div class="d">LAST CHERRY<br>VANILLA</div></div>
+ </div>
+</div>
+
+<div id="s6" class="story">
+ <div class="abs ph" style="top:300px;height:700px"><img src="ph/reeds.jpg" style="object-position:50% 50%"></div>
+ <div class="abs ebw" style="top:1040px"><span class="eb">ҚАЛАЙ ҚОЛДАНАДЫ?</span></div>
+ <div class="abs h" style="top:1125px;font-size:56px">Небәрі <span class="pill">3 қадам</span></div>
+ <div class="abs rows" style="top:1225px">
+  <div class="r"><div class="n">1</div><div class="t">Қақпағын ашыңыз</div></div>
+  <div class="r"><div class="n">2</div><div class="t">Таяқшаларды салыңыз</div></div>
+  <div class="r"><div class="n">3</div><div><div class="t">Иісі күшейсін десеңіз —</div><div class="s">таяқшаларды аударып қойыңыз</div></div></div>
+ </div>
+</div>
+
+<div id="s7" class="story">
+ <div class="abs ph" style="top:300px;height:760px"><img src="ph/white.jpg" style="object-position:50% 42%"></div>
+ <div class="abs h" style="top:1100px;font-size:62px">Үйіңізге <span class="pill">жайлылық</span><br>сыйлаңыз</div>
+ <div class="abs sub" style="top:1270px;font-size:30px">Иісін таңдауға көмектесеміз · Қазақстан бойынша жеткізу</div>
+ <div class="abs cta" style="top:1350px"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#fff"/><path d="M8.6 7.5c.3-.6.6-.6 1-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.9 1.2 1.7 2 2.3.6.5 1.2.8 1.6 1 .3.1.5.1.7-.1l.8-1c.2-.3.4-.3.7-.2l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-1 1.8-.7.5-1.7.6-2.9.2-1.5-.5-3-1.5-4.2-2.8-1.1-1.2-2-2.6-2.3-3.8-.3-1.1-.1-2 .5-2.7z" fill="#25D366"/></svg>Тапсырыс беру</div>
+ <div class="abs sub" style="top:1505px;font-size:28px;font-weight:700">Профильдегі сілтеме · @zamzam_muslim_products</div>
+</div>
+<script>const S=+(location.hash.replace('#','')||1);document.getElementById('s'+S).style.display='block';</script>
+</body></html>
