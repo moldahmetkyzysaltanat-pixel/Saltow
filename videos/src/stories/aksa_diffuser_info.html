@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;background:#161746}
+.abs{position:absolute}
+.bgimg{left:0;top:0;width:1080px;height:1260px;object-fit:cover}
+.fade{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,rgba(22,23,70,.55) 0,rgba(22,23,70,0) 18%,rgba(22,23,70,0) 44%,rgba(22,23,70,.85) 62%,#161746 70%,#0E0F33 100%)}
+#logo{left:50%;top:150px;height:110px;transform:translateX(-50%);filter:drop-shadow(0 4px 16px rgba(0,0,0,.4))}
+.num{left:70px;top:850px;font-size:26px;font-weight:800;letter-spacing:.25em;color:#161746;background:#fff;border-radius:22px;padding:8px 20px}
+.h{left:70px;width:940px;top:910px;font-weight:900;font-size:76px;line-height:1.04;letter-spacing:-1px}
+.h em{font-style:normal;color:#161746;background:#fff;border-radius:18px;padding:0 16px 4px;display:inline-block}
+.p{left:70px;width:940px;font-weight:600;font-size:36px;line-height:1.38;color:#DCDDF9}
+.list{left:70px;width:940px;display:flex;flex-direction:column;gap:14px}
+.li{display:flex;align-items:center;gap:20px;min-height:92px;border-radius:26px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);padding:12px 24px}
+.li .k{flex:none;min-width:62px;height:62px;border-radius:18px;background:#fff;color:#161746;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:28px;padding:0 12px}
+.li .t{font-size:32px;font-weight:800;line-height:1.15}
+.li .s{font-size:25px;font-weight:600;color:#BFC1F2;margin-top:2px}
+.cmp{left:70px;width:940px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.col{border-radius:28px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.14);padding:22px 18px;text-align:center}
+.col.win{background:#fff;color:#161746;border-color:#fff}
+.col .n{font-size:34px;font-weight:900;margin-bottom:14px}
+.col .r{font-size:26px;font-weight:700;line-height:1.3;padding:10px 0;border-top:1px solid rgba(255,255,255,.18)}
+.col.win .r{border-top-color:rgba(22,23,70,.15)}
+.cta{left:70px;height:130px;border-radius:65px;background:#25D366;display:flex;align-items:center;gap:20px;padding:0 50px 0 34px;font-size:46px;font-weight:800;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cta svg{width:72px;height:72px}
+.thumbs{display:flex;gap:14px}
+.th{width:120px;height:120px;border-radius:24px;overflow:hidden;border:3px solid #fff}
+.th img{width:100%;height:100%;object-fit:cover}
+.src{left:0;width:1080px;bottom:40px;text-align:center;font-size:16px;color:rgba(255,255,255,.35)}
+.story{display:none}
+.story > .abs:not(.bgimg):not(.fade){margin-top:80px}
+</style></head><body>
+
+<div id="s1" class="story">
+ <img class="abs bgimg" src="img/1.jpg"><div class="abs fade"></div>
+ <div class="abs num">01 · ИІС ПЕН ЕСТЕЛІК</div>
+ <div class="abs h">Иіс — <em>естеліктің</em><br>кілті</div>
+ <div class="abs p" style="top:1130px">Иіс сезу мидың эмоция мен есте сақтауға жауапты бөлігімен тікелей байланысты.</div>
+ <div class="abs p" style="top:1330px;color:#fff;font-weight:800">Сондықтан бір иіс бізді бірден балалық шаққа, әжеміздің үйіне апарады.</div>
+</div>
+
+<div id="s2" class="story">
+ <img class="abs bgimg" src="img/2.jpg"><div class="abs fade"></div>
+ <div class="abs num">02 · БІРІНШІ ӘСЕР</div>
+ <div class="abs h" style="font-size:66px">Үйдің иісі —<br><em>визит карточкасы</em></div>
+ <div class="abs p" style="top:1110px">Қонақ есікті ашқан сәтте үй туралы ой түйеді. Таза, жағымды иіс — ұқыптылық пен қонақжайлылықтың белгісі.</div>
+ <div class="abs p" style="top:1340px;color:#fff;font-weight:800">Ал диффузор бұл әсерді күні-түні сақтайды.</div>
+</div>
+
+<div id="s3" class="story">
+ <img class="abs bgimg" src="img/3.jpg"><div class="abs fade"></div>
+ <div class="abs num">03 · ИІС ЗОНАЛАРЫ</div>
+ <div class="abs h" style="top:900px;font-size:68px">Әр бөлмеге — <em>өз иісі</em></div>
+ <div class="abs list" style="top:1010px">
+  <div class="li"><div class="k">🚪</div><div><div class="t">Кіре беріс — Jasmine, White Lily</div><div class="s">гүлді, жылы қарсы алу</div></div></div>
+  <div class="li"><div class="k">🛋</div><div><div class="t">Қонақ бөлме — Last Cherry</div><div class="s">жарқын, есте қалатын</div></div></div>
+  <div class="li"><div class="k">🌙</div><div><div class="t">Жатын бөлме — Vanilla</div><div class="s">жұмсақ, тыныштандыратын</div></div></div>
+  <div class="li"><div class="k">🍵</div><div><div class="t">Ас үй — Green Tea</div><div class="s">сергек, таза</div></div></div>
+  <div class="li"><div class="k">🌼</div><div><div class="t">Жуынатын бөлме — Honeysuckle</div><div class="s">жеңіл, гүлді</div></div></div>
+ </div>
+</div>
+
+<div id="s4" class="story">
+ <img class="abs bgimg" src="img/4.jpg"><div class="abs fade"></div>
+ <div class="abs num">04 · САЛЫСТЫРАЙЫҚ</div>
+ <div class="abs h" style="font-size:68px">Неге <em>диффузор</em>?</div>
+ <div class="abs cmp" style="top:1060px">
+  <div class="col"><div class="n">Спрей</div><div class="r">Иісі тез ұшады</div><div class="r">Күнде бүрку керек</div><div class="r">Ауада бір сәт</div></div>
+  <div class="col"><div class="n">Шам</div><div class="r">От — бақылау керек</div><div class="r">Тек жанғанда</div><div class="r">Түнде сөндіру керек</div></div>
+  <div class="col win"><div class="n">Диффузор</div><div class="r">Күні-түні тұрақты</div><div class="r">Отсыз, тоқсыз</div><div class="r">Бір қойсаңыз болды</div></div>
+ </div>
+</div>
+
+<div id="s5" class="story">
+ <img class="abs bgimg" src="img/5.jpg"><div class="abs fade"></div>
+ <div class="abs num">05 · КЕҢЕС</div>
+ <div class="abs h" style="font-size:68px">Иісі ұзақ сақталу үшін</div>
+ <div class="abs list" style="top:1010px">
+  <div class="li"><div class="k">1</div><div><div class="t">Күн сәулесі мен батареядан алыс қойыңыз</div><div class="s">жылуда сұйықтық тез буланады</div></div></div>
+  <div class="li"><div class="k">2</div><div><div class="t">Ауа қозғалатын жерге қойыңыз</div><div class="s">есік жаны, дәліз — иіс жақсы таралады</div></div></div>
+  <div class="li"><div class="k">3</div><div><div class="t">Таяқша санымен реттеңіз</div><div class="s">көп таяқша — күшті, аз — жұмсақ иіс</div></div></div>
+  <div class="li"><div class="k">4</div><div><div class="t">Анда-санда таяқшаларды аударыңыз</div><div class="s">иіс қайта сергиді</div></div></div>
+ </div>
+</div>
+
+<div id="s6" class="story">
+ <img class="abs bgimg" src="img/6.jpg"><div class="abs fade"></div>
+ <div class="abs num">06 · СЫЙЛЫҚ ИДЕЯСЫ</div>
+ <div class="abs h" style="font-size:60px">Не сыйларын білмесеңіз —<br><em>диффузор</em></div>
+ <div class="abs list" style="top:1120px">
+  <div class="li"><div class="k">🏠</div><div class="t">Жаңа үйге кіргенде</div></div>
+  <div class="li"><div class="k">💐</div><div class="t">Анаға, апаға, жақын досқа</div></div>
+  <div class="li"><div class="k">💼</div><div class="t">Әріптеске, ұстазға</div></div>
+ </div>
+ <div class="abs p" style="top:1470px;font-size:30px">Әдемі қорабымен дайын · кез келген интерьерге жарасады</div>
+</div>
+
+<div id="s7" class="story">
+ <img class="abs bgimg" src="img/7.jpg"><div class="abs fade"></div>
+ <div class="abs num">ZAMZAM · AKSA</div>
+ <div class="abs h">Үйіңіздің <em>иісін</em><br>бірге таңдайық</div>
+ <div class="abs p" style="top:1130px">Түркияда жасалған · Халал · 50 / 100 / 120 / 125 мл<br>Алматы · Қазақстан бойынша жеткізу</div>
+ <div class="abs cta" style="top:1310px"><svg viewBox="0 0 24 24"><path d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5z" fill="#fff"/><path d="M8.6 7.5c.3-.6.6-.6 1-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.5.9 1.2 1.7 2 2.3.6.5 1.2.8 1.6 1 .3.1.5.1.7-.1l.8-1c.2-.3.4-.3.7-.2l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-1 1.8-.7.5-1.7.6-2.9.2-1.5-.5-3-1.5-4.2-2.8-1.1-1.2-2-2.6-2.3-3.8-.3-1.1-.1-2 .5-2.7z" fill="#25D366"/></svg>WhatsApp-қа жазу</div>
+ <div class="abs p" style="top:1480px;font-size:28px;font-weight:700">Профильдегі сілтеме · @zamzam_muslim_products</div>
+</div>
+
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<script>const S=+(location.hash.replace('#','')||1);document.getElementById('s'+S).style.display='block';</script>
+</body></html>
