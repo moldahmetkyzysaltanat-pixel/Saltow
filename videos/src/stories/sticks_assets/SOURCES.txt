@@ -1,0 +1,2 @@
+Interior backgrounds: Hugging Face dataset nryn21/interior (Apache-2.0).
+Bottle cutouts: from ZamZam's own AKSA banners.
