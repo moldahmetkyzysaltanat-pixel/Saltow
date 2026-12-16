@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden;font-family:M,sans-serif;color:#fff}
+.abs{position:absolute}
+#topband{left:0;top:0;width:1080px;height:640px;background:linear-gradient(to bottom,rgba(22,23,70,.86) 0,rgba(22,23,70,.6) 45%,rgba(22,23,70,0) 100%)}
+#botband{left:0;top:1560px;width:1080px;height:360px;background:linear-gradient(to bottom,rgba(22,23,70,0) 0,rgba(10,11,38,.55) 100%)}
+#logo{left:50%;top:48px;height:120px;transform:translateX(-50%);filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.cap{left:0;width:1080px;top:218px;text-align:center}
+.l1{font-weight:800;font-size:52px;line-height:1.15;letter-spacing:-.5px;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.l2wrap{margin-top:16px}
+.l2{display:inline-block;font-weight:800;font-size:50px;line-height:1.1;padding:14px 34px 18px;border-radius:26px;background:#fff;color:#161746;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.card{border-radius:34px;background:rgba(22,23,70,.88);border:2px solid rgba(168,171,240,.4);box-shadow:0 18px 50px rgba(0,0,0,.35);display:flex;align-items:center;padding:22px 34px 22px 22px;gap:22px;white-space:nowrap}
+.card.w{background:#fff;color:#161746;border-color:#fff}
+.ico{width:84px;height:84px;border-radius:24px;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.card.w .ico{background:#161746}
+.ico svg{width:50px;height:50px;stroke:#161746;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card.w .ico svg{stroke:#fff}
+.eb{font-size:20px;font-weight:800;letter-spacing:.26em;color:#A8ABF0}
+.card.w .eb{color:#5A5DB8}
+.tt{font-size:40px;font-weight:800;margin-top:4px}
+.L{left:56px}
+.strike{position:absolute;left:120px;top:50%;height:6px;background:#ff5a6e;border-radius:3px}
+.mark{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:900;flex:none;margin-left:6px}
+#meter{left:56px;top:660px;width:560px;padding:28px 34px}
+#meter .bar{margin-top:18px;height:34px;border-radius:17px;background:rgba(255,255,255,.15);overflow:hidden}
+#meter .fill{height:100%;width:0;border-radius:17px;background:linear-gradient(90deg,#A8ABF0,#fff)}
+#sticks{margin-top:20px;height:110px;display:flex;align-items:flex-end;gap:14px}
+.st{width:10px;height:110px;border-radius:5px;background:#fff;transform-origin:50% 100%}
+#mlabel{margin-top:16px;font-size:38px;font-weight:800}
+#week{left:56px;top:680px;padding:28px 34px;flex-direction:column;align-items:flex-start;gap:20px}
+#days{display:flex;gap:12px}
+.dy{width:58px;height:58px;border-radius:18px;background:rgba(255,255,255,.12);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;color:#A8ABF0}
+.dy.on{background:#fff;color:#161746}
+#save{left:50%;top:700px;width:300px;height:300px;margin-left:-150px;border-radius:80px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#save svg{width:150px;height:150px}
+#flipico svg{transform-origin:50% 50%}
+#wa{left:50%;top:1000px;height:130px;border-radius:65px;background:#25D366;color:#fff;display:flex;align-items:center;gap:22px;padding:0 50px 0 34px;font-size:48px;font-weight:800;white-space:nowrap;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+#wa svg{width:74px;height:74px}
+.tap{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.5);border:4px solid #fff}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(59,63,184,.92) 0,rgba(22,23,70,.95) 45%,rgba(7,8,26,.98) 100%)}
+#biglogo{left:50%;top:560px;width:600px;margin-left:-300px}
+#outtag{left:0;width:1080px;top:1420px;text-align:center}
+#outtag .a{font-size:44px;font-weight:900}
+#outtag span{display:inline-block;margin-top:30px;font-size:38px;font-weight:800;padding:16px 36px;border-radius:30px;background:#fff;color:#161746}
+</style></head><body>
+<div id="topband" class="abs"></div><div id="botband" class="abs"></div>
+<div id="flash" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-white.png">
+<!-- 1: week -->
+<div id="c1a" class="abs card L" style="top:640px"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><div class="eb">1 АПТАДАН КЕЙІН</div><div class="tt">Иіс әлсіреді ме?</div></div></div>
+<!-- 2: compare -->
+<div id="c2a" class="abs card L" style="top:640px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 3h6v3l2 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V9l2-3z"/></svg></div><div class="tt" style="margin:0;opacity:.6">Диффузор</div><div class="mark" style="background:#ff5a6e">✕</div><div id="strk" class="strike"></div></div>
+<div id="c2b" class="abs card w L" style="top:800px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M7 21L10 3M12 21V3M17 21L14 3"/></svg></div><div class="tt" style="margin:0">Таяқшаларда</div><div class="mark" style="background:#161746;color:#fff">✓</div></div>
+<!-- 3: steps -->
+<div id="c3a" class="abs card L" style="top:640px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21V8M8 12l4-4 4 4M12 3v1"/></svg></div><div><div class="eb">1-ҚАДАМ</div><div class="tt">Иісті сіңіреді</div></div></div>
+<div id="c3b" class="abs card w L" style="top:800px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 12m-2 0a2 2 0 1 0 4 0a2 2 0 1 0-4 0M6.5 6.5a8 8 0 0 0 0 11M17.5 6.5a8 8 0 0 1 0 11M3.5 3.5a12 12 0 0 0 0 17M20.5 3.5a12 12 0 0 1 0 17"/></svg></div><div><div class="eb">2-ҚАДАМ</div><div class="tt">Бөлмеге таратады</div></div></div>
+<!-- 4: meter -->
+<div id="meter" class="abs card" style="flex-direction:column;align-items:stretch">
+ <div class="eb">ИІС КҮШІ</div><div class="bar"><div id="fill" class="fill"></div></div>
+ <div id="sticks"></div><div id="mlabel"></div></div>
+<!-- 5: rooms -->
+<div id="c5a" class="abs card L" style="top:640px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 11l10-8 10 8M5 9v12h14V9"/><path d="M10 21v-6h4v6"/></svg></div><div><div class="eb">ҮЛКЕН БӨЛМЕ</div><div class="tt">Барлық таяқша</div></div></div>
+<div id="c5b" class="abs card w L" style="top:800px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M5 12l7-6 7 6M7 11v9h10v-9"/></svg></div><div><div class="eb">КІШКЕНТАЙ БӨЛМЕ</div><div class="tt">2 таяқша жетеді</div></div></div>
+<!-- 6: flip -->
+<div id="c6a" class="abs card L" style="top:640px"><div id="flipico" class="ico"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/></svg></div><div><div class="eb">ИІС ӘЛСІРЕСЕ</div><div class="tt">Таяқшаны аударыңыз</div></div></div>
+<div id="c6b" class="abs card w L" style="top:800px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.2 5.6L20 9.3l-4.5 3.9L17 19l-5-3.1L7 19l1.5-5.8L4 9.3l5.8-.7z"/></svg></div><div class="tt" style="margin:0">Иіс қайта ашылады</div></div>
+<!-- 7: week -->
+<div id="week" class="abs card"><div class="eb">ЖЕТКІЛІКТІ</div><div id="days"></div><div class="tt" style="margin:0">Аптасына 1 рет</div></div>
+<!-- 8: save + shop -->
+<div id="save" class="abs"><svg viewBox="0 0 24 24"><path id="bm" d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="#161746" stroke-width="1.8" stroke-linejoin="round"/></svg></div>
+<div id="c8a" class="abs card w L" style="top:640px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v2a3 3 0 0 1-6 0 3 3 0 0 1-4 0 3 3 0 0 1-6 0zM5 13v8h14v-8M10 21v-5h4v5"/></svg></div><div><div class="eb">ДҮКЕН ИЕЛЕРІНЕ</div><div class="tt">Клиентке түсіндіріңіз</div></div></div>
+<!-- 9: CTA -->
+<div id="c9a" class="abs card L" style="top:640px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></svg></div><div><div class="eb">AKSA ДИФФУЗОРЛАРЫ</div><div class="tt">Бағасы</div></div></div>
+<div id="c9b" class="abs card L" style="top:800px"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div><div><div class="eb">ТОЛЫҚ</div><div class="tt">Ақпарат</div></div></div>
+<div id="c9c" class="abs card w L" style="top:800px"><div class="ico"><svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></div><div><div class="eb">ШАПКАДАҒЫ</div><div class="tt">Сілтеме арқылы</div></div></div>
+<div id="wa" class="abs"><svg viewBox="0 0 32 32"><path fill="#fff" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.3.6 4.5 1.8 6.4L3 29l7.2-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.3c-1.8 0-3.6-.5-5.2-1.4l-.4-.2-4.3 1.1 1.1-4.1-.2-.4c-1-1.6-1.6-3.5-1.6-5.5C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.6S21.8 26.3 16 26.3zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1.1 1-1.1 2.5s1.1 2.9 1.2 3.1c.2.2 2.2 3.3 5.2 4.6 2.5 1 3 .8 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg>WhatsApp-қа жазыңыз</div>
+<div id="tap" class="abs tap"></div>
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-white.png">
+<div id="outtag" class="abs"><div class="a">AKSA диффузорлары</div><span>@zamzam_muslim_products</span></div>
+<script>
+const CAPS=[[0,1.46,'Диффузор','алдыңыз,'],[1.48,4.95,'бірақ бір аптадан кейін','иісі сезілмей қалса,'],[5.0,8.1,'онда мәселе диффузорда емес,','таяқшаларда'],[8.16,12.7,'Таяқшалар иісті өз бойына сіңіріп,','бөлмеге таратады'],[12.79,15.45,'Таяқша көп болса,','иіс күшті болады'],[15.49,17.6,'аз болса,','жұмсақ болады'],[17.67,20.55,'Үлкен бөлмеге','барлық таяқшаны салыңыз'],[20.59,23.33,'Кішкентай бөлмеге болса,','екеуі жеткілікті'],[23.39,26.48,'Иіс әлсіресе,','таяқшаларды аударып қойыңыз'],[26.52,28.88,'Сонда иіс','қайта ашылады'],[28.94,31.98,'Оны аптасына бір рет','жасасаңыз жеткілікті'],[32.03,34.1,'Бұл ақпаратты','сақтап алыңыз'],[34.14,38.48,'Дүкеніңіз болса, клиенттерге','түсіндіруге қолданыңыз'],[38.53,41.22,'AKSA диффузорларының','бағасын білу үшін,'],[41.27,43.58,'толық ақпарат алу үшін','шапкадағы сілтеме арқылы'],[43.63,46.25,'біздің WhatsApp нөмірге','жазыңыз']];
+const CUTS=[1.48,5.0,8.16,12.79,17.67,23.39,28.94,32.03,34.14,38.53];
+const OUT=46.4;
+const $=id=>document.getElementById(id);
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;$('caps').appendChild(d)});
+for(let i=0;i<8;i++){const s=document.createElement('div');s.className='st';s.id='s'+i;$('sticks').appendChild(s)}
+'ДС СС СР БС ЖМ СБ ЖС'.split(' ').forEach((d,i)=>{const e=document.createElement('div');e.className='dy';e.id='d'+i;e.textContent=d;$('days').appendChild(e)});
+const cl=x=>Math.max(0,Math.min(1,x));const eo=x=>1-Math.pow(1-x,4);const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.4,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=26,dx=0,blur=14,scale0=1,inD=.4,outD=.28,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=`blur(${(blur*(1-e)+10*po).toFixed(2)}px)`;
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)-12*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.visibility=op<=0.001?'hidden':'visible';return op;}
+const C={dx:-90,dy:0,inD:.45};
+window.render=function(t){
+ const outro=pr(t,OUT,.45);
+ $('topband').style.opacity=1-outro;$('botband').style.opacity=1-outro;
+ vis($('logo'),t,0,999,{dy:-10,blur:16,scale0:.92,inD:.6,extra:'translateX(-50%)'});
+ $('logo').style.opacity=(+$('logo').style.opacity*(1-outro)).toFixed(3);
+ // cut flash
+ let f=0;CUTS.forEach(c=>{if(t>=c)f=Math.max(f,.22*(1-pr(t,c,.18)))});$('flash').style.opacity=f.toFixed(3);
+ vis($('c1a'),t,1.6,4.95,C);
+ vis($('c2a'),t,5.1,8.1,C);vis($('c2b'),t,6.9,8.1,{dx:-90,dy:0,inD:.45,scale0:.85});
+ const sk=eo(pr(t,6.0,.4));$('strk').style.width=(sk*280).toFixed(0)+'px';
+ vis($('c3a'),t,9.4,12.7,C);vis($('c3b'),t,11.0,12.7,C);
+ // meter
+ vis($('meter'),t,12.9,17.6,C);
+ const lv=t<15.45?eio(pr(t,13.4,.6))*0.95:0.95-0.65*eio(pr(t,15.5,.6));
+ $('fill').style.width=(lv*100).toFixed(1)+'%';
+ const nS=t<15.45?8:3;
+ for(let i=0;i<8;i++){const s=$('s'+i);const on=t<15.45?pr(t,13.3+i*.06,.25):(i<3?1:1-pr(t,15.5+(7-i)*.05,.2));s.style.transform=`scaleY(${eo(on).toFixed(3)})`;s.style.opacity=on.toFixed(3)}
+ $('mlabel').textContent=t<15.45?'Көп таяқша — күшті':'Аз таяқша — жұмсақ';
+ vis($('c5a'),t,17.75,23.33,C);vis($('c5b'),t,20.6,23.33,C);
+ vis($('c6a'),t,23.6,28.88,C);vis($('c6b'),t,26.5,28.88,{dx:-90,dy:0,inD:.45,scale0:.8});
+ const fr=eio(pr(t,24.7,.8));$('flipico').querySelector('svg').style.transform=`rotate(${(fr*360).toFixed(1)}deg)`;
+ vis($('week'),t,29.0,31.98,C);
+ for(let i=0;i<7;i++){const d=$('d'+i);d.classList.toggle('on',i==4&&t>29.6);d.style.transform=i==4?`scale(${(1+0.25*Math.sin(Math.PI*pr(t,29.6,.4))).toFixed(3)})`:'none'}
+ // save
+ vis($('save'),t,32.05,34.1,{dy:0,scale0:.4,inD:.45});
+ const bf=pr(t,32.9,.25);$('bm').setAttribute('fill',bf>0.5?'#161746':'none');
+ $('save').style.transform+=` scale(${(1+0.12*Math.sin(Math.PI*bf)).toFixed(3)})`;
+ vis($('c8a'),t,34.3,38.48,C);
+ vis($('c9a'),t,39.6,46.3,C);vis($('c9b'),t,41.2,42.3,C);vis($('c9c'),t,42.3,46.3,C);
+ const wa=$('wa');vis(wa,t,43.7,46.3,{dy:40,scale0:.6,inD:.5,extra:'translateX(-50%)'});
+ const tp=$('tap');const tq=pr(t,44.8,.5);tp.style.left='720px';tp.style.top='1040px';
+ tp.style.opacity=(t>44.8&&t<46.0?(1-tq)*.9+.1*(t<45.4):0).toFixed(3);tp.style.transform=`scale(${(0.6+0.9*tq).toFixed(3)})`;
+ CAPS.forEach((c,i)=>vis($('cap'+i),t,c[0],c[1],{dy:24,inD:.3,outD:.12}));
+ const v=$('veil');v.style.opacity=(outro*.97).toFixed(3);v.style.visibility=outro>0?'visible':'hidden';
+ vis($('biglogo'),t,OUT+.25,999,{dy:30,scale0:.8,inD:.6});
+ vis($('outtag'),t,OUT+.55,999,{dy:40,inD:.5});
+};
+</script></body></html>
