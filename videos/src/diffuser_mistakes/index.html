@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#161746;background:#F4F4FD}
+.abs{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#FBFAFF 0%,#EFEEFD 50%,#E1E2F8 100%)}
+.blob{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(120,124,230,.16) 0,rgba(120,124,230,0) 70%)}
+#logo{left:50%;top:56px;height:118px;margin-left:-59px}
+.pb{position:absolute}
+.pb img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 22px 26px rgba(22,23,70,.2))}
+.chip{position:absolute;height:76px;border-radius:38px;padding:0 32px;background:#fff;color:#161746;font-weight:800;font-size:32px;letter-spacing:.12em;display:flex;align-items:center;gap:14px;box-shadow:0 14px 34px rgba(22,23,70,.12);white-space:nowrap}
+.chip.navy{background:#161746;color:#fff}
+.chip .x{width:46px;height:46px;border-radius:50%;background:#F0516A;color:#fff;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900;letter-spacing:0}
+.chip .ok{background:#22C55E}
+.cap{left:0;width:1080px;top:1505px;text-align:center}
+.l1{font-weight:800;font-size:56px;line-height:1.14;color:#161746}
+.l2wrap{margin-top:16px}
+.l2{display:inline-block;font-weight:800;font-size:52px;line-height:1.1;padding:14px 36px 18px;border-radius:30px;background:#161746;color:#fff;box-shadow:0 14px 34px rgba(22,23,70,.22)}
+.card{position:absolute;background:#fff;border-radius:40px;box-shadow:0 20px 50px rgba(22,23,70,.12)}
+.wave{fill:none;stroke-linecap:round;stroke-width:9}
+.big{font-weight:900}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%,#FFFFFF 0,#EFEEFD 55%,#DCDDF6 100%)}
+</style></head><body>
+<div id="bg" class="abs"></div>
+<div class="blob" style="left:-200px;top:200px;width:700px;height:700px"></div>
+<div class="blob" style="left:600px;top:900px;width:800px;height:800px"></div>
+<img id="logo" class="abs" src="zamzam-logo-navy.png">
+
+<!-- S0 HOOK -->
+<div id="s0" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="h_chip" class="chip navy" style="left:0;top:250px">ДИФФУЗОР КЕҢЕСТЕРІ</div>
+ <div id="h_row" class="abs" style="left:0;top:560px;width:6000px;height:620px"></div>
+ <div id="h_stamp" class="abs" style="left:640px;top:330px;width:300px;height:300px;border-radius:50%;background:#F0516A;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 24px 50px rgba(240,81,106,.35);border:10px solid #fff">
+  <div class="big" style="font-size:130px;line-height:.9">4</div><div style="font-size:30px;font-weight:800;letter-spacing:.2em">ҚАТЕ</div></div>
+</div>
+
+<!-- S1 SUN -->
+<div id="s1" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="b1" class="chip" style="left:60px;top:250px"><span class="x">✕</span>1-ҚАТЕ</div>
+ <svg id="beam" class="abs" style="left:0;top:0" width="1080" height="1500"><polygon points="250,520 360,430 860,1260 560,1330" fill="rgba(255,196,60,.28)"/></svg>
+ <svg id="sun" class="abs" style="left:110px;top:330px" width="300" height="300" viewBox="-150 -150 300 300">
+  <g id="rays"></g>
+  <circle r="78" fill="#FFC83D" stroke="#161746" stroke-width="7"/>
+  <circle cx="-26" cy="-8" r="7" fill="#161746"/><circle cx="26" cy="-8" r="7" fill="#161746"/>
+  <path d="M-24 22 Q0 42 24 22" fill="none" stroke="#161746" stroke-width="7" stroke-linecap="round"/>
+ </svg>
+ <div id="p1" class="pb" style="left:540px;top:560px;width:300px;height:760px"><img src="img/04_citrus.png"></div>
+ <svg id="w1" class="abs" style="left:420px;top:240px;overflow:visible" width="540" height="420"></svg>
+ <div id="t1" class="chip" style="left:600px;top:1360px">Күн сәулесі</div>
+</div>
+
+<!-- S2 RADIATOR -->
+<div id="s2" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="b2" class="chip" style="left:60px;top:250px"><span class="x">✕</span>2-ҚАТЕ</div>
+ <svg id="rad" class="abs" style="left:70px;top:820px" width="470" height="500" viewBox="0 0 470 500">
+  <rect x="20" y="40" width="430" height="400" rx="34" fill="#fff" stroke="#161746" stroke-width="8"/>
+  <g stroke="#161746" stroke-width="7" fill="#EEF0FB">
+   <rect x="58" y="80" width="58" height="320" rx="26"/><rect x="136" y="80" width="58" height="320" rx="26"/><rect x="214" y="80" width="58" height="320" rx="26"/><rect x="292" y="80" width="58" height="320" rx="26"/><rect x="370" y="80" width="58" height="320" rx="26"/></g>
+  <rect x="60" y="440" width="26" height="50" rx="8" fill="#161746"/><rect x="384" y="440" width="26" height="50" rx="8" fill="#161746"/>
+ </svg>
+ <svg id="heat" class="abs" style="left:70px;top:420px;overflow:visible" width="470" height="420"></svg>
+ <div id="p2" class="pb" style="left:640px;top:560px;width:300px;height:760px"><img src="img/12_sandalwood.png"></div>
+ <div id="gauge" class="abs" style="left:960px;top:760px;width:54px;height:480px;border-radius:27px;background:#fff;border:6px solid #161746;overflow:hidden"><div id="gfill" class="abs" style="left:0;bottom:0;width:100%;background:linear-gradient(#FFB36B,#F0516A)"></div></div>
+ <div id="gl" class="abs" style="left:925px;top:1262px;width:124px;text-align:center;font-weight:800;font-size:24px;letter-spacing:.1em">ИІС</div>
+ <div id="t2" class="chip" style="left:120px;top:1360px">Жылу</div>
+</div>
+
+<!-- S3 ROOM -->
+<div id="s3" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="b3" class="chip" style="left:60px;top:250px"><span class="x">✕</span>3-ҚАТЕ</div>
+ <svg id="room" class="abs" style="left:70px;top:380px;overflow:visible" width="940" height="1000" viewBox="0 0 940 1000">
+  <path id="roomp" d="M60 330 L470 40 L880 330 L880 960 L60 960 Z" fill="#fff" stroke="#161746" stroke-width="10" stroke-linejoin="round"/>
+  <rect x="150" y="430" width="170" height="170" rx="16" fill="#E8F0FF" stroke="#161746" stroke-width="7"/>
+  <path d="M235 430 V600 M150 515 H320" stroke="#161746" stroke-width="6"/>
+  <rect x="610" y="700" width="200" height="260" rx="14" fill="#EEF0FB" stroke="#161746" stroke-width="7"/>
+  <circle id="rad3" cx="470" cy="880" r="10" fill="rgba(120,124,230,.18)" stroke="#787CE6" stroke-width="6" stroke-dasharray="14 12"/>
+  <g id="qs" font-family="M" font-weight="900" font-size="80" fill="#F0516A"><text x="120" y="900">?</text><text x="780" y="430">?</text><text x="420" y="320">?</text></g>
+ </svg>
+ <div id="p3" class="pb" style="left:500px;top:1010px;width:100px;height:250px"><img src="img/b_lotus.png"></div>
+ <div id="t3a" class="chip navy" style="left:250px;top:1400px">Үлкен бөлме</div>
+ <div id="t3b" class="chip" style="left:150px;top:1080px"><span class="x">✕</span>Жеткіліксіз</div>
+</div>
+
+<!-- S4 DOOR / FAN -->
+<div id="s4" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="b4" class="chip" style="left:60px;top:250px"><span class="x">✕</span>4-ҚАТЕ</div>
+ <svg id="door" class="abs" style="left:60px;top:500px;overflow:visible" width="300" height="820" viewBox="0 0 300 820">
+  <rect x="10" y="10" width="280" height="800" rx="16" fill="#DCDDF6" stroke="#161746" stroke-width="9"/>
+  <g id="leaf"><rect x="10" y="10" width="280" height="800" rx="16" fill="#fff" stroke="#161746" stroke-width="9"/>
+  <rect x="50" y="60" width="200" height="300" rx="14" fill="none" stroke="#161746" stroke-width="6"/><rect x="50" y="430" width="200" height="320" rx="14" fill="none" stroke="#161746" stroke-width="6"/>
+  <circle cx="240" cy="420" r="16" fill="#FFC83D" stroke="#161746" stroke-width="6"/></g>
+ </svg>
+ <svg id="fan" class="abs" style="left:720px;top:420px;overflow:visible" width="300" height="520" viewBox="-150 -150 300 520">
+  <rect x="-16" y="120" width="32" height="200" fill="#161746" rx="10"/><rect x="-90" y="310" width="180" height="40" rx="20" fill="#161746"/>
+  <circle r="140" fill="#fff" stroke="#161746" stroke-width="8"/>
+  <g id="blades" fill="#A8ABF0" stroke="#161746" stroke-width="6"><path d="M0 0 C 30 -40 30 -110 0 -120 C -30 -110 -30 -40 0 0Z"/><path d="M0 0 C 30 -40 30 -110 0 -120 C -30 -110 -30 -40 0 0Z" transform="rotate(120)"/><path d="M0 0 C 30 -40 30 -110 0 -120 C -30 -110 -30 -40 0 0Z" transform="rotate(240)"/></g>
+  <circle r="20" fill="#161746"/>
+ </svg>
+ <div id="p4" class="pb" style="left:400px;top:620px;width:280px;height:700px"><img src="img/09_lavender.png"></div>
+ <svg id="air" class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1500"></svg>
+ <div id="t4" class="chip" style="left:330px;top:1360px">Ауа ағыны</div>
+</div>
+
+<!-- S5 RESULT -->
+<div id="s5" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="b5" class="chip navy" style="left:0;top:250px"><span class="x ok">✓</span>ИІС ҰЗАҚҚА САҚТАЛАДЫ</div>
+ <div id="grid" class="abs" style="left:0;top:0;width:1080px;height:1500px"></div>
+</div>
+
+<!-- S6 CTA -->
+<div id="s6" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="save" class="card" style="left:110px;top:560px;width:380px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">
+  <svg width="170" height="170" viewBox="0 0 24 24"><path id="bm" d="M6 3h12v18l-6-4.5L6 21z" fill="none" stroke="#161746" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div style="font-size:40px;font-weight:900">Сақтау</div></div>
+ <div id="send" class="card" style="left:590px;top:560px;width:380px;height:460px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">
+  <svg id="plane" width="170" height="170" viewBox="0 0 24 24" style="overflow:visible"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" fill="#EEF0FB" stroke="#161746" stroke-width="1.8" stroke-linejoin="round"/></svg>
+  <div style="font-size:40px;font-weight:900">Досыңызға</div></div>
+</div>
+
+<div id="caps"></div>
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-navy.png" style="left:50%;top:520px;width:520px;margin-left:-260px">
+<div id="outtag" class="abs" style="left:0;width:1080px;top:1280px;text-align:center">
+ <div style="font-size:42px;font-weight:900">AKSA диффузорлары</div>
+ <div style="margin-top:18px;font-size:30px;font-weight:700;color:#5A5DB8">Алматы · Қазақстан бойынша жеткізу</div>
+ <span style="display:inline-block;margin-top:30px;font-size:36px;font-weight:800;padding:16px 36px;border-radius:30px;background:#161746;color:#fff">@zamzam_muslim_products</span></div>
+<script>
+const CAPS=[[0.05,5.1,'Диффузордың иіс бермеуінің','тағы 4 қателігі'],
+[5.21,8.22,'1-қате: диффузорды','күн түсетін жерге қою'],[8.3,11.15,'Күн сәулесі иісті','тез ұшырып жібереді'],
+[11.25,14.1,'2-қате: батареяның','жанына қою'],[14.17,16.36,'Жылу иісті','тез бітіреді'],
+[16.44,19.25,'3-қате: бөлменің','көлеміне сай келмейтін'],[19.3,22.84,'диффузорды','қою'],[22.91,26.6,'Үлкен бөлмеге кішкентай','диффузор жеткіліксіз'],
+[26.68,32.4,'4-қате: есік не желдеткіштің','алдына қою'],[32.48,36.6,'Ауа иісті бөлмеде','тұрғызбай алып кетеді'],
+[36.69,39.28,'Осы қателіктерді','қайталамасаңыз,'],[39.35,44.26,'диффузорыңыз жағымды иісті','ұзақ уақыт беріп тұрады'],
+[44.34,45.52,'Сақтап','қойыңыз'],[45.58,48.0,'Диффузор алған','досыңызға жіберіңіз']];
+const SC=[[0,5.15],[5.15,11.2],[11.2,16.4],[16.4,26.62],[26.62,36.64],[36.64,44.3],[44.3,48.1]];
+const OUT=48.05;
+const $=id=>document.getElementById(id);
+CAPS.forEach((c,i)=>{const d=document.createElement('div');d.className='abs cap';d.id='cap'+i;d.innerHTML=`<div class="l1">${c[2]}</div><div class="l2wrap"><span class="l2">${c[3]}</span></div>`;$('caps').appendChild(d)});
+const ALL=['01_nectarine','02_strawberry','03_jcherry','04_citrus','05_wildberries','06_bubblegum','07_spring','08_candy','09_lavender','10_coconut','11_chocolate','12_sandalwood','13_powder','14_whitesoap','15_flowergarden','16_melon','17_pineapple','b_angel','b_greentea','b_lotus','b_mango','b_mintpine','b_rain'];
+// hook row (marquee)
+ALL.forEach((n,i)=>{const d=document.createElement('div');d.className='pb';d.style.cssText=`left:${i*250}px;top:${n.startsWith('b_')?250:0}px;width:230px;height:${n.startsWith('b_')?370:620}px`;d.innerHTML=`<img src="img/${n}.png">`;$('h_row').appendChild(d)});
+// grid 23: rows of 6,6,6,5
+const GR=[];ALL.forEach((n,i)=>{const r=Math.floor(i/6),c=i%6,cols=r<3?6:5;const w=165;const x=(1080-cols*w)/2+c*w;const y=380+r*262;
+ const d=document.createElement('div');d.className='pb';d.id='g'+i;const hb=n.startsWith('b_');d.style.cssText=`left:${x+5}px;top:${y+(hb?95:0)}px;width:${w-10}px;height:${hb?150:245}px`;d.innerHTML=`<img src="img/${n}.png">`;$('grid').appendChild(d)});
+// sun rays
+let rh='';for(let i=0;i<12;i++){rh+=`<rect x="-9" y="-140" width="18" height="40" rx="9" fill="#FFC83D" stroke="#161746" stroke-width="5" transform="rotate(${i*30})"/>`}$('rays').innerHTML=rh;
+// scent waves generator
+function waves(svg,n,col){let h='';for(let i=0;i<n;i++)h+=`<path id="${svg}_${i}" class="wave" stroke="${col}" d=""/>`;$(svg).innerHTML=h}
+waves('w1',4,'#787CE6');waves('heat',5,'#FF8A5B');waves('air',5,'#787CE6');
+const cl=x=>Math.max(0,Math.min(1,x));const eo=x=>1-Math.pow(1-x,4);const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.5,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=30,dx=0,blur=12,scale0=1,inD=.5,outD=.35,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=(blur*(1-e)+8*po)>0.05?`blur(${(blur*(1-e)+8*po).toFixed(2)}px)`:'none';
+ const sc=scale0+(1-scale0)*back(pi);
+ el.style.transform=`${extra} translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)-14*po).toFixed(1)}px) scale(${sc.toFixed(4)})`;
+ el.style.visibility=op<=0.001?'hidden':'visible';return op;}
+function scene(i,t){const [a,b]=SC[i];const el=$('s'+i);const op=pr(t,a-.05,.35)*(1-pr(t,b-.3,.3));el.style.opacity=op.toFixed(3);el.style.visibility=op>0?'visible':'hidden';return op>0}
+function wavePath(x0,y0,len,amp,ph){let d=`M${x0} ${y0}`;for(let k=1;k<=12;k++){const y=y0-len*k/12;const x=x0+amp*Math.sin(ph+k*0.9);d+=` L${x.toFixed(1)} ${y.toFixed(1)}`}return d}
+const center=(el)=>{el.style.left=((1080-el.offsetWidth)/2)+'px'};
+window.render=function(t){
+ const outro=pr(t,OUT,.6);
+ $('logo').style.opacity=(1-outro).toFixed(3);
+ // S0
+ if(scene(0,t)){center($('h_chip'));vis($('h_chip'),t,.1,99,{dy:-20,scale0:.8});
+  const row=$('h_row');row.style.transform=`translateX(${(-60-t*170).toFixed(1)}px)`;
+  [...row.children].forEach((c,i)=>{const q=pr(t,.15+i*.05,.45);c.style.opacity=q.toFixed(3);c.style.transform=`translateY(${(80*(1-eo(q))).toFixed(1)}px)`});
+  vis($('h_stamp'),t,3.62,99,{dy:0,scale0:.2,inD:.45,blur:4,extra:'rotate(-8deg)'});}
+ // S1 sun
+ if(scene(1,t)){vis($('b1'),t,5.25,99,{dx:-60,dy:0});vis($('p1'),t,5.35,99,{dy:60,scale0:.85});
+  vis($('sun'),t,6.0,99,{dy:-40,scale0:.4,inD:.6});$('rays').setAttribute('transform',`rotate(${(t*25).toFixed(1)})`);
+  const bm=eo(pr(t,6.35,.6));$('beam').style.opacity=(bm*(0.8+0.2*Math.sin(t*6))).toFixed(3);
+  for(let i=0;i<4;i++){const p=$('w1_'+i);const ph=((t-8.3)*0.9+i*.25)%1;const on=t>8.3;const x=120+i*95,y0=420;
+   p.setAttribute('d',wavePath(x,y0-ph*260,150,14,t*4+i));p.style.opacity=on?(Math.sin(Math.PI*ph)*0.9).toFixed(3):'0';
+   if(!on){p.setAttribute('d',wavePath(x,y0,120,10,t*3+i));p.style.opacity=(0.7*pr(t,5.8,.6)).toFixed(3)}}
+  vis($('t1'),t,6.4,99,{dy:20,scale0:.7});}
+ // S2 radiator
+ if(scene(2,t)){vis($('b2'),t,11.3,99,{dx:-60,dy:0});vis($('rad'),t,11.4,99,{dy:60,scale0:.85});vis($('p2'),t,11.6,99,{dy:60,scale0:.85});
+  for(let i=0;i<5;i++){const p=$('heat_'+i);const ph=((t-12)*0.7+i*.2)%1;const x=110+i*80;p.setAttribute('d',wavePath(x,380-ph*120,220,16,t*5+i));p.style.opacity=t>12.1?(Math.sin(Math.PI*ph)*0.85).toFixed(3):'0'}
+  vis($('gauge'),t,12.0,99,{dy:30});vis($('gl'),t,12.0,99,{dy:30});
+  $('gfill').style.height=(100-78*eio(pr(t,14.7,1.6))).toFixed(1)+'%';
+  vis($('t2'),t,13.4,99,{dy:20,scale0:.7});}
+ // S3 room
+ if(scene(3,t)){vis($('b3'),t,16.5,99,{dx:-60,dy:0});vis($('room'),t,16.6,99,{dy:60,scale0:.9,inD:.6});
+  vis($('p3'),t,20.9,99,{dy:-60,scale0:.5,inD:.5});
+  const r=10+150*eo(pr(t,21.6,1.0));$('rad3').setAttribute('r',r.toFixed(1));$('rad3').style.opacity=(t>21.4?0.9:0).toString();
+  $('qs').style.opacity=(pr(t,23.3,.5)*(0.7+0.3*Math.sin(t*5))).toFixed(3);
+  vis($('t3a'),t,22.91,99,{dy:20,scale0:.7});center($('t3a'));
+  vis($('t3b'),t,25.1,99,{dy:0,scale0:.4,extra:'rotate(-6deg)'});}
+ // S4 door/fan
+ if(scene(4,t)){vis($('b4'),t,26.75,99,{dx:-60,dy:0});vis($('door'),t,27.4,99,{dy:60,scale0:.9});vis($('fan'),t,29.4,99,{dy:60,scale0:.6});
+  vis($('p4'),t,27.0,99,{dy:60,scale0:.85});
+  const op=eio(pr(t,28.3,.8));$('leaf').setAttribute('transform',`translate(${(10+0*op)},10) scale(${(1-0.55*op).toFixed(3)},1) translate(-10,-10)`);
+  $('blades').setAttribute('transform',`rotate(${(t>29.5?Math.pow(Math.min(t-29.5,1.5),2)*200+Math.max(0,t-31)*700:0).toFixed(1)})`);
+  for(let i=0;i<5;i++){const p=$('air_'+i);const ph=((t-32.4)*0.8+i*.2)%1;const y=640+i*120;const x1=880-ph*900;
+   let d=`M${x1.toFixed(1)} ${y}`;for(let k=1;k<=10;k++)d+=` L${(x1-k*26).toFixed(1)} ${(y+12*Math.sin(t*6+k*.8+i)).toFixed(1)}`;
+   p.setAttribute('d',d);p.style.opacity=t>32.3?(Math.sin(Math.PI*ph)*0.85).toFixed(3):'0'}
+  vis($('t4'),t,32.5,99,{dy:20,scale0:.7});}
+ // S5 result grid
+ if(scene(5,t)){center($('b5'));vis($('b5'),t,36.8,99,{dy:-20,scale0:.8});
+  ALL.forEach((n,i)=>{const g=$('g'+i);const q=pr(t,36.9+i*.09,.45);g.style.opacity=q.toFixed(3);g.style.transform=`translateY(${(60*(1-eo(q))+6*Math.sin(t*2+i)).toFixed(1)}px) scale(${(0.6+0.4*back(q)).toFixed(3)})`});}
+ // S6 CTA
+ if(scene(6,t)){vis($('save'),t,44.34,99,{dy:60,scale0:.7});vis($('send'),t,45.58,99,{dy:60,scale0:.7});
+  const bf=pr(t,44.9,.2);$('bm').setAttribute('fill',bf>0.5?'#161746':'none');
+  const pf=eio(pr(t,46.6,.9));$('plane').style.transform=`translate(${(pf*60).toFixed(1)}px,${(-pf*60).toFixed(1)}px) rotate(${(pf*8).toFixed(1)}deg)`;}
+ CAPS.forEach((c,i)=>vis($('cap'+i),t,c[0],c[1],{dy:24,inD:.3,outD:.12}));
+ const v=$('veil');v.style.opacity=outro.toFixed(3);v.style.visibility=outro>0?'visible':'hidden';
+ vis($('biglogo'),t,OUT+.3,999,{dy:30,scale0:.8,inD:.7});vis($('outtag'),t,OUT+.7,999,{dy:36,inD:.6});
+};
+</script></body></html>
