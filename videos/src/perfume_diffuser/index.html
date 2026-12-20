@@ -105,7 +105,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;co
  <svg id="w5" class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1500"></svg>
  <div id="p5" class="pr" style="left:0;top:0"></div>
  <div id="t5b" class="chip gold" style="left:560px;top:1340px">Бірден сезіледі</div>
- <div id="mmm" class="abs" style="left:420px;top:400px;font-weight:900;font-size:64px;color:#5A5DB8">Ммм…</div>
+ 
 </div>
 
 <!-- S6 HALAL TURKEY -->
@@ -240,7 +240,7 @@ window.render=function(t){
   for(let i=0;i<5;i++){const p=$('w5_'+i);const ph=((t-37.6)*0.6+i*.2)%1;const y=560+i*70;const x1=330+ph*420;
    let d=`M${x1.toFixed(1)} ${y}`;for(let k=1;k<=10;k++)d+=` L${(x1+k*22).toFixed(1)} ${(y+12*Math.sin(t*5+k*.8+i)).toFixed(1)}`;
    p.setAttribute('d',d);p.style.opacity=t>37.5?(Math.sin(Math.PI*ph)*0.8).toFixed(3):'0'}
-  vis($('mmm'),t,41.8,99,{dy:20,scale0:.5});vis($('t5b'),t,42.1,99,{dy:20,scale0:.6});}
+  vis($('t5b'),t,42.1,99,{dy:20,scale0:.6});}
  // S6
  if(scene(6,t)){vis($('halal'),t,44.45,99,{dy:0,scale0:.2,inD:.5,blur:4,extra:`rotate(${(3*Math.sin(t*2)).toFixed(2)}deg)`});
   vis($('p6a'),t,44.6,99,{dx:-120,dy:0});vis($('p6b'),t,44.75,99,{dx:120,dy:0});center($('tr'));vis($('tr'),t,45.03,99,{dy:20,scale0:.7});}
@@ -253,5 +253,8 @@ window.render=function(t){
  const v=$('veil');v.style.opacity=outro.toFixed(3);v.style.visibility=outro>0?'visible':'hidden';
  vis($('biglogo'),t,OUT+.3,999,{dy:30,scale0:.8,inD:.7});vis($('outtag'),t,OUT+.7,999,{dy:36,inD:.6});
 };
+const SEG2=[[0.0, 2.3867, 0], [2.4552, 5.5877, 2.3867], [5.7064, 6.4323, 5.5192], [6.574, 14.6123, 6.2451], [14.8222, 16.7876, 14.2835], [16.9105, 17.9318, 16.2489], [18.0595, 18.4967, 17.2702], [18.6734, 21.9415, 17.7074], [22.0699, 23.1672, 20.9755], [23.2336, 26.4981, 22.0728], [26.5818, 27.7413, 25.3373], [27.7839, 28.2623, 26.4968], [28.4933, 33.6318, 26.9752], [33.775, 36.368, 32.1137], [36.4907, 37.1813, 34.7067], [37.3056, 41.2368, 35.3973], [41.4894, 44.1235, 39.3285], [44.4248, 45.1485, 41.9626], [45.2879, 47.0664, 42.6863], [47.2483, 47.808, 44.4648], [47.9388, 52.0215, 45.0245], [52.0848, 52.4383, 49.1072], [52.5783, 54.7254, 49.4607], [54.7762, 55.484, 51.6078]];
+const _r=window.render;window.render=function(tn){let to=null;for(const [a,b,o] of SEG2){if(tn<o+(b-a)){to=a+Math.max(0,tn-o);break}}
+ if(to===null){const L=SEG2[SEG2.length-1];to=L[1]+(tn-(L[2]+L[1]-L[0]))}_r(to)};
 render(0);
 </script></body></html>
