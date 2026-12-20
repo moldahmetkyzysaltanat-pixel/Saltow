@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:PF;src:url(PF600.ttf);font-weight:600}
+@font-face{font-family:PF;src:url(PF800.ttf);font-weight:800}
+@font-face{font-family:PF;src:url(PF600i.ttf);font-style:italic;font-weight:600}
+:root{--g1:#F7E7BE;--g2:#D4AF6A;--g3:#9C7A3C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;background:#07070B;font-family:M;color:#fff}
+.st{position:absolute;inset:0;overflow:hidden;
+ background:radial-gradient(900px 700px at 50% 62%,#1C1A22 0%,#0C0B10 55%,#050507 100%)}
+.spot{position:absolute;left:50%;top:0;width:1100px;height:1500px;transform:translateX(-50%);
+ background:radial-gradient(ellipse 380px 900px at 50% 0%,rgba(247,231,190,.13),transparent 70%)}
+.dust{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(rgba(247,231,190,.55) 1px,transparent 1.4px),radial-gradient(rgba(247,231,190,.3) .8px,transparent 1.2px);background-size:173px 211px,97px 131px;background-position:23px 41px,61px 7px;mask-image:radial-gradient(ellipse at 50% 40%,#000 0,transparent 70%)}
+.fr{position:absolute;inset:34px;border:1.5px solid rgba(212,175,106,.6)}
+.fr2{position:absolute;inset:48px;border:1px solid rgba(212,175,106,.22)}
+.corner{position:absolute;width:120px;height:120px}
+.corner path{fill:none;stroke:#D4AF6A;stroke-width:2}
+.logo{position:absolute;top:250px;left:50%;transform:translateX(-50%);height:84px}
+.num{position:absolute;top:276px;right:96px;font-family:PF;font-style:italic;font-size:30px;color:var(--g2)}
+.num b{font-family:M;font-weight:500;font-style:normal;font-size:18px;letter-spacing:4px;color:rgba(212,175,106,.55);margin-left:6px}
+.eye{position:absolute;left:0;right:0;text-align:center;font-size:23px;font-weight:600;letter-spacing:10px;color:var(--g2)}
+.foil{background:linear-gradient(180deg,#FFF3D2 0%,#E9C77E 38%,#B88A3E 62%,#F3D89A 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ttl{position:absolute;left:60px;right:60px;text-align:center;font-family:PF;font-weight:800;font-size:104px;line-height:1.06}
+.ttl i{font-style:italic;font-weight:600}
+.sub{position:absolute;left:110px;right:110px;text-align:center;font-size:31px;line-height:1.45;color:rgba(255,255,255,.82)}
+.sub b{color:var(--g1);font-weight:600}
+.orn{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:16px}
+.orn:before,.orn:after{content:"";width:150px;height:1.5px;background:linear-gradient(90deg,transparent,#D4AF6A)}
+.orn:after{transform:scaleX(-1)}
+.orn i{width:12px;height:12px;transform:rotate(45deg);background:#D4AF6A}
+.ped{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;
+ background:radial-gradient(ellipse at 50% 30%,#2A2730,#0E0D12 70%);border:2px solid rgba(212,175,106,.75);
+ box-shadow:0 30px 60px rgba(0,0,0,.7),inset 0 8px 24px rgba(247,231,190,.12)}
+.glow{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(247,231,190,.22),rgba(212,175,106,.06) 60%,transparent)}
+.prd{position:absolute;filter:drop-shadow(0 26px 28px rgba(0,0,0,.7))}
+.refl{position:absolute;transform:scaleY(-1);opacity:.12;-webkit-mask-image:linear-gradient(to top,#000,transparent 35%)}
+.cmp{position:absolute;left:70px;right:70px;top:700px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.col{border-radius:26px;padding:30px 30px;min-height:780px}
+.col.a{border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.03)}
+.col.b{border:2px solid #D4AF6A;background:linear-gradient(180deg,rgba(212,175,106,.16),rgba(212,175,106,.04));box-shadow:0 0 60px rgba(212,175,106,.18)}
+.col h3{font-family:PF;font-weight:800;font-size:40px;line-height:1.1;text-align:center;height:100px;display:flex;align-items:center;justify-content:center}
+.col.a h3{color:rgba(255,255,255,.55)}
+.row{border-top:1px solid rgba(212,175,106,.25);padding:22px 0}
+.row .k{font-size:20px;letter-spacing:5px;font-weight:600;color:var(--g2);margin-bottom:8px}
+.row .v{font-size:29px;line-height:1.3;font-weight:500}
+.col.a .v{color:rgba(255,255,255,.6)}
+.col.b .v{color:#fff;font-weight:600}
+.call{position:absolute;display:flex;align-items:center;gap:0}
+.call .dot{width:16px;height:16px;border-radius:50%;background:#F7E7BE;box-shadow:0 0 0 6px rgba(212,175,106,.3),0 0 20px #D4AF6A;flex:none}
+.call .ln{height:1.5px;background:#D4AF6A;flex:none}
+.call .tx{border:1.5px solid #D4AF6A;background:rgba(10,9,14,.85);border-radius:40px;padding:14px 26px;font-size:27px;font-weight:600;color:var(--g1);white-space:nowrap}
+.pyr{position:absolute}
+.band{position:absolute;height:180px;border:1.5px solid rgba(212,175,106,.75);border-radius:18px;background:linear-gradient(180deg,rgba(212,175,106,.14),rgba(212,175,106,.03));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.band .k{font-size:19px;letter-spacing:5px;color:#D4AF6A;font-weight:600}
+.band .v{font-family:PF;font-weight:600;font-style:italic;font-size:42px;color:#fff}
+.tier .k{font-size:19px;letter-spacing:5px;color:var(--g2);font-weight:600}
+.tier .v{font-family:PF;font-weight:600;font-style:italic;font-size:44px;color:#fff;margin-top:4px}
+.tiles{position:absolute;left:80px;right:80px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.tile{border:1.5px solid rgba(212,175,106,.6);border-radius:22px;height:200px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-size:25px;font-weight:600;color:var(--g1);background:rgba(212,175,106,.06)}
+.tile svg{width:74px;height:74px;fill:none;stroke:#D4AF6A;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.gname{position:absolute;text-align:center;font-family:PF;font-style:italic;font-weight:600;font-size:27px;color:var(--g1)}
+.btn{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;white-space:nowrap;
+ background:linear-gradient(180deg,#FFF0C8,#D4AF6A 55%,#B48A44);color:#0C0B10;font-weight:800;font-size:36px;padding:28px 60px;border-radius:70px;box-shadow:0 16px 50px rgba(212,175,106,.4)}
+.btn svg{width:46px;height:46px;fill:#0C0B10}
+.seal{position:absolute;width:210px;height:210px}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P={afgan:[592,906],aventa:[649,792],ganymed:[560,861],lastcherry:[448,690],molecule:[547,788],narkotiq:[517,789],opium:[479,724],savage:[501,766],vanilla:[567,881]};
+const B={afgan:[289,871],ganymed:[276,843],vanilla:[272,851],opium:[223,670],savage:[289,766],molecule:[276,763],narkotiq:[257,750]};
+const NM={afgan:'Black Afgan',aventa:'Aventa Creed',ganymed:'Ganymed',lastcherry:'Last Cherry',molecule:'Molkul 02',narkotiq:'Narkotiq',opium:'Black Opium',savage:'Savage',vanilla:'Vanilla Blend'};
+const TOT='08';
+function corners(){const c='<svg class="corner" viewBox="0 0 120 120" style="%"><path d="M8 70V8h62M20 58V20h38M8 8l22 22"/><circle cx="34" cy="34" r="4" fill="#D4AF6A"/></svg>';
+ return [ 'left:22px;top:22px','right:22px;top:22px;transform:scaleX(-1)','left:22px;bottom:22px;transform:scaleY(-1)','right:22px;bottom:22px;transform:scale(-1,-1)'].map(s=>c.replace('%',s)).join('')}
+function shell(n,inner){return `<div class="st"><div class="spot"></div><div class="dust"></div><div class="fr"></div><div class="fr2"></div>${corners()}
+ <img class="logo" src="zamzam-logo-white.png"><div class="num">${n}<b>/ ${TOT}</b></div>${inner}</div>`}
+// product image: name, kind pair|b, height, cx, bottom ; returns html incl reflection
+function prd(n,kind,h,cx,bot,z=1,refl=true){const s=kind=='pair'?P[n]:B[n];const w=s[0]*h/s[1];const src=`p/${n}_${kind}.png`;
+ return `<img class="prd" src="${src}" style="height:${h}px;left:${cx-w/2}px;top:${bot-h}px;z-index:${z}">`+(refl?`<img class="refl" src="${src}" style="height:${h}px;left:${cx-w/2}px;top:${bot+4}px;z-index:${z-1}">`:'')}
+function ped(cx,bot,w){return `<div class="glow" style="left:${cx}px;top:${bot-w*.42}px;width:${w*1.3}px;height:${w*.7}px"></div><div class="ped" style="left:${cx}px;top:${bot-w*.07}px;width:${w}px;height:${w*.15}px"></div>`}
+const WA='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>';
+function call(x,y,len,txt,dir=1){ // dot at (x,y), line to the right(dir=1) or left(-1)
+ const inner=`<span class="dot"></span><span class="ln" style="width:${len}px"></span><span class="tx">${txt}</span>`;
+ return dir>0?`<div class="call" style="left:${x-8}px;top:${y-30}px;height:60px">${inner}</div>`:
+  `<div class="call" style="right:${1080-x-8}px;top:${y-30}px;height:60px;flex-direction:row-reverse">${inner}</div>`}
+const PAGES=[
+// 1 cover
+()=>shell('01',`<div class="eye" style="top:400px">AKSA · PARFUM COLLECTION</div>
+ <div class="ttl" style="top:450px"><span style="color:#fff">Үйге арналған</span><br><i class="foil">нағыз парфюм</i></div>
+ <div class="orn" style="top:700px"><i></i></div>
+ ${ped(540,1470,840)}${prd('ganymed','b',500,250,1470,1)}${prd('vanilla','b',500,830,1470,1)}${prd('opium','pair',680,540,1470,3)}
+ <div class="sub" style="top:1525px">Парфюмерлік диффузорлар — <b>ZamZam</b>-да</div>`),
+// 2 difference
+()=>shell('02',`<div class="eye" style="top:400px">САЛЫСТЫРЫП КӨРІҢІЗ</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Айырмашылығы</span> <i class="foil">неде?</i></div>
+ <div class="cmp">
+  <div class="col a"><h3>Қарапайым<br>диффузор</h3>
+   <div class="row"><div class="k">ИІСІ</div><div class="v">Жеңіл, біркелкі</div></div>
+   <div class="row"><div class="k">КҮШІ</div><div class="v">Шағын бөлмеге</div></div>
+   <div class="row"><div class="k">ҚОРАБЫ</div><div class="v">Қарапайым</div></div>
+   <div class="row"><div class="k">СЕЗІМ</div><div class="v">Жай хош иіс</div></div></div>
+  <div class="col b"><h3 class="foil">Парфюмерлік<br>диффузор</h3>
+   <div class="row"><div class="k">ИІСІ</div><div class="v">Күрделі әрі терең</div></div>
+   <div class="row"><div class="k">КҮШІ</div><div class="v">Өте қатты — кең бөлмеге де жетеді</div></div>
+   <div class="row"><div class="k">ҚОРАБЫ</div><div class="v">Премиум, алтын логотип</div></div>
+   <div class="row"><div class="k">СЕЗІМ</div><div class="v">Нағыз парфюм</div></div></div>
+ </div>`),
+// 3 box
+()=>{const h=740,w=567*h/881,x0=330-w/2,y0=1440-h;const at=(rx,ry)=>[x0+rx*w,y0+ry*h];
+ const [lx,ly]=at(.24,.855),[bx,by]=at(.75,.09),[ax,ay]=at(.75,.48);
+ return shell('03',`<div class="eye" style="top:400px">ПРЕМИУМ ҚОРАП</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Сыртынан-ақ</span><br><i class="foil">көрінеді</i></div>
+ ${ped(330,1440,620)}${prd('vanilla','pair',h,330,1440,2)}
+ ${call(bx,by,640-bx,'Премиум қорап')}${call(ax,ay,640-ax,'Әр иіске — өз дизайны')}${call(lx,ly+40,640-lx,'Алтын AKSA логотипі')}
+ <div class="sub" style="top:1500px">Сөреде де, сыйлықта да <b>сәнді көрінеді</b></div>`)},
+// 4 notes
+()=>shell('04',`<div class="eye" style="top:400px">ПАРФЮМ НОТАЛАРЫ</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Нағыз парфюм</span><br><i class="foil">сияқты</i></div>
+ <div class="pyr" style="left:60px;top:780px;width:490px;height:620px">
+  <div class="band" style="left:85px;width:320px;top:0"><div class="k">ЖОҒАРҒЫ НОТА</div><div class="v">Піскен шие</div></div>
+  <div class="band" style="left:40px;width:410px;top:210px"><div class="k">ОРТАҢҒЫ НОТА</div><div class="v">Бадам</div></div>
+  <div class="band" style="left:0;width:490px;top:420px"><div class="k">ТӨМЕНГІ НОТА</div><div class="v">Тонка бұршақтары</div></div></div>
+ ${ped(790,1400,470)}${prd('lastcherry','pair',640,790,1400,2)}
+ <div class="gname" style="left:560px;width:460px;top:1440px">Last Cherry</div>
+ <div class="sub" style="top:1500px">Күрделі әрі терең — <b>қабат-қабат ашылады</b></div>`),
+// 5 where
+()=>shell('05',`<div class="eye" style="top:400px">ИІСІ ӨТЕ ҚАТТЫ</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Кең бөлмеге</span><br><i class="foil">де жетеді</i></div>
+ ${ped(540,1150,620)}${prd('afgan','pair',500,540,1150,2,false)}
+ <div class="tiles" style="top:1200px">
+  <div class="tile"><svg viewBox="0 0 100 100"><circle cx="30" cy="72" r="12"/><circle cx="70" cy="72" r="12"/><path d="M38 64 72 14M62 64 28 14"/></svg>Салон</div>
+  <div class="tile"><svg viewBox="0 0 100 100"><rect x="12" y="32" width="76" height="52" rx="8"/><path d="M36 32v-10h28v10M12 54h76"/></svg>Жұмыс</div>
+  <div class="tile"><svg viewBox="0 0 100 100"><rect x="22" y="12" width="56" height="76" rx="4"/><path d="M34 26h8M58 26h8M34 42h8M58 42h8M34 58h8M58 58h8M44 88V74h12v14"/></svg>Офис</div>
+  <div class="tile"><svg viewBox="0 0 100 100"><path d="M12 48 50 16l38 32"/><path d="M22 42v44h56V42"/><path d="M42 86V62h16v24"/></svg>Үй</div></div>
+ <div class="sub" style="top:1440px">Қонақ бөлмеге қойсаңыз — үйге кірген адам <b>иісін бірден сезеді</b></div>`),
+// 6 collection
+()=>{const O=['vanilla','opium','ganymed','afgan','narkotiq','savage','lastcherry','molecule','aventa'];let g='';
+ O.forEach((n,i)=>{const r=Math.floor(i/3),c=i%3;const cx=210+c*330,bot=890+r*320;const h=Math.min(250,290*P[n][1]/P[n][0]);g+=prd(n,'pair',h,cx,bot,2,false)+`<div class="gname" style="left:${cx-160}px;width:320px;top:${bot+8}px;font-size:24px">${NM[n]}</div>`});
+ return shell('06',`<div class="eye" style="top:400px">КОЛЛЕКЦИЯ</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Әр иіс —</span><br><i class="foil">өз әлемі</i></div>${g}`)},
+// 7 gift
+()=>shell('07',`<div class="eye" style="top:400px">СЫЙЛЫҚҚА</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Дайын</span> <i class="foil">сыйлық</i></div>
+ <div class="sub" style="top:580px">Премиум қорабымен — <b>ашып бере салсаңыз болады</b></div>
+ ${ped(540,1330,900)}${prd('narkotiq','pair',540,230,1330,1)}${prd('molecule','pair',540,850,1330,1)}${prd('savage','pair',640,540,1330,3)}
+ <svg class="seal" viewBox="-100 -100 200 200" style="left:435px;top:1395px;width:210px;height:210px"><circle r="94" fill="#0C0B10" stroke="#D4AF6A" stroke-width="3"/><circle r="82" fill="none" stroke="#D4AF6A" stroke-width="1" stroke-dasharray="3 4"/>
+  <text y="2" text-anchor="middle" font-family="M" font-weight="900" font-size="38" fill="#F7E7BE" letter-spacing="2">HALAL</text>
+  <text y="34" text-anchor="middle" font-family="M" font-weight="600" font-size="14" fill="#D4AF6A" letter-spacing="3">ТҮРКИЯ</text></svg>`),
+// 8 CTA
+()=>shell('08',`<div class="eye" style="top:400px">ТАПСЫРЫС</div>
+ <div class="ttl" style="top:445px;font-size:92px"><span style="color:#fff">Өз иісіңізді</span><br><i class="foil">таңдаңыз</i></div>
+ ${ped(540,1290,640)}${prd('ganymed','pair',600,540,1290,2)}
+ <div class="btn" style="top:1365px">${WA}WhatsApp арқылы жазыңыз</div>
+ <div class="sub" style="top:1500px;font-size:26px">@zamzam_muslim_products<br>Алматы · Қазақстан бойынша жеткізу</div>`),
+];
+function show(i){document.getElementById('root').innerHTML=PAGES[i]();}
+show(+(location.hash.slice(1)||0));
+</script></body></html>
