@@ -91,8 +91,8 @@ CATS.forEach((c,ci)=>{const d=document.createElement('div');d.className='abs car
  let mini='';const L=c.c.slice(0,4);L.forEach(([n],j)=>{const h=330,w=SZ[n][0]*h/SZ[n][1];const cx=195+j*230;mini+=`<img class="mini" id="k${ci}_${j}" src="img/${n}.png" style="height:${h}px;left:${cx-w/2}px;top:${1460-h}px">`});
  d.innerHTML=`<div class="cnum">0${ci+1}</div><div class="ctl">${c.t}</div><div class="csub">${c.s}</div>${mini}`;$('cards').appendChild(d)});
 // intro row
-['strawberry','japcherry','vanilla','seaweed','violet'].forEach((n,j)=>{const h=[470,540,620,540,470][j];const w=SZ[n][0]*h/SZ[n][1];const cx=[150,330,540,750,930][j];
- const im=document.createElement('img');im.src=`img/${n}.png`;im.className='mini';im.id='ir'+j;im.style.cssText=`height:${h}px;left:${cx-w/2}px;top:${1400-h}px;z-index:${j==2?3:(j==1||j==3?2:1)}`;$('i_row').appendChild(im)});
+['strawberry','japcherry','vanilla','seaweed'].forEach((n,j)=>{const h=420;const w=SZ[n][0]*h/SZ[n][1];const cx=140+j*267;
+ const im=document.createElement('img');im.src=`img/${n}.png`;im.className='mini';im.id='ir'+j;im.style.cssText=`height:${h}px;left:${cx-w/2}px;top:${1400-h}px;z-index:1`;$('i_row').appendChild(im)});
 // grid 7x4
 const ALL=CATS.flatMap(c=>c.c.map(p=>p[0]));
 ALL.forEach((n,i)=>{const r=Math.floor(i/7),c=i%7;const h=235,w=SZ[n][0]*h/SZ[n][1];const cx=90+c*150,bot=600+r*250;
@@ -112,7 +112,7 @@ window.render=function(t){
  // intro
  const io=1-pr(t,T0-.35,.35);$('intro').style.opacity=io;$('intro').style.visibility=io>0?'visible':'hidden';
  if(io>0){center($('i_chip'));vis($('i_chip'),t,.1,99,{dy:-20,scale0:.8});vis($('i_t1'),t,.25,99,{dy:50,scale0:.8});vis($('i_t2'),t,.55,99,{dy:30});
-  for(let j=0;j<5;j++){const e=$('ir'+j);const q=pr(t,.6+[.3,.15,0,.15,.3][j],.6);e.style.opacity=q;e.style.transform=`translateY(${(160*(1-eo(q))+6*Math.sin(t*2.2+j)).toFixed(1)}px)`}
+  for(let j=0;j<4;j++){const e=$('ir'+j);const q=pr(t,.6+j*.12,.6);e.style.opacity=q;e.style.transform=`translateY(${(160*(1-eo(q))+0).toFixed(1)}px)`}
   vis($('i_badge'),t,1.5,99,{dy:0,scale0:.2,blur:4,extra:`rotate(${(-8+3*Math.sin(t*3)).toFixed(2)}deg)`});}
  // stage
  const stOn=t>=T0-.1&&t<GRID0+.3;$('stage').style.visibility=stOn?'visible':'hidden';
