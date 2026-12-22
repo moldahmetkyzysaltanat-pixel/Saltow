@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:PF;src:url(PF800.ttf);font-weight:800}
+@font-face{font-family:PF;src:url(PF600i.ttf);font-style:italic;font-weight:600}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M;color:#161746}
+.s{position:absolute;inset:0;display:none;overflow:hidden;background:#F6F5FB}
+.a{position:absolute}
+.logo{position:absolute;left:50%;top:120px;height:96px;transform:translateX(-50%)}
+.kick{position:absolute;left:0;right:0;text-align:center;font-weight:800;font-size:28px;letter-spacing:.28em;color:#5A5DB8}
+.h{position:absolute;left:60px;right:60px;text-align:center;font-weight:900;font-size:76px;line-height:1.08}
+.pi{position:absolute;font-family:PF;font-style:italic;font-weight:600}
+.p{position:absolute;filter:drop-shadow(0 22px 22px rgba(22,23,70,.22))}
+.lab{position:absolute;width:250px;text-align:center}
+.lab b{display:block;font-size:27px;font-weight:800;line-height:1.15}
+.lab i{display:block;font-style:normal;font-size:17px;font-weight:700;letter-spacing:.14em;color:#6B6E9E;margin-top:5px}
+.seal{position:absolute;width:190px;height:190px;border-radius:50%;background:#161746;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:7px solid #fff;box-shadow:0 18px 40px rgba(22,23,70,.3)}
+.seal b{font-size:66px;font-weight:900;line-height:.9}.seal span{font-size:24px;font-weight:800;letter-spacing:.14em}
+.blob{position:absolute;border-radius:50%;filter:blur(10px)}
+.num{position:absolute;font-family:PF;font-weight:800;color:transparent;-webkit-text-stroke:3px rgba(22,23,70,.16);line-height:1}
+.card{position:absolute;background:#fff;border-radius:36px;box-shadow:0 20px 50px rgba(22,23,70,.10)}
+.pill{display:inline-block;padding:14px 30px;border-radius:40px;background:#161746;color:#fff;font-weight:800;font-size:30px;letter-spacing:.08em}
+.foot{position:absolute;left:0;right:0;top:1560px;text-align:center}
+</style></head><body>
+<div id="root"></div>
+<script>
+const SZ={"almond": [378, 763], "bergamot": [499, 893], "bubblegum": [522, 892], "candy": [466, 762], "caramel": [504, 872], "chocolate": [466, 889], "cinnamon": [491, 845], "citrus": [502, 820], "coconut": [495, 884], "coffee": [484, 872], "flowergarden": [484, 854], "honeysuckle": [487, 786], "japcherry": [465, 862], "jasmine": [447, 921], "linden": [469, 847], "mango": [480, 888], "peach": [418, 746], "pineapple": [447, 810], "powder": [523, 749], "sandalwood": [423, 769], "seaweed": [407, 793], "spring": [425, 796], "strawberry": [479, 889], "vanilla": [550, 938], "violet": [440, 805], "whitelily": [427, 737], "whitesoap": [550, 887], "wildberries": [488, 788]};
+const CATS=[
+ {t:'Жемісті',s:'Шырынды әрі сергек',bg:'#FFE3D6',c:[['strawberry','Құлпынай','STRAWBERRY'],['mango','Манго','MANGO'],['peach','Шабдалы','PEACH'],['pineapple','Ананас','PINEAPPLE'],['citrus','Цитрус','CITRUS'],['wildberries','Жабайы жидектер','WILD BERRIES'],['coconut','Кокос','COCONUT'],['bergamot','Бергамот, пачули','BERGAMOT PATCHOULI']]},
+ {t:'Гүлді',s:'Нәзік әрі жұмсақ',bg:'#EDE3FA',c:[['japcherry','Жапон шиесі','JAPANESE CHERRY'],['jasmine','Жасмин','JASMINE'],['violet','Күлгін гүл','VIOLET'],['whitelily','Ақ лилия','WHITE LILY'],['spring','Көктемгі гүлдер','SPRING'],['flowergarden','Гүлді бақша','FLOWER GARDEN'],['honeysuckle','Балшырын гүлі','HONEYSUCKLE FLOWER'],['linden','Жөке, күміс жидек','LINDEN & SILVERBERRY']]},
+ {t:'Тәтті',s:'Жылы әрі жайлы',bg:'#FBE8CF',c:[['candy','Тәтті кәмпит','CANDY'],['bubblegum','Бабблгам','BUBBLEGUM'],['caramel','Кремді карамель','CREAM CARAMEL'],['chocolate','Шоколад','CHOCOLATE'],['vanilla','Ваниль','VANILLA'],['almond','Бадам','ALMOND'],['coffee','Кофе','COFFEE'],['cinnamon','Дәмдеуіш','CINNAMON']]},
+ {t:'Таза',s:'Тыныш әрі жеңіл',bg:'#DCEFF6',c:[['whitesoap','Ақ сабын','WHITE SOAP'],['powder','Пудра','POWDER'],['sandalwood','Сандал ағашы','SANDAL WOOD'],['seaweed','Теңіз балдырлары','SEAWEED']]}];
+function P(n,h,cx,bot,z=1){const [w0,h0]=SZ[n];const w=w0*h/h0;return `<img class="p" src="img/${n}.png" style="height:${h}px;left:${cx-w/2}px;top:${bot-h}px;z-index:${z}">`}
+function L(k,e,cx,top){return `<div class="lab" style="left:${cx-125}px;top:${top}px"><b>${k}</b><i>${e}</i></div>`}
+const logo='<img class="logo" src="zamzam-logo-navy.png">';
+const S=[];
+// 1 cover
+S.push(`<div class="s" style="background:#161746">
+ <div class="blob" style="left:-200px;top:900px;width:1480px;height:900px;background:radial-gradient(closest-side,rgba(120,124,230,.45),rgba(22,23,70,0))"></div>
+ <img class="logo" src="zamzam-logo-white.png">
+ <div class="kick" style="top:300px;color:#B9BBF2">AKSA · ТҮРКИЯ · HALAL</div>
+ <div class="a" style="left:0;right:0;top:350px;text-align:center;font-family:PF;font-weight:800;font-size:300px;line-height:1;color:#fff">100<span style="font-size:110px"> мл</span></div>
+ <div class="a" style="left:0;right:0;top:680px;text-align:center;color:#fff;font-weight:900;font-size:60px">28 хош иіс — бір сөреде</div>
+ <div class="card" style="left:50px;top:820px;width:980px;height:700px;border-radius:44px;background:#F6F5FB"></div>
+ ${P('strawberry',430,180,1440)}${P('japcherry',430,420,1440)}${P('vanilla',430,660,1440)}${P('seaweed',430,900,1440)}
+ <div class="a" style="left:0;right:0;top:1580px;text-align:center;color:#fff;font-size:34px;font-weight:700">Сізге қайсысы жақын? <span style="color:#B9BBF2">Келесі стористе →</span></div>
+</div>`);
+// 2 overview
+let ov='';CATS.forEach((c,i)=>{const y=340+i*300;ov+=`<div class="card" style="left:60px;top:${y}px;width:960px;height:270px;background:${c.bg}"></div>
+ <div class="a" style="left:110px;top:${y+50}px;font-family:PF;font-weight:800;font-size:110px;line-height:1;color:#161746">0${i+1}</div>
+ <div class="a" style="left:270px;top:${y+60}px;font-weight:900;font-size:58px">${c.t}</div>
+ <div class="a" style="left:272px;top:${y+135}px;font-weight:700;font-size:30px;color:#5A5DB8">${c.s}</div>
+ <div class="a" style="left:272px;top:${y+182}px;font-weight:800;font-size:26px;letter-spacing:.1em">${c.c.length} ХОШ ИІС</div>
+ ${P(c.c[0][0],235,790,y+255)}${P(c.c[1][0],235,925,y+255)}`});
+S.push(`<div class="s">${logo}<div class="kick" style="top:250px">AKSA 100 МЛ · 28 ХОШ ИІС</div>${ov}
+ <div class="foot" style="top:1600px;font-size:32px;font-weight:700;color:#5A5DB8">Әр топты келесі стористерден қараңыз</div></div>`);
+// 3-6 categories
+CATS.forEach((c,i)=>{let g='';const four=c.c.length==4;
+ c.c.forEach(([n,k,e],j)=>{const col=four?j%2:j%4,row=four?Math.floor(j/2):Math.floor(j/4);
+  const cx=four?320+col*440:150+col*260;const h=four?400:390;const bot=four?(970+row*530):(930+row*515);
+  g+=P(n,h,cx,bot)+L(k,e,cx,bot+14)});
+ S.push(`<div class="s">${logo}
+  <div class="blob" style="left:-240px;top:280px;width:1560px;height:1350px;background:radial-gradient(closest-side,${c.bg},rgba(246,245,251,0))"></div>
+  <div class="num" style="right:40px;top:220px;font-size:260px">0${i+1}</div>
+  <div class="kick" style="top:260px;text-align:left;left:70px">AKSA 100 МЛ · ${i+1} / 4</div>
+  <div class="a" style="left:70px;top:300px;font-weight:900;font-size:92px">${c.t}</div>
+  <div class="pi" style="left:72px;top:405px;font-size:44px;color:#5A5DB8">${c.s}</div>
+  ${g}</div>`)});
+// 7 room guide
+const R=[['Қонақ бөлме','Тәтті, гүлді','vanilla','japcherry'],['Жатын бөлме','Таза, нәзік','powder','whitelily'],['Ас үй','Жемісті','citrus','strawberry'],['Ванна бөлмесі','Таза, сергек','whitesoap','seaweed'],['Кеңсе, дүкен','Жылы, терең','sandalwood','coffee']];
+let rg='';R.forEach(([a,b,p1,p2],i)=>{const y=420+i*225;rg+=`<div class="card" style="left:60px;top:${y}px;width:960px;height:200px"></div>
+ <div class="a" style="left:110px;top:${y+48}px;font-weight:900;font-size:46px">${a}</div>
+ <div class="a" style="left:112px;top:${y+112}px;font-weight:700;font-size:30px;color:#5A5DB8">${b}</div>
+ ${P(p1,180,790,y+190)}${P(p2,180,920,y+190)}`});
+S.push(`<div class="s">${logo}<div class="kick" style="top:250px">КЕҢЕС</div><div class="h" style="top:290px;font-size:68px">Қай бөлмеге қайсысы?</div>${rg}
+ <div class="foot" style="top:1570px;font-size:30px;font-weight:700;color:#6B6E9E">Бұл тек кеңес: ең бастысы — өзіңізге ұнайтын иіс</div></div>`);
+// 8 CTA
+S.push(`<div class="s" style="background:#161746">
+ <img class="logo" src="zamzam-logo-white.png">
+ <div class="a" style="left:0;right:0;top:300px;text-align:center;color:#fff;font-weight:900;font-size:80px;line-height:1.1">Сізге қайсысы<br>ұнады?</div>
+ <div class="a" style="left:0;right:0;top:500px;text-align:center;color:#B9BBF2;font-weight:700;font-size:36px">Иістің атын бізге жазыңыз</div>
+ <div class="card" style="left:90px;top:610px;width:900px;height:520px;background:#F6F5FB"></div>
+ ${P('mango',380,250,1080)}${P('violet',380,540,1080)}${P('caramel',380,830,1080)}
+ <div class="a" style="left:0;right:0;top:1180px;text-align:center"><span class="pill" style="background:#22C55E;font-size:40px;padding:22px 48px">WhatsApp — профильдегі сілтеме</span></div>
+ <div class="a" style="left:0;right:0;top:1320px;text-align:center;color:#fff;font-weight:800;font-size:36px">Алматы · Қазақстан бойынша жеткізу</div>
+ <div class="a" style="left:0;right:0;top:1390px;text-align:center;color:#B9BBF2;font-weight:700;font-size:32px">@zamzam_muslim_products</div>
+</div>`);
+document.getElementById('root').innerHTML=S.join('');
+window.show=i=>{document.querySelectorAll('.s').forEach((e,k)=>e.style.display=k==i?'block':'none')};show(0);
+</script></body></html>
