@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:M;src:url(Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:PF;src:url(PF800.ttf);font-weight:800}
+@font-face{font-family:PF;src:url(PF600i.ttf);font-style:italic;font-weight:600}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#161746;background:#F4F4FD}
+.abs{position:absolute}
+#bg{left:0;top:0;width:1080px;height:1920px;background:linear-gradient(180deg,#FBFAFF 0%,#EFEEFD 50%,#E1E2F8 100%)}
+#tint{left:-260px;top:330px;width:1600px;height:1300px;border-radius:50%;opacity:.0}
+#logo{left:50%;top:56px;height:118px;margin-left:-59px}
+.chip{position:absolute;height:72px;border-radius:36px;padding:0 30px;background:#fff;color:#161746;font-weight:800;font-size:30px;letter-spacing:.12em;display:flex;align-items:center;gap:12px;box-shadow:0 14px 34px rgba(22,23,70,.12);white-space:nowrap}
+.chip.navy{background:#161746;color:#fff}
+.cap{left:0;width:1080px;top:1490px;text-align:center}
+.l1{font-weight:900;font-size:66px;line-height:1.1;color:#161746}
+.l2wrap{margin-top:18px}
+.l2{display:inline-block;font-weight:800;font-size:34px;letter-spacing:.14em;padding:14px 34px 16px;border-radius:30px;background:#161746;color:#fff;box-shadow:0 14px 34px rgba(22,23,70,.22)}
+.prod{position:absolute;filter:drop-shadow(0 30px 30px rgba(22,23,70,.28))}
+.ghost{position:absolute;left:0;top:470px;white-space:nowrap;font-weight:900;font-size:190px;letter-spacing:.02em;color:transparent;-webkit-text-stroke:3px rgba(22,23,70,.10)}
+.cnt{position:absolute;right:70px;top:250px;font-weight:800;font-size:30px;letter-spacing:.1em;color:#5A5DB8}
+.cnt b{font-size:56px;color:#161746;letter-spacing:0}
+.card{left:0;top:0;width:1080px;height:1920px}
+.cnum{position:absolute;left:0;right:0;top:560px;text-align:center;font-family:PF;font-weight:800;font-size:300px;line-height:1;color:transparent;-webkit-text-stroke:4px #161746}
+.ctl{position:absolute;left:0;right:0;top:900px;text-align:center;font-weight:900;font-size:110px;letter-spacing:.06em}
+.csub{position:absolute;left:0;right:0;top:1040px;text-align:center;font-size:38px;font-weight:700;color:#5A5DB8}
+.mini{position:absolute;filter:drop-shadow(0 16px 18px rgba(22,23,70,.25))}
+#veil{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 42%,#FFFFFF 0,#EFEEFD 55%,#DCDDF6 100%)}
+.ped{position:absolute;left:190px;top:1350px;width:700px;height:80px;border-radius:50%;background:radial-gradient(ellipse,rgba(22,23,70,.18),rgba(22,23,70,0) 70%)}
+</style></head><body>
+<div id="bg" class="abs"></div>
+<div id="tint" class="abs"></div>
+<img id="logo" class="abs" src="zamzam-logo-navy.png">
+
+<!-- intro -->
+<div id="intro" class="abs" style="left:0;top:0;width:1080px;height:1500px">
+ <div id="i_chip" class="chip navy" style="left:0;top:250px">AKSA · ТҮРКИЯ · HALAL</div>
+ <div id="i_t1" class="abs" style="left:0;width:1080px;top:380px;text-align:center;font-family:PF;font-weight:800;font-size:170px;line-height:1">AKSA</div>
+ <div id="i_t2" class="abs" style="left:0;width:1080px;top:560px;text-align:center;font-weight:900;font-size:64px;letter-spacing:.04em">диффузорлары</div>
+ <div id="i_row" class="abs" style="left:0;top:0;width:1080px;height:1500px"></div>
+ <div id="i_badge" class="abs" style="left:770px;top:640px;width:240px;height:240px;border-radius:50%;background:#161746;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;border:9px solid #fff;box-shadow:0 22px 48px rgba(22,23,70,.35);z-index:5">
+  <div style="font-size:100px;font-weight:900;line-height:.9">28</div><div style="font-size:24px;font-weight:800;letter-spacing:.14em">ХОШ ИІС</div></div>
+</div>
+
+<!-- product stage -->
+<div id="stage" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+ <div id="ghost" class="ghost"></div>
+ <div class="ped"></div>
+ <div id="cat" class="chip navy" style="left:70px;top:250px"></div>
+ <div id="cnt" class="cnt"><b id="cn">01</b> / 28</div>
+ <div id="prods"></div>
+ <div id="caps"></div>
+</div>
+
+<!-- category cards -->
+<div id="cards"></div>
+
+<!-- grid -->
+<div id="grid" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+ <div id="g_t" class="abs" style="left:0;width:1080px;top:255px;text-align:center;font-weight:900;font-size:60px">Бәрі — <span style="color:#5A5DB8">28 хош иіс</span></div>
+ <div id="g_box"></div>
+ <div id="g_cap" class="abs cap"><div class="l1">Сізге қайсысы ұнайды?</div><div class="l2wrap"><span class="l2">КОММЕНТАРИЙГЕ ЖАЗЫҢЫЗ</span></div></div>
+ <div id="wa" class="abs" style="left:0;top:1490px;height:120px;padding:0 60px;border-radius:60px;background:#22C55E;color:#fff;font-weight:900;font-size:44px;display:flex;align-items:center;gap:22px;box-shadow:0 18px 40px rgba(34,197,94,.4);white-space:nowrap">
+  <svg viewBox="0 0 24 24" width="64" height="64" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp — заказ</div>
+</div>
+
+<div id="veil" class="abs"></div>
+<img id="biglogo" class="abs" src="zamzam-logo-navy.png" style="left:50%;top:520px;width:520px;margin-left:-260px">
+<div id="outtag" class="abs" style="left:0;width:1080px;top:1280px;text-align:center">
+ <div style="font-size:42px;font-weight:900">AKSA диффузорлары</div>
+ <div style="margin-top:18px;font-size:30px;font-weight:700;color:#5A5DB8">Алматы · Қазақстан бойынша жеткізу</div>
+ <span style="display:inline-block;margin-top:30px;font-size:36px;font-weight:800;padding:16px 36px;border-radius:30px;background:#161746;color:#fff">@zamzam_muslim_products</span></div>
+<script>
+const SZ={almond:[378,763],bergamot:[499,893],bubblegum:[522,892],candy:[466,762],caramel:[504,872],chocolate:[466,889],cinnamon:[491,845],citrus:[502,820],coconut:[495,884],coffee:[484,872],flowergarden:[484,854],honeysuckle:[487,786],japcherry:[465,862],jasmine:[447,921],linden:[469,847],mango:[480,888],peach:[418,746],pineapple:[447,810],powder:[523,749],sandalwood:[423,769],seaweed:[407,793],spring:[425,796],strawberry:[479,889],vanilla:[550,938],violet:[440,805],whitelily:[427,737],whitesoap:[550,887],wildberries:[488,788]};
+const CATS=[
+ {t:'ЖЕМІСТІ',s:'Шырынды әрі сергек',c:[['strawberry','Құлпынай','STRAWBERRY','#F2A3A0'],['mango','Манго','MANGO','#FFC98A'],['peach','Шабдалы','PEACH','#FFC2A0'],['pineapple','Ананас','PINEAPPLE','#FBE38A'],['citrus','Цитрус','CITRUS','#F8EA90'],['wildberries','Жабайы жидектер','WILD BERRIES','#F0A1AE'],['coconut','Кокос','COCONUT','#EADBC6'],['bergamot','Бергамот пен пачули','BERGAMOT PATCHOULI','#CDE59A']]},
+ {t:'ГҮЛДІ',s:'Нәзік әрі жұмсақ',c:[['japcherry','Жапон шиесі','JAPANESE CHERRY','#F7B9C6'],['jasmine','Жасмин','JASMINE','#DCEBC0'],['violet','Күлгін гүл','VIOLET','#CDB8F0'],['whitelily','Ақ лилия','WHITE LILY','#D6EDC2'],['spring','Көктемгі гүлдер','SPRING','#F9C0B0'],['flowergarden','Гүлді бақша','FLOWER GARDEN','#D9C6F0'],['honeysuckle','Балшырын гүлі','HONEYSUCKLE FLOWER','#FBDD92'],['linden','Жөке мен күміс жидек','LINDEN & SILVERBERRY','#E2EDA2']]},
+ {t:'ТӘТТІ',s:'Жылы әрі жайлы',c:[['candy','Тәтті кәмпит','CANDY','#F4B0C6'],['bubblegum','Бабблгам','BUBBLEGUM','#FBB6D2'],['caramel','Кремді карамель','CREAM CARAMEL','#F1C996'],['chocolate','Шоколад','CHOCOLATE','#D9B79A'],['vanilla','Ваниль','VANILLA','#F6E2A8'],['almond','Бадам','ALMOND','#EFCFAE'],['coffee','Кофе','COFFEE','#D7BBA0'],['cinnamon','Дәмдеуіш','CINNAMON','#E9B58E']]},
+ {t:'ТАЗА',s:'Тыныш әрі жеңіл',c:[['whitesoap','Ақ сабын','WHITE SOAP','#BFE3F5'],['powder','Пудра','POWDER','#F3D2C8'],['sandalwood','Сандал ағашы','SANDAL WOOD','#E6C9A4'],['seaweed','Теңіз балдырлары','SEAWEED','#A8DDE6']]},
+];
+const T0=3.2,CARD=1.2,PS=1.5;
+const SL=[];let t=T0,idx=0;CATS.forEach((c,ci)=>{SL.push({type:'card',ci,a:t,b:t+CARD});t+=CARD;c.c.forEach(p=>{SL.push({type:'p',ci,p,a:t,b:t+PS,i:idx++});t+=PS})});
+const GRID0=t,CTA=GRID0+5.4,OUT=CTA+3.2,END=OUT+2.6;
+const $=id=>document.getElementById(id);
+// build products
+SL.filter(s=>s.type=='p').forEach(s=>{const [n,kk,en]=s.p;const [w,h]=SZ[n];const H=860,W=w*H/h;const im=document.createElement('img');im.src=`img/${n}.png`;im.className='prod';im.id='p'+s.i;
+ im.style.cssText=`height:${H}px;width:${W}px;left:${540-W/2}px;top:${1390-H}px`;$('prods').appendChild(im);
+ const c=document.createElement('div');c.className='abs cap';c.id='c'+s.i;c.innerHTML=`<div class="l1">${kk}</div><div class="l2wrap"><span class="l2">${en}</span></div>`;$('caps').appendChild(c)});
+// cards
+CATS.forEach((c,ci)=>{const d=document.createElement('div');d.className='abs card';d.id='k'+ci;
+ let mini='';const L=c.c.slice(0,4);L.forEach(([n],j)=>{const h=330,w=SZ[n][0]*h/SZ[n][1];const cx=195+j*230;mini+=`<img class="mini" id="k${ci}_${j}" src="img/${n}.png" style="height:${h}px;left:${cx-w/2}px;top:${1460-h}px">`});
+ d.innerHTML=`<div class="cnum">0${ci+1}</div><div class="ctl">${c.t}</div><div class="csub">${c.s}</div>${mini}`;$('cards').appendChild(d)});
+// intro row
+['strawberry','japcherry','vanilla','seaweed','violet'].forEach((n,j)=>{const h=[470,540,620,540,470][j];const w=SZ[n][0]*h/SZ[n][1];const cx=[150,330,540,750,930][j];
+ const im=document.createElement('img');im.src=`img/${n}.png`;im.className='mini';im.id='ir'+j;im.style.cssText=`height:${h}px;left:${cx-w/2}px;top:${1400-h}px;z-index:${j==2?3:(j==1||j==3?2:1)}`;$('i_row').appendChild(im)});
+// grid 7x4
+const ALL=CATS.flatMap(c=>c.c.map(p=>p[0]));
+ALL.forEach((n,i)=>{const r=Math.floor(i/7),c=i%7;const h=235,w=SZ[n][0]*h/SZ[n][1];const cx=90+c*150,bot=600+r*250;
+ const im=document.createElement('img');im.src=`img/${n}.png`;im.className='mini';im.id='g'+i;im.style.cssText=`height:${h}px;left:${cx-w/2}px;top:${bot-h}px`;$('g_box').appendChild(im)});
+const cl=x=>Math.max(0,Math.min(1,x));const eo=x=>1-Math.pow(1-x,4);const eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const back=x=>{const c=1.5,c3=c+1;return 1+c3*Math.pow(x-1,3)+c*Math.pow(x-1,2)};const pr=(t,a,d)=>cl((t-a)/d);
+function vis(el,t,a,b,{dy=30,dx=0,blur=10,scale0=1,inD=.45,outD=.3,extra=''}={}){
+ const pi=pr(t,a,inD),po=pr(t,b-outD,outD);const e=eo(pi);const op=pi*(1-po);
+ el.style.opacity=op.toFixed(3);el.style.filter=(blur*(1-e)+8*po)>0.05?`blur(${(blur*(1-e)+8*po).toFixed(2)}px)`:'none';
+ el.style.transform=`${extra} translate(${(dx*(1-e)).toFixed(1)}px,${(dy*(1-e)-14*po).toFixed(1)}px) scale(${(scale0+(1-scale0)*back(pi)).toFixed(4)})`;
+ el.style.visibility=op<=0.001?'hidden':'visible';return op}
+const center=el=>{el.style.left=((1080-el.offsetWidth)/2)+'px'};
+function hex(c){return [1,3,5].map(i=>parseInt(c.substr(i,2),16))}
+function mix(a,b,k){const A=hex(a),B=hex(b);return `rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')})`}
+window.render=function(t){
+ const outro=pr(t,OUT,.6);$('logo').style.opacity=(1-outro).toFixed(3);
+ // intro
+ const io=1-pr(t,T0-.35,.35);$('intro').style.opacity=io;$('intro').style.visibility=io>0?'visible':'hidden';
+ if(io>0){center($('i_chip'));vis($('i_chip'),t,.1,99,{dy:-20,scale0:.8});vis($('i_t1'),t,.25,99,{dy:50,scale0:.8});vis($('i_t2'),t,.55,99,{dy:30});
+  for(let j=0;j<5;j++){const e=$('ir'+j);const q=pr(t,.6+[.3,.15,0,.15,.3][j],.6);e.style.opacity=q;e.style.transform=`translateY(${(160*(1-eo(q))+6*Math.sin(t*2.2+j)).toFixed(1)}px)`}
+  vis($('i_badge'),t,1.5,99,{dy:0,scale0:.2,blur:4,extra:`rotate(${(-8+3*Math.sin(t*3)).toFixed(2)}deg)`});}
+ // stage
+ const stOn=t>=T0-.1&&t<GRID0+.3;$('stage').style.visibility=stOn?'visible':'hidden';
+ const so=pr(t,T0,.2)*(1-pr(t,GRID0-.1,.35));$('stage').style.opacity=so.toFixed(3);
+ let curP=null,tintCol='#EFEEFD';
+ SL.forEach(s=>{if(s.type!='p')return;const e=$('p'+s.i),c=$('c'+s.i);
+  const qi=eo(pr(t,s.a-.15,.55)),qo=eio(pr(t,s.b-.3,.45));
+  const on=t>s.a-.2&&t<s.b+.2;e.style.visibility=c.style.visibility=on?'visible':'hidden';if(!on)return;
+  const x=820*(1-qi)-820*qo;const r=8*(1-qi)-8*qo;const fl=8*Math.sin((t-s.a)*3);
+  e.style.transform=`translate(${x.toFixed(1)}px,${fl.toFixed(1)}px) rotate(${r.toFixed(2)}deg) scale(${(0.94+0.06*qi-0.06*qo+0.02*pr(t,s.a,PS)).toFixed(4)})`;
+  e.style.opacity=(Math.min(1,qi*1.4)*(1-qo*0.6)).toFixed(3);
+  vis(c,t,s.a+.05,s.b,{dy:24,inD:.3,outD:.2});
+  if(t>=s.a-.15&&t<s.b-.15)curP=s});
+ // ghost text, tint, counter, category
+ if(curP){const k=pr(t,curP.a-.15,.5);const prev=SL.filter(s=>s.type=='p'&&s.i==curP.i-1)[0];const pc=prev&&prev.ci==curP.ci?prev.p[3]:'#EFEEFD';
+  tintCol=mix(pc,curP.p[3],eio(k));$('ghost').textContent=(curP.p[2]+' · ').repeat(3);$('ghost').style.transform=`translateX(${(-((t-curP.a)*120)%2000-100).toFixed(1)}px)`;$('ghost').style.opacity=eo(k).toFixed(3);
+  $('cn').textContent=String(curP.i+1).padStart(2,'0');$('cat').textContent=CATS[curP.ci].t;center($('cat'));$('cat').style.left='70px';}
+ const inCard=SL.some(c=>c.type=='card'&&t>c.a-.2&&t<c.b-.05);const hud=curP&&!inCard?1:0;['cat','cnt','ghost'].forEach(k=>{$(k).style.visibility=hud?'visible':'hidden'});
+ const tint=$('tint');tint.style.background=`radial-gradient(closest-side,${tintCol},rgba(255,255,255,0))`;tint.style.opacity=(hud&&stOn?0.95:0).toString();
+ // cards
+ SL.filter(s=>s.type=='card').forEach(s=>{const d=$('k'+s.ci);const op=pr(t,s.a-.15,.3)*(1-pr(t,s.b-.2,.3));d.style.opacity=op.toFixed(3);d.style.visibility=op>0?'visible':'hidden';
+  if(op>0){const q=eo(pr(t,s.a-.15,.5));d.querySelector('.cnum').style.transform=`scale(${(0.7+0.3*back(pr(t,s.a-.15,.5))).toFixed(3)})`;d.querySelector('.ctl').style.transform=`translateY(${(40*(1-q)).toFixed(1)}px)`;
+   for(let j=0;j<4;j++){const m=$(`k${s.ci}_${j}`);const qq=pr(t,s.a+j*.07,.4);m.style.opacity=qq;m.style.transform=`translateY(${(120*(1-eo(qq))).toFixed(1)}px)`}}});
+ // grid
+ const go=pr(t,GRID0-.2,.3);$('grid').style.opacity=go;$('grid').style.visibility=go>0?'visible':'hidden';
+ if(go>0){center($('g_t'));vis($('g_t'),t,GRID0,99,{dy:-20});
+  ALL.forEach((n,i)=>{const e=$('g'+i);const q=pr(t,GRID0+.05+i*.045,.45);e.style.opacity=q;e.style.transform=`translateY(${(70*(1-eo(q))+4*Math.sin(t*2+i)).toFixed(1)}px) scale(${(0.6+0.4*back(q)).toFixed(3)})`});
+  vis($('g_cap'),t,GRID0+1.6,CTA,{dy:24});center($('wa'));vis($('wa'),t,CTA+.1,99,{dy:40,scale0:.5,extra:`scale(${(1+0.03*Math.sin(t*6)).toFixed(3)})`});}
+ const v=$('veil');v.style.opacity=outro.toFixed(3);v.style.visibility=outro>0?'visible':'hidden';
+ vis($('biglogo'),t,OUT+.3,999,{dy:30,scale0:.8,inD:.7});vis($('outtag'),t,OUT+.7,999,{dy:36,inD:.6});
+};
+window.END=END;render(0);
+</script></body></html>
