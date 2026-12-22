@@ -283,11 +283,14 @@ def main():
         w.setframerate(M.SR)
         w.writeframes(pcm.tobytes())
     ms = int(VO_AT * 1000)
+    mix = OUT.replace(".mp4", "_mix.wav")       # алдымен бөлек араластыру (AAC уақыт белгілері бұзылмас үшін)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vo, "-i", sw, "-filter_complex",
+                    f"[0:a]atempo={SPD},adelay={ms}|{ms},aformat=channel_layouts=stereo,aresample=48000[v];"
+                    f"[1:a]volume=0.5,aresample=48000[s];[v][s]amix=inputs=2:duration=longest:normalize=0,"
+                    f"afade=t=out:st={TOTAL - 0.6}:d=0.6[a]", "-map", "[a]", "-t", str(TOTAL), mix], check=True)
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
-                            "-r", str(FPS), "-i", "-", "-i", vo, "-i", sw, "-filter_complex",
-                            f"[1:a]atempo={SPD},adelay={ms}|{ms},volume=1.0[v];[2:a]volume=0.5[s];"
-                            f"[v][s]amix=inputs=2:duration=longest:normalize=0,afade=t=out:st={TOTAL - 0.6}:d=0.6[a]",
-                            "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "slow", "-crf", "19",
+                            "-r", str(FPS), "-i", "-", "-i", mix, "-map", "0:v", "-map", "1:a",
+                            "-c:v", "libx264", "-preset", "slow", "-crf", "19",
                             "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-t", str(TOTAL),
                             "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     rd = Reader()
@@ -295,8 +298,9 @@ def main():
         enc.stdin.write(compose(fi / FPS, rd).tobytes())
     enc.stdin.close()
     enc.wait()
-    for f in (vo, sw):
-        os.remove(f)
+    if not os.environ.get("KEEPTMP"):
+        for f in (vo, sw, mix):
+            os.remove(f)
     print("done")
 
 
