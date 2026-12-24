@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30 күн · 30 сабақ</title>
+<meta name="claude:search" content="TikTok мен Reels-ке арналған 30 күндік қазақша мотивациялық видео сериясының жоспары. Әр күнге қара-алтын стильдегі минималистік анимацияның алдын ала көрінісі, видео атауы, сипаттамасы және хэштегтері бар, оларды көшіруге болады. Жариялау кестесі және монетизация бойынша ескертпелер.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Unbounded:wght@800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060606;--card:#121110;--line:#2a2620;--ink:#f3efe6;--mut:#a59e8f;--gold:#f6b93b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1160px;margin:0 auto;padding:28px 16px 48px}
+h1{font:800 clamp(30px,5vw,48px)/1.08 Unbounded,Montserrat,sans-serif;margin:0 0 10px;letter-spacing:.5px}
+h1 b{color:var(--gold)}
+.lead{color:var(--mut);margin:0 0 26px;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:780px){.top{grid-template-columns:minmax(0,1fr)}.phone{max-width:340px;margin:0 auto;width:100%}}
+.phone{border-radius:26px;overflow:hidden;background:#000;border:1px solid var(--line);box-shadow:0 20px 70px rgba(246,185,59,.12)}
+canvas{display:block;width:100%;aspect-ratio:9/16}
+.pb{display:flex;gap:8px;padding:10px;background:#0d0c0b}
+button{font:inherit;color:inherit}
+.pb button,.cp{border:0;border-radius:12px;background:#1f1c17;min-height:44px;padding:0 14px;cursor:pointer}
+.pb button:hover,.cp:hover{background:#2c271f}
+.pb input{flex:1;accent-color:var(--gold)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.day h2{font:800 24px/1.2 Unbounded,Montserrat,sans-serif;margin:4px 0 14px}
+.tag{color:var(--gold);font-weight:700;font-size:14px;letter-spacing:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;position:relative}
+.card .k{font-size:13px;color:var(--mut);margin-bottom:4px}
+.card p{margin:0;padding-right:96px;white-space:pre-line}
+.cp{position:absolute;top:10px;right:10px;min-height:38px;font-size:14px}
+.say{margin:0;padding-left:20px;color:#d9d3c6}.say li{margin:4px 0}
+h3{font-size:19px;margin:36px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:8px;list-style:none;margin:0;padding:0}
+.grid button{width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:64px}
+.grid button:hover{border-color:#5a4a2a}
+.grid button.on{border-color:var(--gold);background:#1d1809}
+.grid b{display:block;color:var(--gold);font-size:13px}
+.grid span{font-size:14px;line-height:1.3;display:block}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.rules .card p{padding-right:0}
+.warn{border-color:#6b4f1d}
+.note{font-size:13px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>30 КҮН · <b>30 САБАҚ</b></h1>
+<p class="lead">TikTok пен Reels-ке арналған қазақша серия: қара фон, алтын жарық, сызықпен салынған кейіпкерлер, анық дикторлық дауыс. Әр видео 25–30 секунд, басында hook, соңында жазылуға шақыру бар.</p>
+
+<div class="top">
+<div class="phone">
+<canvas id="cv" width="540" height="960" aria-label="Күннің видеосының алдын ала көрінісі"></canvas>
+<div class="pb"><button id="pp" aria-label="Ойнату">▶</button><input id="sc" type="range" min="0" max="30" step="0.01" value="0" aria-label="Айналдыру"></div>
+</div>
+<div class="day">
+<div class="tag" id="dtag"></div>
+<h2 id="dtitle"></h2>
+<div class="card"><div class="k">TikTok сипаттамасы</div><p id="ddesc"></p><button class="cp" data-c="ddesc">Көшіру</button></div>
+<div class="card"><div class="k">Хэштегтер</div><p id="dtags"></p><button class="cp" data-c="dtags">Көшіру</button></div>
+<div class="card"><div class="k">Диктор мәтіні</div><ol class="say" id="dsay"></ol></div>
+<p class="note">Мұнда видео дыбыссыз көрсетіледі. Дауысы мен музыкасы бар MP4 файлдары репозиторийдегі <code>reels/out/</code> папкасында.</p>
+</div>
+</div>
+
+<h3>30 күн</h3>
+<ul class="grid" id="grid"></ul>
+
+<h3>Жариялау тәртібі</h3>
+<div class="rules">
+<div class="card"><div class="k">Уақыт</div><p>Күніне бір видео, кешкі 19:00–21:00 аралығында (Астана уақыты). Бір апта бойы күн сайын бірдей уақытта салыңыз, сосын қай уақытта көп қаралғанын TikTok аналитикасынан қараңыз.</p></div>
+<div class="card"><div class="k">Алғашқы сағат</div><p>Видео шыққан соң бірінші сағатта пікірлердің бәріне жауап беріңіз. Пікір көп болса, видео ұсынымдарға жиірек түседі.</p></div>
+<div class="card"><div class="k">Үш платформа</div><p>Бір видеоны TikTok-қа, YouTube Shorts-қа және Instagram Reels-ке салыңыз. Жұмыс біреу, ал аудиторияңыз үш есе көп.</p></div>
+<div class="card"><div class="k">Профиль</div><p>Аты мен сипаттамасы бір тақырыпты айтсын: «Күнделікті 30 секундтық сабақ: тәртіп, уақыт, өзіңді дамыту». Серияны «30 күн» деп атаңыз.</p></div>
+<div class="card warn"><div class="k">TikTok монетизациясы (менің білуімше, тексеріңіз)</div><p>TikTok-тың видеоға ақша төлейтін Creator Rewards бағдарламасы бар-жоғы елге байланысты. Менің білуімше, Қазақстанда ол қолжетімсіз, әрі ол тек 1 минуттан ұзын видеоларға ақша төлейді. Бұл серияның видеолары 30 секундтай.</p></div>
+<div class="card warn"><div class="k">Онда табысты қайдан табуға болады</div><p>YouTube Shorts-тың серіктестік бағдарламасы (YPP) Қазақстанда бар. TikTok-тан LIVE сыйлықтары мен жарнама келісімдері арқылы табыс табуға болады. Шарттарын YouTube Studio мен TikTok қосымшасынан тексеріңіз: мен ресми беттерді аша алмадым.</p></div>
+</div>
+<p class="note">Қаралым санына ешкім кепілдік бере алмайды. Бұл жоспар органикалық өсуге арналған.</p>
+</main>
+
+<script src="engine.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const TAGS='#мотивация #өзіңдідамыт #тәртіп #қазақша #30күн30сабақ #рекомендации #fyp #kazakhstan #саморазвитие';
+const QS=['Сен бүгін не бастайсың?','Сен қай жақтасың?','Пікірге жаз: келісесің бе?','Сенде қалай?','Бүгін байқап көресің бе?'];
+let S=[],cur=0,t=0,playing=false,last=0,TM=[];
+const R=Reel($('cv'));
+// silent preview: estimate each beat from text length (~14 chars per second)
+function timings(s){let c=0;return s.beats.map((b,i)=>{const v=Math.max(1.6,b.say.length/14),lead=i?0.1:0.3,o={s:c,v,vs:c+lead,e:c+lead+v+(i===s.beats.length-1?0.9:0.45)};c=o.e;return o})}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pick(i){cur=i;const s=S[i];TM=timings(s);R.load(s,TM);t=0;$('sc').max=TM[TM.length-1].e;
+  $('dtag').textContent=`${s.day}-КҮН / 30`;$('dtitle').textContent=s.title;
+  $('ddesc').textContent=`${s.title}${/[?!»]$/.test(s.title)?'':'.'} ${QS[i%QS.length]} Пікірге жаз.\n30 күн · 30 сабақ — ${s.day}/30`;
+  $('dtags').textContent=TAGS;
+  $('dsay').innerHTML=s.beats.map(b=>`<li>${esc(b.say)}</li>`).join('');
+  document.querySelectorAll('#grid button').forEach((b,j)=>b.classList.toggle('on',j===i));
+  try{localStorage.setItem('reels-day',i)}catch(e){}}
+function setPlay(v){playing=v;$('pp').textContent=v?'❚❚':'▶';$('pp').setAttribute('aria-label',v?'Кідірту':'Ойнату');if(v&&t>=+$('sc').max)t=0}
+$('pp').onclick=()=>setPlay(!playing);
+$('sc').oninput=()=>{t=+$('sc').value};
+$('grid').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(+b.dataset.i);setPlay(true);if(innerWidth<780)$('cv').scrollIntoView({behavior:'smooth',block:'center'})};
+document.querySelectorAll('.cp').forEach(b=>b.onclick=async()=>{try{await navigator.clipboard.writeText($(b.dataset.c).textContent);b.textContent='Көшірілді'}catch(e){b.textContent='Көшірілмеді'}setTimeout(()=>b.textContent='Көшіру',1500)});
+function frame(now){const dt=Math.min((now-(last||now))/1000,.1);last=now;if(playing){t+=dt;if(t>=+$('sc').max){t=+$('sc').max;setPlay(false)}}$('sc').value=t;R.draw(t);requestAnimationFrame(frame)}
+fetch('scripts.json').then(r=>r.json()).then(d=>{S=d;
+  $('grid').innerHTML=S.map((s,i)=>`<li><button data-i="${i}"><b>${s.day}-КҮН</b><span>${esc(s.title)}</span></button></li>`).join('');
+  let i=0;try{i=+(localStorage.getItem('reels-day')||0)}catch(e){}pick(Math.min(i,S.length-1));requestAnimationFrame(frame)});
+}
+</script>
+</body>
+</html>
