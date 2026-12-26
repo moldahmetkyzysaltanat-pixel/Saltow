@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Орамал — 3 сериялы AI-сериал</title>
+<meta name="claude:search" content="«Орамал» атты 3 сериялы қазақша қысқа AI-сериалдың өндіріс пакеті: келін орамал тағады, ата оған қарсы болады, соңында отбасы бір-бірін түсінеді. Кейіпкерлердің сипаттамасы, әр кадрға суретке және видеоға арналған ағылшынша промпттар, қазақша диалогтар, субтитрлер, hook, сипаттама мен хэштегтер, монтаж нұсқаулығы. Промпттарды бір басумен көшіруге болады.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141012);--ink:light-dark(#1d1a1b,#f3eeea);--mut:light-dark(#6a6264,#b3a9a6);--card:light-dark(#f6f2ef,#1f191b);--line:light-dark(#e6ded9,#3a3033);--red:light-dark(#9c1f3a,#e0577a);--navy:light-dark(#1f3a5f,#8fb3e0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1100px;margin:0 auto;padding:0 16px 56px}
+.hero{background:var(--red);color:#fff;margin:0 -16px;padding:34px 16px 30px}
+.hero>div{max-width:1100px;margin:0 auto}
+.orn{display:block;width:100%;height:28px;margin-bottom:18px;opacity:.55}
+h1{font-size:clamp(40px,8vw,68px);line-height:1.02;margin:0 0 10px;font-weight:800}
+.hero p{margin:0;max-width:60ch;font-size:17px;opacity:.95}
+.eps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:24px}
+.eps a{display:block;background:rgba(255,255,255,.12);border-radius:14px;padding:14px 16px;color:#fff;text-decoration:none}
+.eps a:hover{background:rgba(255,255,255,.2)}
+.eps b{display:block;font-size:19px}.eps span{font-size:14px;opacity:.9}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding:14px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:2}}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:999px;background:var(--card)}
+h2{font-size:clamp(26px,4vw,36px);line-height:1.1;margin:40px 0 8px}
+h2 small{display:block;font-size:15px;color:var(--red);font-weight:700;margin-bottom:6px}
+.sec-lead{color:var(--mut);margin:0 0 18px;max-width:68ch}
+.chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;position:relative}
+.card h3{margin:0 0 2px;font-size:19px}.card .role{color:var(--red);font-weight:700;font-size:14px}
+.card p{margin:6px 0 0}
+.pr{font-size:14px;color:var(--mut);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px;position:relative;padding-right:94px;overflow-wrap:anywhere}
+.pr i{display:block;font-style:normal;font-weight:700;color:var(--navy);font-size:12px;margin-bottom:2px}
+.cp{position:absolute;top:8px;right:8px;border:0;border-radius:9px;background:var(--red);color:#fff;font:600 13px Montserrat,sans-serif;min-height:36px;padding:0 12px;cursor:pointer}
+.cp:hover{filter:brightness(1.1)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.hook{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin-bottom:14px}
+.hook .card b{font-size:18px}
+.shot{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;border-top:1px solid var(--line);padding:16px 0}
+.num{font-size:30px;font-weight:800;color:var(--red);line-height:1}
+.num small{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-top:6px}
+.shot h4{margin:0;font-size:17px}
+.say{margin:8px 0 0;font-weight:600}
+.say em{font-style:normal;color:var(--red)}
+.sub{font-size:14px;color:var(--mut);margin-top:4px}
+.big{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 4px}
+.big button{border:0;border-radius:12px;background:var(--navy);color:#fff;font:700 15px Montserrat,sans-serif;min-height:46px;padding:0 18px;cursor:pointer}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px 14px 62px;position:relative}
+.steps li::before{content:counter(s);position:absolute;left:16px;top:12px;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:800;display:grid;place-items:center}
+.steps b{display:block}
+.note{font-size:14px;color:var(--mut)}
+.warn{border-color:var(--red)}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div>
+<svg class="orn" viewBox="0 0 600 28" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14 Q15 0 30 14 T60 14 T90 14 T120 14 T150 14 T180 14 T210 14 T240 14 T270 14 T300 14 T330 14 T360 14 T390 14 T420 14 T450 14 T480 14 T510 14 T540 14 T570 14 T600 14" fill="none" stroke="#fff" stroke-width="3"/><path d="M0 14 Q15 28 30 14 T60 14 T90 14 T120 14 T150 14 T180 14 T210 14 T240 14 T270 14 T300 14 T330 14 T360 14 T390 14 T420 14 T450 14 T480 14 T510 14 T540 14 T570 14 T600 14" fill="none" stroke="#fff" stroke-width="3"/></svg>
+<h1>Орамал</h1>
+<p>Келін алғаш рет орамал тағады, ал атасы оған қарсы. Үш сериялы қысқа отбасылық драма: әр серия шамамен бір минут, Reels пен TikTok-қа арналған тік формат.</p>
+<div class="eps" id="eps"></div>
+</div></header>
+
+<nav class="scroll" aria-label="Бөлімдер"><a href="#chars">Кейіпкерлер</a><a href="#style">Стиль</a><a href="#ep1">1-серия</a><a href="#ep2">2-серия</a><a href="#ep3">3-серия</a><a href="#post">Жариялау</a><a href="#how">Қалай жасау</a></nav>
+
+<section id="chars">
+<h2><small>Әр кадрда бір адам болып көрінуі үшін</small>Кейіпкерлер</h2>
+<p class="sec-lead">Алдымен әр кейіпкердің бір портретін жасап алыңыз. Сосын әр кадрды сол портретті үлгі (reference) етіп жасаңыз: Nano Banana мен Kling-те суретті үлгі ретінде қосуға болады. Сонда кейіпкердің беті сериядан серияға өзгермейді.</p>
+<div class="chars" id="charlist"></div>
+</section>
+
+<section id="style">
+<h2><small>Әр суреттің промптына автоматты қосылған</small>Стиль</h2>
+<div class="card"><div class="pr"><i>STYLE</i><span id="stylep"></span><button class="cp">Көшіру</button></div>
+<p class="note">Бұл бетте әр кадрдың суреттік промптының соңына осы стиль бұрыннан қосылған, бөлек қосудың керегі жоқ.</p></div>
+</section>
+
+<div id="episodes"></div>
+
+<section id="post">
+<h2><small>Сипаттама, хэштег, мұқаба</small>Жариялау</h2>
+<div class="chars" id="postlist"></div>
+<p class="note">Сериал AI арқылы жасалғанын белгілеңіз: Instagram-да «AI info» белгісін, TikTok-та «AI-generated content» белгісін қосыңыз. Платформалар соны талап етеді, әрі сізге сенім артады.</p>
+</section>
+
+<section id="how">
+<h2><small>Тегін және арзан құралдармен</small>Қалай жасау керек</h2>
+<ol class="steps">
+<li><b>Кейіпкерлердің портреттері</b>Nano Banana-ға (Gemini қосымшасында) кейіпкерлер бөліміндегі промпттарды беріп, әрқайсысының бір портретін жасаңыз. Ұнағанын сақтап қойыңыз.</li>
+<li><b>Кадрлардың суреттері</b>Әр кадрдың «Сурет» промптын беріп, оған керекті кейіпкердің портретін үлгі ретінде қосыңыз. Бір кадрға 2–3 нұсқа жасап, ең жақсысын таңдаңыз.</li>
+<li><b>Суретті қозғалту</b>Kling немесе Veo-да «image to video» режимін таңдап, кадрдың суретін және «Қозғалыс» промптын беріңіз. Ұзақтығы 5 секунд. Біреуі шықпаса, промптты өзгертпей қайта жасатыңыз.</li>
+<li><b>Дауыс</b>Диалогтарды өзіңіз және таныстарыңыз оқып, телефонға жазыңыз: тірі дауыс ең жақсы әсер береді. Kling-тегі «lip sync» ерінді дауысқа сәйкестендіреді.</li>
+<li><b>Монтаж</b>CapCut-қа кадрларды ретімен қойып, дауысты, баяу домбыра не фортепиано әуенін және субтитрлерді қосыңыз. Соңғы кадрда «Жалғасы бар…» жазуы 1,5 секунд тұрсын.</li>
+<li><b>Маған жіберіңіз</b>Kling-тен шыққан кадрларды жіберсеңіз, оларды дауыс, музыка және субтитрмен бір видеоға мен де жинап бере аламын.</li>
+</ol>
+<div class="card warn" style="margin-top:12px"><p>Kling, Veo сияқты видео-генераторлардың көбі ақылы немесе күніне бірнеше видео ғана тегін береді. Бір серияға 10 кадр керек, сондықтан бір серияны 2–3 күнге бөліп жасауға болады. Бағалары мен лимиттерін сол сервистердің өзінен тексеріңіз.</p></div>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const C={
+AIG:'Aigerim, a 24-year-old Kazakh woman with a soft oval face, warm dark-brown almond-shaped eyes, natural light makeup and gentle features',
+SCARF:'wearing an elegant cream silk headscarf wrapped neatly around her head and neck, modest long-sleeved dusty-rose dress',
+NOSC:'her long dark hair loosely tied back, no headscarf, modest long-sleeved dusty-rose dress',
+ASK:'Askar, a 27-year-old Kazakh man with short neat black hair, a light trimmed beard and kind tired eyes, wearing a navy knit sweater',
+ATA:'Murat, a 63-year-old Kazakh grandfather with a stern face, deep wrinkles, short grey hair and a thick grey moustache, wearing a dark grey wool vest over a white shirt',
+ENE:'Saule, a 58-year-old Kazakh woman with a kind round face and grey-streaked hair in a low bun, wearing a soft green cardigan',
+MOM:'a Kazakh village woman in her 40s in the 1970s with a calm kind face, wearing a traditional white Kazakh headscarf (ak zhaulyk) and a simple dark dress',
+BOY:'an 8-year-old Kazakh boy in the 1970s with a short haircut, simple striped shirt',
+HOME:'a warm modern Kazakh family apartment in Almaty with subtle Kazakh ornament patterns on cushions and a carpet, warm tungsten lighting'};
+const STYLE='cinematic photorealistic film still, 35mm lens, shallow depth of field, soft film grain, natural skin texture, emotional family drama, vertical 9:16 composition';
+const fill=s=>s.replace(/\{(\w+)\}/g,(m,k)=>C[k]||m);
+const MOVE=' Natural realistic motion, stable face and hands, no distortion, 5 seconds, vertical 9:16.';
+const chars=[
+ ['Айгерім','Келін, 24 жаста','Жұмсақ мінезді, сабырлы. Орамал тағуды көптен бері ойлап жүрген, бұл — өзінің шешімі.','{AIG}, {SCARF}, portrait, soft window light, '],
+ ['Асқар','Күйеуі, 27 жаста','Әйелін де, әкесін де жақсы көреді. Екі оттың ортасында қалады.','{ASK}, portrait, '],
+ ['Мұрат ата','Ата, 63 жаста','Зейнеттегі мектеп директоры. Қатал, бірақ келінін жақсы көреді. Оның қарсылығы — «адамдар не дейді» және келіннің болашағы үшін алаңдау.','{ATA}, portrait, '],
+ ['Сәуле апа','Ене, 58 жаста','Отбасының жылуы. Ерін анасының ақ жаулығын еске салып, жүрегін жібітеді.','{ENE}, portrait, ']];
+const eps=[
+{id:'ep1',name:'Алғашқы таң',cliff:'«Осы үйде тұрсаң — орамалды шеш.»',
+ hook:'Келін алғаш рет орамал тақты… Атасы не деді?',cover:'КЕЛІН ОРАМАЛ ТАҚТЫ… АТАСЫ НЕ ДЕДІ?',
+ music:'Баяу фортепиано, 9-кадрдан бастап төмен виолончель.',
+ shots:[
+ [5,'Айна алдында','{AIG}, standing in front of a bedroom mirror, carefully wrapping a cream silk headscarf around her head for the first time, nervous hopeful expression, morning light, {HOME}','Slow push-in on her face in the mirror as she gently tucks the edge of the scarf and takes a deep breath.','Айгерім (ішкі дауыс): «Бүгін мен алғаш рет орамал тағып шығамын.»','Экранда hook: «Келін алғаш рет орамал тақты… Атасы не деді?»'],
+ [5,'Есік алдында','{AIG}, {SCARF}, pausing at a half-open kitchen door, hand on the door frame, gathering courage, sounds of breakfast behind the door, {HOME}','She hesitates, closes her eyes for a second, then pushes the door open.','—','—'],
+ [6,'Таңғы ас','Wide shot of a Kazakh family breakfast table with tea, baursak and a samovar: {ATA} reading a newspaper, {ENE} pouring tea, {ASK} looking at his phone; {AIG}, {SCARF}, entering the kitchen, {HOME}','Gentle camera dolly forward; the mother-in-law looks up and smiles warmly.','Сәуле апа: «Ой, балам-ау, жарасып тұр ғой!»','Ой, балам-ау, жарасып тұр ғой!'],
+ [5,'Ата газетін түсіреді','Close-up of {ATA} slowly lowering his newspaper, his eyes fixed on something off-screen, his expression hardening, {HOME}','Very slow push-in; his eyebrows draw together, the newspaper lowers.','—','—'],
+ [5,'Кесе','Extreme close-up of an old man\'s hand setting a porcelain tea bowl (kese) down firmly on a wooden table, tea rippling, {HOME}','The bowl hits the table, tea ripples, a few drops spill.','—','—'],
+ [5,'«Бұл не?»','Medium close-up of {ATA} looking up sternly across the table, {HOME}','He speaks one short sentence quietly but firmly, lips moving.','Ата: «Бұл не, келін?»','Бұл не, келін?'],
+ [6,'Келіннің жауабы','Close-up of {AIG}, {SCARF}, eyes lowered respectfully then looking up with quiet confidence, {HOME}','She speaks softly, her hands holding each other in front of her.','Айгерім: «Ата… бұл — менің шешімім. Көптен бері ойлап жүр едім.»','Ата… бұл — менің шешімім.'],
+ [5,'Асқар үнсіз','Close-up of {ASK} looking from his father to his wife, torn and uncomfortable, {HOME}','He opens his mouth to speak, then stops and looks down.','—','—'],
+ [6,'Ата орнынан тұрады','{ATA} standing up from the breakfast table, chair pushed back, pointing finger slightly, family frozen around the table, {HOME}','He rises slowly and speaks, voice controlled but angry.','Ата: «Біздің үйде ешкім басын бүркеп жүрген емес. Адамдар не дейді?»','Адамдар не дейді?'],
+ [7,'Жалғасы бар','{AIG}, {SCARF}, eyes filled with tears, {ENE} gently placing a hand on her shoulder, in the background {ATA} walking out of the kitchen, {HOME}','The old man walks away; a single tear rolls down her cheek; slow fade.','Ата (кетіп бара жатып): «Осы үйде тұрсаң — орамалды шеш.»','«Жалғасы бар… 2-серия»']]},
+{id:'ep2',name:'Үнсіздік',cliff:'Ата ескі сандықтан бір түйіншек тапты.',
+ hook:'Атасы үш күн бойы келінімен сөйлеспеді…',cover:'АТАСЫ ҮШ КҮН СӨЙЛЕСПЕДІ',
+ music:'Тыныш домбыра, 9–10-кадрда жүрек соғысындай баяу дабыл.',
+ shots:[
+ [6,'Түнгі терезе','{AIG}, {SCARF}, sitting alone by a dark window at night, city lights outside, holding the edge of her scarf, thoughtful and sad, {HOME}','Slow pull-back; she breathes out and looks at the city lights.','Айгерім (ішкі дауыс): «Үш күн. Атам менімен бір ауыз сөйлескен жоқ.»','Экранда hook: «Атасы үш күн бойы келінімен сөйлеспеді…»'],
+ [5,'Дәлізде','Narrow apartment hallway: {AIG}, {SCARF}, greeting politely, while {ATA} walks past her without looking at her, {HOME}','He passes by without stopping; she turns her head after him.','Айгерім: «Қайырлы таң, ата.» (жауап жоқ)','Қайырлы таң, ата…'],
+ [5,'Аула','Courtyard of a Soviet-era apartment block in Almaty, two middle-aged neighbour women on a bench whispering and glancing at {AIG}, {SCARF}, who walks past carrying a shopping bag','The women lean towards each other and whisper; she walks on with her head held high.','Көрші: «Көрдің бе, Мұраттың келінін…»','—'],
+ [6,'Түнгі ас үй','Night kitchen lit by a single pendant lamp: {ASK} and {ATA} sitting across the table, a tense quiet argument, {HOME}','The son leans forward and speaks with emotion; the father looks away.','Асқар: «Әке, ол ешкімге зиян келтіріп жатқан жоқ қой.»','Ол ешкімге зиян келтіріп жатқан жоқ қой.'],
+ [6,'Атаның алаңы','Close-up of {ATA} at a night kitchen table, his anger mixed with worry, lamp light on his face, {HOME}','He speaks quietly, rubbing his forehead, then looks up.','Ата: «Мен оның болашағын ойлаймын. Жұмысқа алмай қалса ше?»','Мен оның болашағын ойлаймын.'],
+ [5,'Айна алдында','{AIG} in front of the bedroom mirror at night slowly starting to unwrap her cream headscarf, hands trembling, hesitating, {HOME}','Her hands pause halfway; she stops and holds the scarf.','—','—'],
+ [6,'Ене келеді','Study room with old books: {ENE} bringing a cup of tea to {ATA}, sitting down next to him, speaking gently, {HOME}','She sets the tea down and speaks softly, touching his arm.','Сәуле апа: «Мұрат, анаң жарықтық ақ жаулығын бір күн шешкен жоқ қой. Ұмыттың ба?»','Анаң ақ жаулығын бір күн шешкен жоқ қой.'],
+ [5,'Ата үнсіз','Close-up of {ATA} turning his face towards the window, jaw tight, eyes glistening, {HOME}','He stays silent; his jaw tightens; he blinks slowly.','—','—'],
+ [6,'Сандық','Late night: {ATA} alone kneeling in front of an old carved wooden Kazakh chest (sandyq) with ornaments, opening its heavy lid, dust floating in lamp light','The lid creaks open; dust particles float in the warm light.','—','—'],
+ [7,'Жалғасы бар','Close-up of old trembling hands unwrapping a cloth bundle from the chest revealing a faded black-and-white family photo and a neatly folded white Kazakh headscarf (ak zhaulyk)','Hands slowly unfold the cloth; the photo is revealed; slow push-in, fade out.','—','«Жалғасы бар… 3-серия»']]},
+{id:'ep3',name:'Әженің жаулығы',cliff:'Ата анасының жаулығын келінге сыйлайды.',
+ hook:'Атасы сандықтан не тапты?',cover:'АТАСЫ САНДЫҚТАН НЕ ТАПТЫ?',
+ music:'Бастапқы кадрлар — баяу домбыра, 7-кадрдан жылы, көтеріңкі ішекті аспаптар.',
+ shots:[
+ [6,'Ескі сурет','Extreme close-up of a faded black-and-white photograph: {MOM} holding the hand of {BOY} in front of a village house','Very slow push-in on the photo; a warm light flickers across it.','Ата (ішкі дауыс): «Анам айтушы еді: жаулық — әйелдің ары.»','Экранда hook: «Атасы сандықтан не тапты?»'],
+ [5,'Естелік: ауыл','1970s Kazakh village at golden hour, nostalgic warm film look: {MOM} tying her white headscarf in front of a small mirror while {BOY} watches her','The mother ties the scarf calmly; the boy watches with curiosity; soft golden light.','—','1978 жыл'],
+ [6,'Естелік: ананың сөзі','1970s Kazakh village house interior, golden nostalgic light: {MOM} gently stroking the head of {BOY} and smiling','She strokes his head and speaks softly; he smiles up at her.','Ана: «Балам, әр адамның өз таңдауы болады. Соны сыйла.»','Әр адамның өз таңдауы болады.'],
+ [5,'Таң','Dawn light through a window: {ATA} sitting on the edge of a bed holding a folded white Kazakh headscarf in his lap, eyes wet with tears, {HOME}','He gently strokes the folded scarf; a tear falls; slow push-in.','—','—'],
+ [5,'Орамалсыз келін','{AIG}, {NOSC}, entering the kitchen in the morning with her head lowered, sad and resigned, {HOME}','She walks in slowly and looks down; the old man notices her.','—','—'],
+ [6,'«Орамалың қайда?»','Medium shot of {ATA} looking at {AIG}, {NOSC}, surprised and moved, morning kitchen, {HOME}','He speaks gently; she answers quietly without raising her eyes.','Ата: «Келін… орамалың қайда?» Айгерім: «Сіз ренжімесін дедім, ата.»','Сіз ренжімесін дедім, ата.'],
+ [7,'Сыйлық','{ATA} holding out a neatly folded white Kazakh headscarf with both hands towards {AIG}, {NOSC}, warm morning light, {HOME}','He offers the scarf with both hands and speaks with a trembling voice.','Ата: «Бұл — анамның жаулығы. Мен қателестім, балам. Таңдау — сенікі.»','Мен қателестім, балам. Таңдау — сенікі.'],
+ [6,'Бата','{AIG}, now wearing a white Kazakh headscarf, tears of joy, bowing her head while {ATA} gently places his hand on her head as a blessing, {HOME}','She bows her head; he places his hand on her head; both are emotional.','—','—'],
+ [6,'Бірге','Warm wide shot of the whole family at the breakfast table: {ATA}, {ENE} wiping a tear and smiling, {ASK} smiling with relief, {AIG} wearing a white Kazakh headscarf, morning sunlight, {HOME}','Gentle dolly around the table; everyone smiles; warm sunlight.','—','—'],
+ [7,'Соңы','Close-up of {ATA} pouring tea from a teapot into a kese for {AIG}, who wears a white Kazakh headscarf, both smiling softly, {HOME}','He pours tea and hands her the bowl; she accepts it with both hands; slow fade to warm white.','Диктор: «Сыйласу — бір-біріңді өзгерту емес, бір-біріңді қабылдау.»','Пікірге жаз: сен атаның орнында не істер едің?']]}];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const prompt=(lab,txt)=>`<div class="pr"><i>${lab}</i><span>${esc(txt)}</span><button class="cp">Көшіру</button></div>`;
+$('stylep').textContent=STYLE;
+$('eps').innerHTML=eps.map((e,i)=>`<a href="#${e.id}"><b>${i+1}-серия · ${e.name}</b><span>${esc(e.cliff)}</span></a>`).join('');
+$('charlist').innerHTML=chars.map(([n,r,d,p])=>`<div class="card"><h3>${n}</h3><div class="role">${r}</div><p>${d}</p>${prompt('Портрет промпты',fill(p)+STYLE)}</div>`).join('');
+$('episodes').innerHTML=eps.map((e,i)=>`<section id="${e.id}"><h2><small>${i+1}-серия · шамамен ${e.shots.reduce((a,s)=>a+s[0],0)} секунд</small>${e.name}</h2>
+ <div class="hook"><div class="card"><div class="role">Hook (алғашқы 2 секунд)</div><b>${esc(e.hook)}</b></div><div class="card"><div class="role">Музыка</div><p>${esc(e.music)}</p></div></div>
+ <div class="big"><button data-ep="${i}" data-k="img">Барлық сурет промпттарын көшіру</button><button data-ep="${i}" data-k="mov">Барлық қозғалыс промпттарын көшіру</button></div>
+ ${e.shots.map((s,j)=>`<div class="shot"><div class="num">${j+1}<small>${s[0]} сек</small></div><div><h4>${esc(s[1])}</h4>
+  ${s[4]!=='—'?`<p class="say">${esc(s[4]).replace(/^([^:]+:)/,'<em>$1</em>')}</p>`:''}${s[5]!=='—'?`<div class="sub">Субтитр: ${esc(s[5])}</div>`:''}
+  ${prompt('Сурет (Nano Banana / Midjourney)',fill(s[2])+', '+STYLE)}${prompt('Қозғалыс (Kling / Veo)',s[3]+MOVE)}</div></div>`).join('')}</section>`).join('');
+const TAGS='#орамал #келін #ата #қазақша #сериал #aiсериал #драма #отбасы #рекомендации #kazakhstan';
+$('postlist').innerHTML=eps.map((e,i)=>`<div class="card"><h3>${i+1}-серия</h3><div class="role">Мұқаба жазуы: ${esc(e.cover)}</div>
+ ${prompt('Сипаттама',`${i+1}-серия «${e.name}». ${e.hook} ${i<2?'Жалғасы ертең.':'Соңғы серия.'} Пікірге жаз: сен кімді қолдайсың?`)}${prompt('Хэштегтер',TAGS)}</div>`).join('');
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;let txt='';
+  if(b.classList.contains('cp'))txt=b.previousElementSibling.textContent;
+  else if(b.dataset.ep){const e=eps[+b.dataset.ep];txt=e.shots.map((s,j)=>`${j+1}. `+(b.dataset.k==='img'?fill(s[2])+', '+STYLE:s[3]+MOVE)).join('\n\n')}else return;
+  const old=b.textContent;try{await navigator.clipboard.writeText(txt);b.textContent='Көшірілді'}catch(e){b.textContent='Көшірілмеді'}setTimeout(()=>b.textContent=old,1500)});
+}
+</script>
+</body>
+</html>
